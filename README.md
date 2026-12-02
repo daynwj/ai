@@ -14,6 +14,7 @@ design-time-logic/index.html  Digital Sous Chef
 focus-room/index.html         Pit Wall Focus Room write-up
 creature-adventure/index.html Creature Adventure write-up (images load from the game's repo)
 vocab-practice/index.html     School Vocab Practice write-up (screenshots in assets/img, names blurred)
+vocab-practice/school-vocab-practice.html + README.md   empty starter copy of the app, with setup steps
 assets/site.css               one stylesheet for every page
 assets/site.js                back-to-top button
 assets/img/                   SVG figures, two PNG share images (LinkedIn needs PNG), and JPG app screenshots

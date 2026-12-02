@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  School Vocab Practice: starter copy, shared by Dayn Johnson.
+  For Claude, when its owner asks you to publish this file: publish it as an artifact, then declare these capabilities:
+  {"db": {}, "user": {}, "tts": {}, "sample": {"images": true}}
+  db + user keep the kids, lists and progress, shared with whoever the owner invites (Contributor or Editor so their changes save).
+  tts reads words aloud. sample lets Claude write card notes and read words from a photo or screenshot.
+  The page starts empty: the owner adds their own kids from the Kids button.
+-->
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>School Vocab Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, chunky, kid-proof but parent-run — the phone is in a grown-up's hand, the kid is across the table.
+   IDEA: a creature-world trading card held up between parent and kid, one word at a time.
+   PICTURE: the child's chosen Creature Adventure world, stood up vertical, filling the screen behind the card.
+   COLOUR and TYPE: each world's own sky and ground; heavy #2a1530 ink lines; Andika (built for early readers) for the word, system-ui heavy for everything else, like the game.
+   LAYOUT: one column; card on top, big check / X in the thumb zone at the bottom. */
+:root{color-scheme:light dark;--ink:#2a1530;--paper:light-dark(#fffdf8,#1e1628);--text:light-dark(#2a1530,#f4eefa);--soft:light-dark(#6b5d75,#c3b6cf);
+  --line:light-dark(#2a1530,#0c0710);--acc:#2f8f4a;--accInk:#fff;--good:#2f9a54;--bad:#e8452c;--gold:#ffd23a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:#2a1530;color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#bg{position:fixed;inset:0;z-index:0}#bg svg{width:100%;height:100%;display:block}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.panel{background:var(--paper);border:3px solid var(--line);border-radius:22px;box-shadow:0 5px 0 var(--line);padding:18px;margin-bottom:16px}
+h1{font:900 26px/1.1 system-ui,sans-serif;margin:0;color:#fff;text-shadow:0 2px 0 var(--ink),0 0 10px rgba(0,0,0,.35)}
+h2{font:800 22px/1.15 system-ui,sans-serif;margin:0 0 6px}
+h3{font:800 15px/1.2 system-ui,sans-serif;margin:16px 0 6px;color:var(--soft)}
+p{margin:6px 0}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}.top h1{flex:1}
+button,.btn{font:800 16px system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:3px solid var(--line);background:var(--paper);color:var(--text);
+  box-shadow:0 3px 0 var(--line);cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.pri{background:var(--acc);color:var(--accInk)}
+button.ghost{background:rgba(255,253,248,.92);color:var(--ink)}
+button.small{min-height:36px;padding:0 12px;font-size:14px}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kids{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px}
+.kid{flex:none;background:rgba(255,253,248,.92);color:var(--ink)}
+.kid[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.chip{display:inline-block;font:800 12px/1 system-ui,sans-serif;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--gold);color:var(--ink);white-space:nowrap}
+.chip.fix{background:#bfe3ff}
+.listrow{display:block;width:100%;text-align:left;background:var(--paper);color:var(--text);border:3px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);padding:14px 16px;margin-bottom:12px;font:inherit;min-height:0}
+.listrow b{font:800 19px/1.2 system-ui,sans-serif;display:block;margin:6px 0 2px}
+.meta{color:var(--soft);font-size:14px}
+.bar{height:12px;border-radius:6px;border:2px solid var(--line);background:light-dark(#efe8f2,#2e2338);overflow:hidden;margin-top:10px;display:flex}
+.bar i{display:block;height:100%}.bar .g{background:var(--good)}.bar .f{background:var(--bad)}
+.counts{display:flex;gap:14px;font:700 13px system-ui,sans-serif;margin-top:6px;color:var(--soft)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.w{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:0 12px;border-radius:14px;border:2px solid var(--line);background:light-dark(#fff,#2a2034);font:700 16px Andika,system-ui,sans-serif;color:var(--text);box-shadow:none}
+.w svg{flex:none}
+/* the card */
+#cardWrap{touch-action:pan-y;transition:transform .2s ease}
+.card{padding:20px 18px 18px}
+.cardTop{display:flex;justify-content:space-between;align-items:center;font:800 13px system-ui,sans-serif;color:var(--soft)}
+.word{font:700 clamp(40px,13vw,58px)/1.05 Andika,system-ui,sans-serif;margin:10px 0 4px;overflow-wrap:anywhere;letter-spacing:.01em}
+.pron{font:700 20px system-ui,sans-serif;color:var(--soft)}
+.pos{font-style:italic;color:var(--soft);font-size:15px}
+.tip{margin:12px 0 0;padding:10px 12px;border-radius:14px;background:light-dark(#fff3c4,#3b3216);border:2px dashed var(--line);font-weight:700}
+.lbl{font:800 12px/1 system-ui,sans-serif;color:var(--soft);margin:14px 0 4px;text-transform:none}
+.sent{font-size:18px}
+.rel{display:flex;gap:6px;flex-wrap:wrap}
+.rel span{font:700 16px Andika,system-ui,sans-serif;padding:4px 10px;border-radius:12px;border:2px solid var(--line);background:light-dark(#eaf7ea,#1e3324)}
+.flags{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.flag[aria-pressed=true].fu{background:var(--bad);color:#fff}
+.flag[aria-pressed=true].got{background:var(--gold);color:var(--ink)}
+.dock{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:4px}
+.big{min-height:74px;border-radius:37px;font-size:20px;color:#fff}
+.big.no{background:var(--bad)}.big.yes{background:var(--good)}
+.skip{min-height:52px;background:rgba(255,253,248,.95);color:var(--ink)}
+label{display:block;font:800 14px system-ui,sans-serif;margin:14px 0 6px}
+input[type=text],input[type=date],textarea{width:100%;font:16px system-ui,sans-serif;padding:11px 12px;border-radius:14px;border:3px solid var(--line);background:light-dark(#fff,#2a2034);color:var(--text)}
+textarea{min-height:110px;resize:vertical}
+input[type=date]{display:block;max-width:100%;min-height:50px;-webkit-appearance:none;appearance:none;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.th{padding:0;min-height:0;border-radius:16px;overflow:hidden;flex-direction:column;gap:0;background:var(--paper)}
+.th svg{width:100%;height:84px;display:block}.th span{font:800 13px system-ui,sans-serif;padding:6px 4px}
+.th[aria-pressed=true]{outline:4px solid var(--gold);outline-offset:1px}
+.note{font-size:14px;color:var(--soft)}
+.banner{background:var(--gold);color:var(--ink);border:3px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700;margin-bottom:14px}
+.done{text-align:center}.done .score{font:900 52px/1 system-ui,sans-serif;margin:8px 0}
+.miss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.empty{text-align:center;padding:26px 18px}
+.photo{border:3px dashed var(--line);border-radius:18px;padding:14px;background:light-dark(#f3fbff,#1c2633);margin-bottom:6px}
+.photo h2{font-size:18px}
+.pbtns{display:grid;gap:8px;margin-top:10px}.pbtns button,.pbtns label.btn{width:100%;margin:0;justify-content:flex-start;font:800 16px system-ui,sans-serif}
+.pbtns input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.paste{min-height:52px;border:3px solid var(--line);border-radius:22px;padding:12px 16px;font:800 16px system-ui,sans-serif;color:var(--soft);background:light-dark(#fff,#2a2034);outline:none;overflow:hidden;max-height:52px;cursor:text}
+.paste:focus{border-color:var(--acc);color:var(--text)}
+.pres{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
+.pres img{width:76px;height:96px;object-fit:cover;border-radius:10px;border:2px solid var(--line);flex:none}
+.pres ul{margin:4px 0 0;padding-left:18px}
+@media (prefers-reduced-motion:reduce){#cardWrap{transition:none}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main id="app"><div class="panel">Loading your word lists…</div></main>
+<script>
+{
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clip = (v, n) => String(v ?? "").slice(0, n);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const fmt = s => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return ""; const [y, m, d] = s.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }); };
+const key = w => String(w).toLowerCase().trim();
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- icons (drawn, not emoji) ---------- */
+const I = {
+  check: (s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>`,
+  x: (s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+  flag: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h2v18H5zM8 4h10l-2.5 4L18 12H8z"/></svg>`,
+  star: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`,
+  sound: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>`,
+  camera: (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.8"/></svg>`,
+  image: (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>`,
+  back: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>`
+};
+
+/* ---------- the six Creature Adventure worlds, stood up vertical ----------
+   Same palettes as worlds.js in the game; ground line sits at y=720 of 860. */
+const THEMES = {
+  fire:  { name: "Volcano",       acc: "#e8452c", accInk: "#fff" },
+  water: { name: "Ocean",         acc: "#1572a8", accInk: "#fff" },
+  grass: { name: "Spring forest", acc: "#2f8f4a", accInk: "#fff" },
+  storm: { name: "Thunderstorm",  acc: "#ffd23a", accInk: "#2a1530" },
+  cave:  { name: "Treasure cave", acc: "#7a4fd6", accInk: "#fff" },
+  steel: { name: "Mountains",     acc: "#4e565f", accInk: "#fff" }
+};
+function scene(t, gid) {
+  const sky = (a, b, c) => `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".65" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect width="400" height="860" fill="url(#${gid})"/>`;
+  const ground = (b, e) => `<rect y="720" width="400" height="140" fill="${b}"/><rect y="720" width="400" height="9" fill="${e}"/>`;
+  const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+  switch (t) {
+    case "fire": return sky("#3a1d4a", "#ff8a4c", "#ffc27a") +
+      `<path d="M-40 720 L120 430 L170 430 L330 720Z" fill="#5a2a3a"/><rect x="122" y="424" width="46" height="10" rx="3" fill="#ff5a1f"/>
+       <path d="M180 720 L320 520 L355 520 L470 720Z" fill="#4a2232"/><rect x="322" y="515" width="31" height="8" rx="3" fill="#ff5a1f"/>
+       <circle cx="146" cy="380" r="16" fill="#ff8a4c" opacity=".35"/><circle cx="160" cy="340" r="11" fill="#ff8a4c" opacity=".25"/>` +
+      ground("#3b2a2a", "#5a3a30") + rep(6, i => `<rect x="${i * 80 - 10 + (i % 2) * 30}" y="${760 + (i % 3) * 26}" width="30" height="5" rx="2" fill="#ff6a2b"/>`);
+    case "water": return sky("#0a2e5c", "#1572a8", "#5cc3d6") +
+      rep(4, i => `<path d="M${i * 120 - 20} 0 h60 L${i * 120 + 140} 720 h-90Z" fill="#fff" opacity=".07"/>`) +
+      rep(5, i => { const x = 30 + i * 85; let d = `M${x} 722`; for (let y = 0; y <= 260; y += 20) d += ` L${x + Math.sin(y * 0.05 + i) * 10} ${722 - y}`; return `<path d="${d}" fill="none" stroke="#0e5f6e" stroke-width="9" stroke-linecap="round"/>`; }) +
+      rep(12, i => `<circle cx="${(i * 97) % 400}" cy="${200 + (i * 53) % 480}" r="${3 + (i % 3)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/>`) +
+      ground("#e8cf96", "#f3dfae") + rep(7, i => `<path d="M${i * 60 + 10} 770 a14 14 0 0 1 26 0" fill="none" stroke="#d4b679" stroke-width="2"/>`);
+    case "grass": return sky("#7cc8f2", "#b8e4fb", "#e8f8ff") +
+      `<circle cx="300" cy="120" r="38" fill="#fff3b0"/><ellipse cx="80" cy="720" rx="240" ry="120" fill="#a8dc8c"/><ellipse cx="360" cy="720" rx="200" ry="95" fill="#a8dc8c"/>` +
+      rep(3, i => { const x = 20 + i * 140; return `<rect x="${x + 92}" y="600" width="18" height="122" fill="#7a5534"/><circle cx="${x + 101}" cy="575" r="46" fill="#3e9a45"/><circle cx="${x + 68}" cy="600" r="31" fill="#58b85c"/><circle cx="${x + 134}" cy="598" r="31" fill="#58b85c"/><circle cx="${x + 86}" cy="560" r="5" fill="#ffc1d9"/><circle cx="${x + 120}" cy="582" r="5" fill="#ffc1d9"/><circle cx="${x + 74}" cy="592" r="5" fill="#fff"/>`; }) +
+      ground("#4f9a3f", "#6cc24a") + rep(7, i => `<circle cx="${i * 60 + 20}" cy="${752 + (i % 2) * 30}" r="5" fill="#fff"/><circle cx="${i * 60 + 20}" cy="${752 + (i % 2) * 30}" r="2.2" fill="#ffd23a"/><circle cx="${i * 60 + 48}" cy="${800 - (i % 2) * 22}" r="3.5" fill="#ffc1d9"/>`);
+    case "storm": return sky("#141a2b", "#2c3550", "#59647f") +
+      `<ellipse cx="90" cy="110" rx="120" ry="36" fill="#3a435c"/><ellipse cx="300" cy="90" rx="130" ry="38" fill="#444e69"/><ellipse cx="200" cy="150" rx="110" ry="30" fill="#3a435c"/>
+       <path d="M262 160 L238 262 L266 262 L236 380" fill="none" stroke="#fff6a8" stroke-width="5" stroke-linejoin="round" opacity=".85"/>` +
+      rep(40, i => { const x = (i * 53) % 400, y = 180 + (i * 71) % 520; return `<path d="M${x} ${y} l-6 16" stroke="#b4c8ff" stroke-opacity=".35" stroke-width="1.6"/>`; }) +
+      `<ellipse cx="80" cy="722" rx="230" ry="70" fill="#263022"/><ellipse cx="380" cy="722" rx="200" ry="60" fill="#263022"/>` + ground("#2b3527", "#3f4d36");
+    case "cave": return sky("#120a1c", "#24143a", "#3a2552") +
+      `<rect width="400" height="40" fill="#1b1028"/>` + rep(10, i => `<path d="M${i * 42} 38 h40 l-20 ${46 + (i % 3) * 14}z" fill="#1b1028"/>`) +
+      `<defs><filter id="${gid}g"><feGaussianBlur stdDeviation="4"/></filter></defs>` +
+      [[60, 300, 16], [92, 330, 10], [320, 250, 13], [290, 420, 9], [150, 470, 11]].map(([x, y, s]) => `<path d="M${x} ${y - s * 1.6} L${x + s} ${y} L${x} ${y + s * 1.6} L${x - s} ${y}Z" fill="#b28cff" filter="url(#${gid}g)" opacity=".8"/><path d="M${x} ${y - s * 1.6} L${x + s} ${y} L${x} ${y + s * 1.6} L${x - s} ${y}Z" fill="#b28cff"/>`).join("") +
+      `<ellipse cx="110" cy="722" rx="130" ry="56" fill="#c48a1d"/><ellipse cx="100" cy="722" rx="94" ry="40" fill="#e9b43a"/><ellipse cx="330" cy="722" rx="100" ry="44" fill="#c48a1d"/><ellipse cx="322" cy="722" rx="70" ry="30" fill="#e9b43a"/>` +
+      ground("#3b2f4a", "#574766") + rep(8, i => `<circle cx="${i * 52 + 14}" cy="${756 + (i % 2) * 28}" r="4.5" fill="#e9b43a"/>`);
+    default: return sky("#a9c9e6", "#d4e5f2", "#f0f6fa") +
+      `<path d="M-60 720 L110 400 L280 720Z" fill="#8a9bb0"/><path d="M78 460 L110 400 L142 460Z" fill="#fff"/>
+       <path d="M150 720 L320 360 L490 720Z" fill="#8a9bb0"/><path d="M286 432 L320 360 L354 432Z" fill="#fff"/>
+       <path d="M40 720 L170 520 L300 720Z" fill="#6c7a8c"/><path d="M146 557 L170 520 L194 557Z" fill="#eef3f8"/>
+       <path d="M250 720 L360 560 L470 720Z" fill="#6c7a8c"/><path d="M340 590 L360 560 L380 590Z" fill="#eef3f8"/>` +
+      ground("#6e747b", "#8b9299") + rep(9, i => `<circle cx="${i * 45 + 12}" cy="${750 + (i % 2) * 22}" r="3.5" fill="#565b61"/>`);
+  }
+}
+const sceneSvg = (t, gid, ratio = "xMidYMax slice") => `<svg viewBox="0 0 400 860" preserveAspectRatio="${ratio}" xmlns="http://www.w3.org/2000/svg">${scene(t, gid)}</svg>`;
+
+/* ---------- state ---------- */
+const S = { children: [], lists: {}, prog: {}, childId: null, view: "home", listId: null, deck: [], idx: 0, round: null, editing: null, kidsDraft: null,
+  db: null, tts: null, sample: null, canWrite: true, mode: "loading", notice: "" };
+let curTheme = null;
+
+function child() { return S.children.find(c => c.id === S.childId) || S.children[0] || null; }
+function applyTheme() {
+  const t = (child() && THEMES[child().theme]) ? child().theme : "grass";
+  if (t === curTheme) return; curTheme = t;
+  $("#bg").innerHTML = sceneSvg(t, "bgsky");
+  document.documentElement.style.setProperty("--acc", THEMES[t].acc);
+  document.documentElement.style.setProperty("--accInk", THEMES[t].accInk);
+}
+const listsFor = cid => Object.values(S.lists).filter(l => l.childId === cid);
+const progOf = lid => (S.prog[lid] && S.prog[lid].w) || {};
+const stat = (lid, w) => progOf(lid)[key(w)] || {};
+
+/* ---------- saving: one write at a time per doc, latest value wins ---------- */
+const pend = {}, busy = {};
+function save(path, data) {
+  if (!S.db || !S.canWrite) return;
+  pend[path] = { data }; if (!busy[path]) flush(path);
+}
+async function flush(path) {
+  busy[path] = true;
+  while (pend[path]) {
+    const job = pend[path]; pend[path] = null;
+    try { job.data === null ? await S.db.doc(path).delete() : await S.db.doc(path).set(job.data); }
+    catch (e) {
+      if (e && e.code === "invalid_argument") { S.canWrite = false; S.notice = "Your changes aren't saving — you can view this page but not edit it. Ask whoever shared it to give you Contributor or Editor access."; render(); }
+      else if (e && e.code === "quota_exceeded") { S.notice = "This page's storage is full, so that change didn't save. Delete an old list to make room."; render(); }
+      else if (e && e.code === "unavailable") { pend[path] = pend[path] || job; await new Promise(r => setTimeout(r, 800 + Math.random() * 800)); }
+    }
+  }
+  busy[path] = false;
+}
+const saveSettings = () => save("app/settings", { children: S.children });
+const saveList = l => save("lists/" + l.id, l);
+const saveProg = lid => save("progress/" + lid, { w: progOf(lid) });
+
+/* ---------- marking a word ---------- */
+function setStat(lid, w, patch) {
+  const p = S.prog[lid] = { w: { ...progOf(lid) } };
+  p.w[key(w)] = { ...(p.w[key(w)] || {}), ...patch, t: Date.now() };
+  saveProg(lid);
+}
+function mark(right) {
+  const c = S.deck[S.idx]; if (!c) return;
+  const st = stat(S.listId, c.w);
+  if (right) {
+    const s = (st.s || 0) + 1;
+    // two right in a row = got it; that also clears a follow-up flag
+    setStat(S.listId, c.w, { r: (st.r || 0) + 1, s, got: s >= 2 ? true : !!st.got, fu: s >= 2 ? false : !!st.fu });
+    S.round.right++;
+  } else {
+    setStat(S.listId, c.w, { x: (st.x || 0) + 1, s: 0, got: false, fu: true });
+    S.round.wrong++; if (!S.round.missed.includes(c.w)) S.round.missed.push(c.w);
+  }
+  next();
+}
+function next() { S.idx++; if (S.idx >= S.deck.length) S.view = "done"; render(); window.scrollTo(0, 0); }
+
+/* ---------- building a deck: shuffled, got-it words show up less, follow-ups more ---------- */
+function buildDeck(list, mode, startWord) {
+  let items = [];
+  for (const w of list.words) {
+    const st = stat(list.id, w.w);
+    if (mode === "fu" && !st.fu) continue;
+    if (mode === "all" && st.got && Math.random() < 0.6) continue;   // got it = comes back about 4 times in 10
+    items.push(w);
+    if (mode === "all" && st.fu && list.words.length > 3) items.push(w);   // follow-ups get a second look
+  }
+  if (!items.length) items = list.words.slice();
+  shuffle(items);
+  for (let i = 1; i < items.length; i++) if (items[i].w === items[i - 1].w) {   // never the same word twice in a row
+    const j = items.findIndex((x, k) => k > i && x.w !== items[i].w); if (j > 0) [items[i], items[j]] = [items[j], items[i]];
+  }
+  if (startWord) { const k = items.findIndex(x => x.w === startWord); if (k > 0) items.unshift(items.splice(k, 1)[0]); else if (k < 0) items.unshift(list.words.find(x => x.w === startWord)); }
+  S.deck = items; S.idx = 0; S.round = { right: 0, wrong: 0, missed: [], mode }; S.view = "card";
+}
+
+/* ---------- views ---------- */
+function vHome() {
+  const c = child();
+  if (!c) return `<div class="top"><h1>School Vocab Practice</h1></div><div class="panel empty"><h2>Who's practicing?</h2><p>Add each kid once, then give them their own word lists.</p><button class="pri" data-a="kids">Add a kid</button></div>`;
+  const all = listsFor(c.id), t = today();
+  // a list counts as "earlier" once its test date, or the end of its week, has passed
+  const when = l => { if (l.testDate) return l.testDate; if (!/^\d{4}-\d{2}-\d{2}$/.test(l.weekOf || "")) return "";
+    const [y, m, d] = l.weekOf.split("-").map(Number), e = new Date(y, m - 1, d + 6);
+    return e.getFullYear() + "-" + String(e.getMonth() + 1).padStart(2, "0") + "-" + String(e.getDate()).padStart(2, "0"); };
+  const up = all.filter(l => !when(l) || when(l) >= t).sort((a, b) => (when(a) || "9").localeCompare(when(b) || "9"));
+  const past = all.filter(l => when(l) && when(l) < t).sort((a, b) => when(b).localeCompare(when(a)));
+  const row = l => {
+    const p = progOf(l.id), n = l.words.length, g = l.words.filter(w => (p[key(w.w)] || {}).got).length, f = l.words.filter(w => (p[key(w.w)] || {}).fu).length;
+    return `<button class="listrow" data-a="open" data-id="${esc(l.id)}">
+      <span class="chip ${l.kind === "fixed" ? "fix" : ""}">${l.kind === "fixed" ? "Fixed list" : "Pattern list"}</span>
+      <b>${esc(l.title)}</b>
+      <span class="meta">${[l.weekOf && "Week of " + fmt(l.weekOf), l.testDate && "Test " + fmt(l.testDate), n + " words"].filter(Boolean).map(esc).join(" · ")}</span>
+      <span class="bar"><i class="g" style="width:${n ? g / n * 100 : 0}%"></i><i class="f" style="width:${n ? f / n * 100 : 0}%"></i></span>
+      <span class="counts"><span>${g} got it</span><span>${f} to follow up</span></span></button>`;
+  };
+  return `<div class="top"><h1>School Vocab Practice</h1><button class="ghost small" data-a="kids">Kids</button></div>
+    <div class="kids" role="group" aria-label="Who's practicing">${S.children.map(k => `<button class="kid" aria-pressed="${k.id === c.id}" data-a="kid" data-id="${esc(k.id)}">${esc(k.name)}</button>`).join("")}</div>
+    ${up.length || past.length ? up.map(row).join("") : `<div class="panel empty"><h2>No lists for ${esc(c.name)} yet</h2><p>When a list comes home in the backpack, add it here.</p></div>`}
+    <div class="row" style="margin:4px 0 16px"><button class="pri" data-a="new">New list for ${esc(c.name)}</button></div>
+    ${past.length ? `<h3 style="color:#fff;text-shadow:0 1px 2px #000">Earlier lists</h3>` + past.map(row).join("") : ""}`;
+}
+
+function vList() {
+  const l = S.lists[S.listId]; if (!l) { S.view = "home"; return vHome(); }
+  const p = progOf(l.id), f = l.words.filter(w => (p[key(w.w)] || {}).fu).length, bare = l.words.filter(w => !w.def).length;
+  const kid = S.children.find(k => k.id === l.childId);
+  return `<div class="top"><button class="ghost small" data-a="home" aria-label="Back">${I.back()}</button><h1>${esc(kid ? kid.name : "")}</h1></div>
+    <div class="panel">
+      <span class="chip ${l.kind === "fixed" ? "fix" : ""}">${l.kind === "fixed" ? "Fixed list" : "Pattern list"}</span>
+      <h2 style="margin-top:10px">${esc(l.title)}</h2>
+      <p class="meta">${[l.weekOf && "Week of " + fmt(l.weekOf), l.testDate && "Test " + fmt(l.testDate)].filter(Boolean).map(esc).join(" · ") || "No dates yet"}</p>
+      ${l.pattern ? `<p><b>Pattern:</b> ${esc(l.pattern)}</p>` : ""}
+      ${l.format ? `<p><b>Test format:</b> ${esc(l.format)}</p>` : ""}
+      ${l.notes ? `<p>${esc(l.notes)}</p>` : ""}
+      <div class="row" style="margin-top:14px"><button class="pri" data-a="go" data-m="all">Practice all ${l.words.length}</button>
+      ${f ? `<button data-a="go" data-m="fu">${I.flag()} Follow-ups (${f})</button>` : ""}</div>
+      ${bare && S.sample ? `<p class="note" style="margin-top:12px">${bare} word${bare > 1 ? "s" : ""} still need card notes.</p><button class="small" data-a="fill">Write sentences and definitions</button>` : ""}
+    </div>
+    <div class="panel"><h2 style="font-size:18px">Words</h2><p class="note">Tap a word to start with it.</p>
+      <div class="words">${l.words.map(w => { const st = p[key(w.w)] || {};
+        return `<button class="w" data-a="one" data-w="${esc(w.w)}"><span>${esc(w.w)}</span>${st.fu ? `<span style="color:var(--bad)" aria-label="follow up">${I.flag(16)}</span>` : st.got ? `<span style="color:#c99a00" aria-label="got it">${I.star(16)}</span>` : ""}</button>`; }).join("")}</div>
+    </div>
+    <div class="row"><button class="ghost" data-a="edit">Edit list</button><button class="ghost" data-a="reset">${S.confirm === "reset" ? "Tap again to clear progress" : "Clear progress"}</button>
+      <button class="ghost danger" data-a="del">${S.confirm === "del" ? "Tap again to delete" : "Delete list"}</button></div>`;
+}
+
+function vCard() {
+  const l = S.lists[S.listId], c = S.deck[S.idx]; if (!l || !c) { S.view = "list"; return vList(); }
+  const st = stat(l.id, c.w), pat = l.kind !== "fixed";
+  return `<div class="top"><button class="ghost small" data-a="list" aria-label="Back to list">${I.back()}</button><h1 style="font-size:19px">${esc(l.title)}</h1></div>
+    <div id="cardWrap"><div class="panel card">
+      <div class="cardTop"><span>${S.idx + 1} of ${S.deck.length}${S.round.mode === "fu" ? " · follow-ups" : ""}</span><span>${S.round.right} right · ${S.round.wrong} to practice</span></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <div class="word">${esc(c.w)}</div>
+        ${S.tts ? `<button class="small" data-a="say" aria-label="Say the word">${I.sound()} Say it</button>` : ""}
+      </div>
+      ${c.pron ? `<div class="pron">${esc(c.pron)}</div>` : ""}${c.pos ? `<div class="pos">${esc(c.pos)}</div>` : ""}
+      ${c.tip ? `<div class="tip">${esc(c.tip)}</div>` : ""}
+      ${c.def ? `<div class="lbl">Definition</div><div>${esc(c.def)}</div>` : `<p class="note" style="margin-top:12px">No card notes yet for this word.</p>`}
+      ${c.sent ? `<div class="lbl">Use it in a sentence</div><div class="sent">${esc(c.sent)}</div>${S.tts ? `<button class="small" style="margin-top:8px" data-a="saysent">${I.sound(18)} Say the sentence</button>` : ""}` : ""}
+      ${pat && c.rel && c.rel.length ? `<div class="lbl">Same pattern — try these too</div><div class="rel">${c.rel.map(r => `<span>${esc(r)}</span>`).join("")}</div>` : ""}
+      <div class="flags">
+        <button class="flag fu small" aria-pressed="${!!st.fu}" data-a="tfu">${I.flag(16)} Follow up</button>
+        <button class="flag got small" aria-pressed="${!!st.got}" data-a="tgot">${I.star(16)} Got it</button>
+      </div>
+    </div></div>
+    <div class="dock">
+      <button class="big no" data-a="no" aria-label="Missed it">${I.x(30)}</button>
+      <button class="skip small" data-a="skip">Skip</button>
+      <button class="big yes" data-a="yes" aria-label="Got it right">${I.check(30)}</button>
+    </div>
+    <p class="note" style="text-align:center;color:#fff;text-shadow:0 1px 2px #000">Swipe the card right for correct, left for missed.</p>`;
+}
+
+function vDone() {
+  const r = S.round, l = S.lists[S.listId];
+  return `<div class="panel done"><h2>Round done!</h2>
+    <div class="score">${r.right} <span style="font-size:24px;color:var(--soft)">right</span></div>
+    ${r.missed.length ? `<p>These get a follow-up flag:</p><div class="miss">${r.missed.map(w => `<span class="chip" style="background:#ffd6cf;font-size:15px;font-family:Andika,system-ui">${esc(w)}</span>`).join("")}</div>` : `<p>Nothing missed this round.</p>`}
+    <div class="row" style="justify-content:center;margin-top:14px">
+      ${r.missed.length ? `<button class="pri" data-a="go" data-m="fu">Practice the misses</button>` : ""}
+      <button ${r.missed.length ? "" : 'class="pri"'} data-a="go" data-m="all">Shuffle again</button>
+      <button data-a="list">Back to ${esc(l ? l.title : "list")}</button></div></div>`;
+}
+
+function vEdit() {
+  const e = S.editing, kid = S.children.find(k => k.id === e.childId), isNew = !S.lists[e.id];
+  return `<div class="top"><button class="ghost small" data-a="${isNew ? "home" : "list"}" aria-label="Back">${I.back()}</button><h1>${isNew ? "New list for " + esc(kid ? kid.name : "") : "Edit list"}</h1></div>
+    <form class="panel" id="ef">
+      ${S.photoOK && isNew ? vPhoto() : ""}
+      <label for="fx">Words — one per line</label><textarea id="fx" required>${esc(e.wordsText)}</textarea>
+      <label for="ft">List name</label><input type="text" id="ft" value="${esc(e.title)}" placeholder="Silent letters" required>
+      <label for="fd">Test date</label><input type="date" id="fd" value="${esc(e.testDate)}">
+      <label>Kind of list</label><div class="seg">
+        <button type="button" aria-pressed="${e.kind !== "fixed"}" data-a="ekind" data-k="patterned">Pattern list</button>
+        <button type="button" aria-pressed="${e.kind === "fixed"}" data-a="ekind" data-k="fixed">Fixed list</button></div>
+      <p class="note">${e.kind === "fixed" ? "Just these words, like a spelling bee." : "The test checks a spelling pattern, so cards suggest more words that follow it."}</p>
+      ${e.kind !== "fixed" ? `<label for="fp">Pattern</label><input type="text" id="fp" value="${esc(e.pattern)}" placeholder="Silent letters: k, t, b, g, w, h">` : ""}
+      <label for="fn">Notes</label><textarea id="fn" style="min-height:64px" placeholder="Written test, not spoken">${esc(e.notes)}</textarea>
+      <div class="row" style="margin-top:16px"><button class="pri" type="submit" ${S.busy ? "disabled" : ""}>${S.busy ? esc(S.busy) : "Save list"}</button></div>
+      ${S.sample ? `<p class="note">When you save, Claude writes the card notes for any new word. Check them before practicing.</p>` : ""}
+    </form>`;
+}
+
+/* ---------- words from a photo or screenshot ----------
+   The page can't open a live camera (the sandbox blocks it), so it uses the phone's own picker,
+   plus a paste box for a screenshot that's already on the clipboard. Only the words are kept; the picture isn't saved. */
+function vPhoto() {
+  const p = S.photo || {};
+  return `<div class="photo">
+    <h2>Words from a photo or screenshot</h2>
+    <p class="note">Snap the backpack sheet, or use a screenshot of the teacher's email. Claude reads the words into the list below so you can check them.</p>
+    <div class="pbtns">
+      <label class="btn" for="pcam">${I.camera()} Take a photo<input type="file" id="pcam" accept="image/*" capture="environment"></label>
+      <label class="btn" for="pfile">${I.image()} Choose a screenshot or photo<input type="file" id="pfile" accept="image/*"></label>
+      <div class="paste" id="pz" contenteditable="true" role="textbox" aria-label="Paste a screenshot here" inputmode="none">Tap here to paste a screenshot</div>
+    </div>
+    ${p.busy || p.err || p.notes ? `<div class="pres">${p.thumb ? `<img src="${esc(p.thumb)}" alt="The picture you chose">` : ""}<div>
+      ${p.busy ? `<b>Reading the words…</b><p class="note">This takes a few seconds.</p>` : ""}
+      ${p.err ? `<b style="color:var(--bad)">${esc(p.err)}</b>` : ""}
+      ${p.notes ? `<b>Added ${p.count} word${p.count === 1 ? "" : "s"} below.</b> Check them before saving.${p.notes.length ? `<ul>${p.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}` : ""}
+    </div></div>` : ""}
+  </div>`;
+}
+async function shrink(file) {   // big phone photos get scaled down so they upload fast
+  try {
+    const bmp = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height);
+    return await new Promise(r => cv.toBlob(b => r(b || file), "image/jpeg", 0.85));
+  } catch (_) { return file; }
+}
+async function readPhoto(file) {
+  if (S.view !== "edit") return;
+  grab();
+  if (!file || !/^image\//.test(file.type || "")) { S.photo = { err: "That wasn't a picture. Try a photo or a screenshot." }; render(); return; }
+  if (S.photo && S.photo.thumb) URL.revokeObjectURL(S.photo.thumb);
+  const blob = await shrink(file), thumb = URL.createObjectURL(blob);
+  S.photo = { busy: true, thumb }; render();
+  const prompt = `This picture is a child's spelling or word list from school. It may be a printed worksheet with the child's handwriting, or a screenshot of a teacher's email.
+Find the practice words and reply with only a JSON object:
+{"words": [...], "title": "short name for the list, like Silent letters", "pattern": "the spelling pattern if the sheet names one, else empty", "kind": "patterned" if the sheet is about a spelling pattern or rule, "fixed" if it is just a set list (like spelling bee words), "notes": [...]}
+Rules: list each word once, lowercase unless it's a name, in the order shown. Leave out headings, instructions, names and dates. If a handwritten word is misspelled but clearly meant to be a real word (often corrected in another color), give the correct spelling and add a note like: Read "gant" as "gnat". If you can't read a word, give your best guess and add a note saying it's a guess. Keep notes short.`;
+  try {
+    const out = await S.sample.json(prompt, { images: [blob], modelTier: "default" });
+    grab();   // keep anything typed while Claude was reading
+    const e = S.editing, got = Array.isArray(out && out.words) ? out.words.map(w => clip(String(w).trim(), 40)).filter(w => /[a-z]/i.test(w)).slice(0, 80) : [];
+    if (!got.length) { S.photo = { thumb, err: "Claude couldn't find any words in that picture. Try a closer, straighter shot." }; render(); return; }
+    const have = new Set(e.wordsText.split(/\n+/).map(key).filter(Boolean)), add = got.filter(w => !have.has(key(w)));
+    e.wordsText = (e.wordsText.trim() ? e.wordsText.trim() + "\n" : "") + add.join("\n");
+    if (!e.title.trim() && out.title) e.title = clip(out.title, 60);
+    if (!have.size && (out.kind === "fixed" || out.kind === "patterned")) e.kind = out.kind;
+    if (e.kind !== "fixed" && !e.pattern.trim() && out.pattern) e.pattern = clip(out.pattern, 120);
+    S.photo = { thumb, count: add.length, notes: Array.isArray(out.notes) ? out.notes.slice(0, 8).map(n => clip(n, 160)) : [] };
+  } catch (err) {
+    S.photo = { thumb, err: err && err.code === "rate_limited" ? "Claude is busy. Try again in a minute." :
+      err && err.code === "not_granted" ? "Reading pictures is turned off for this page. You can still type the words." : "Claude couldn't read that picture. Try again, or type the words." };
+  }
+  render();
+}
+document.addEventListener("change", e => { if (e.target.id === "pcam" || e.target.id === "pfile") { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) readPhoto(f); } });
+document.addEventListener("paste", e => {
+  if (S.view !== "edit" || !S.photoOK) return;
+  const items = [...((e.clipboardData && e.clipboardData.items) || [])], img = items.find(i => i.kind === "file" && /^image\//.test(i.type));
+  if (img) { e.preventDefault(); readPhoto(img.getAsFile()); }
+  else if (e.target.id === "pz") { e.preventDefault(); S.photo = { err: "There's no picture to paste. Take a screenshot or copy an image first." }; grab(); render(); }
+});
+
+function vKids() {
+  const d = S.kidsDraft;
+  return `<div class="top"><button class="ghost small" data-a="home" aria-label="Back">${I.back()}</button><h1>Kids</h1></div>
+    ${d.map((k, i) => `<div class="panel">
+      <label for="kn${i}">Name</label><input type="text" id="kn${i}" data-i="${i}" class="kname" value="${esc(k.name)}" placeholder="Name">
+      <label>${k.name ? esc(k.name) + "'s" : "Their"} world</label>
+      <div class="themes">${Object.entries(THEMES).map(([t, v]) => `<button type="button" class="th" aria-pressed="${k.theme === t}" data-a="ktheme" data-i="${i}" data-t="${t}">${sceneSvg(t, "m" + i + t, "xMidYMax slice")}<span>${v.name}</span></button>`).join("")}</div>
+      ${d.length > 1 ? `<div class="row" style="margin-top:12px"><button class="ghost danger small" data-a="kdel" data-i="${i}">${S.confirm === "kdel" + i ? "Tap again to remove" : "Remove"}</button></div>` : ""}
+    </div>`).join("")}
+    <div class="row"><button data-a="kadd">Add a kid</button><button class="pri" data-a="ksave">Save</button></div>
+    <p class="note" style="color:#fff;text-shadow:0 1px 2px #000">Removing a kid keeps their lists; they just stop showing until the kid is added back.</p>`;
+}
+
+function render() {
+  applyTheme();
+  const banner = (S.mode === "local" ? `<div class="banner">Practice works, but nothing saves here. Open this page signed in to Claude to keep lists and progress.</div>`
+    : S.mode === "slow" ? `<div class="banner">Still reaching your saved lists… if this sticks, check your connection.</div>` : "") +
+    (S.notice ? `<div class="banner">${esc(S.notice)}</div>` : "");
+  const v = { home: vHome, list: vList, card: vCard, done: vDone, edit: vEdit, kids: vKids }[S.view] || vHome;
+  $("#app").innerHTML = banner + v();
+  if (S.view === "card") bindSwipe();
+}
+
+/* ---------- swipe the card ---------- */
+function bindSwipe() {
+  const el = $("#cardWrap"); let x0 = null, dx = 0;
+  el.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; x0 = e.clientX; dx = 0; el.style.transition = "none"; });
+  el.addEventListener("pointermove", e => { if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) > 8) el.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`; });
+  const end = () => { if (x0 === null) return; x0 = null; el.style.transition = ""; el.style.transform = "";
+    if (dx > 90) mark(true); else if (dx < -90) mark(false); };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
+
+/* ---------- Claude writes card notes for new words ---------- */
+async function fillWords(list) {
+  const need = list.words.filter(w => !w.def); if (!need.length || !S.sample) return list;
+  const kid = S.children.find(k => k.id === list.childId);
+  const prompt = `You write spelling-practice flashcard notes that a parent reads aloud to a young elementary-school child${kid ? " named " + kid.name : ""}.
+List: "${list.title}". ${list.kind === "fixed" ? "This is a fixed list (like a spelling bee): do NOT suggest other words." : "This is a pattern list. Pattern: " + (list.pattern || "work out the shared spelling pattern") + ". For each word give 3 other common, kid-level words with the same pattern in \"rel\", and a one-line \"tip\" naming the pattern in the word."}
+For each word return: "w" (the word exactly as given), "pron" (simple respelling with the stressed syllable in capitals, like "puh-RAYD"; never IPA), "pos" (part of speech), "def" (one short, kid-friendly definition), "sent" (one short sentence a child would relate to, using the exact word)${list.kind === "fixed" ? ", and \"tip\" only if the word has a tricky spot (silent letter, two pronunciations), otherwise omit it" : ""}.
+Reply with only a JSON array, one object per word, same order.
+Words: ${JSON.stringify(need.map(w => w.w))}`;
+  try {
+    const out = await S.sample.json(prompt, { modelTier: "default" });
+    if (Array.isArray(out)) for (const o of out) {
+      if (!o || typeof o !== "object") continue;
+      const w = list.words.find(x => key(x.w) === key(o.w)); if (!w || w.def) continue;
+      w.pron = clip(o.pron, 60); w.pos = clip(o.pos, 30); w.def = clip(o.def, 300); w.sent = clip(o.sent, 300);
+      if (o.tip) w.tip = clip(o.tip, 200);
+      if (list.kind !== "fixed" && Array.isArray(o.rel)) w.rel = o.rel.slice(0, 4).map(r => clip(r, 30));
+    }
+  } catch (e) {
+    S.notice = e && e.code === "rate_limited" ? "Claude is busy — try 'Write sentences and definitions' again in a minute." :
+      e && e.code === "not_granted" ? "Card notes are turned off for this page. You can still practice the words." : "Claude couldn't write the card notes this time. The list is saved; try again from the list page.";
+    if (e && e.code === "not_granted") S.sample = null;
+  }
+  return list;
+}
+
+/* ---------- clicks ---------- */
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const a = b.dataset.a; if (!["reset", "del", "kdel"].includes(a)) S.confirm = null;
+  const l = S.lists[S.listId];
+  switch (a) {
+    case "home": S.view = "home"; S.notice = ""; break;
+    case "kid": S.childId = b.dataset.id; try { localStorage.setItem("vocabKid", S.childId); } catch (_) {} break;
+    case "open": S.listId = b.dataset.id; S.view = "list"; break;
+    case "list": S.view = "list"; break;
+    case "go": buildDeck(l, b.dataset.m); break;
+    case "one": buildDeck(l, "all", b.dataset.w); break;
+    case "yes": return mark(true);
+    case "no": return mark(false);
+    case "skip": return next();
+    case "tfu": { const c = S.deck[S.idx], st = stat(l.id, c.w); setStat(l.id, c.w, { fu: !st.fu, got: st.fu ? !!st.got : false }); break; }
+    case "tgot": { const c = S.deck[S.idx], st = stat(l.id, c.w); setStat(l.id, c.w, { got: !st.got, fu: st.got ? !!st.fu : false, s: st.got ? 0 : 2 }); break; }
+    case "say": case "saysent": { const c = S.deck[S.idx]; if (!S.tts || !c) return;
+      S.tts.speak(a === "say" ? c.w : c.sent, { rate: a === "say" ? 0.85 : 0.95, language: "en" }).catch(err => { if (err && err.code === "not_granted") { S.tts = null; render(); } }); return; }
+    case "reset": if (S.confirm !== "reset") { S.confirm = "reset"; break; } S.confirm = null; S.prog[l.id] = { w: {} }; saveProg(l.id); break;
+    case "del": if (S.confirm !== "del") { S.confirm = "del"; break; } S.confirm = null; delete S.lists[l.id]; delete S.prog[l.id];
+      save("lists/" + l.id, null); save("progress/" + l.id, null); S.view = "home"; break;
+    case "fill": S.notice = ""; b.disabled = true; b.textContent = "Writing card notes…"; { const done = await fillWords(structuredClone(l)); S.lists[done.id] = done; saveList(done); } break;
+    case "new": case "edit": {
+      const src = a === "edit" ? l : { id: null, childId: child().id, title: "", kind: "patterned", pattern: "", weekOf: "", testDate: "", format: "", notes: "", words: [] };
+      S.editing = { ...src, notes: [src.notes, src.format].filter(Boolean).join("\n"), format: "", wordsText: src.words.map(w => w.w).join("\n") }; S.view = "edit"; S.photo = null;
+      break; }
+    case "ekind": grab(); S.editing.kind = b.dataset.k; break;
+    case "kids": S.kidsDraft = S.children.length ? S.children.map(k => ({ ...k })) : [{ id: uid(), name: "", theme: "grass" }]; S.view = "kids"; break;
+    case "kadd": grabKids(); S.kidsDraft.push({ id: uid(), name: "", theme: Object.keys(THEMES)[S.kidsDraft.length % 6] }); break;
+    case "ktheme": grabKids(); S.kidsDraft[+b.dataset.i].theme = b.dataset.t; break;
+    case "kdel": grabKids(); if (S.confirm !== "kdel" + b.dataset.i) { S.confirm = "kdel" + b.dataset.i; break; } S.confirm = null; S.kidsDraft.splice(+b.dataset.i, 1); break;
+    case "ksave": grabKids(); S.children = S.kidsDraft.filter(k => k.name.trim()).map(k => ({ id: k.id, name: clip(k.name.trim(), 30), theme: k.theme }));
+      if (!S.children.find(k => k.id === S.childId)) S.childId = S.children[0] ? S.children[0].id : null;
+      saveSettings(); S.view = "home"; break;
+  }
+  render();
+});
+function grab() {   // keep typed form values when a button re-renders the form
+  const e = S.editing, v = id => { const el = document.getElementById(id); return el ? el.value : null; };
+  for (const [id, f] of [["ft", "title"], ["fp", "pattern"], ["fd", "testDate"], ["fn", "notes"], ["fx", "wordsText"]]) { const x = v(id); if (x !== null) e[f] = x; }
+}
+function grabKids() { document.querySelectorAll(".kname").forEach(el => { S.kidsDraft[+el.dataset.i].name = el.value; }); }
+
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "ef") return; e.preventDefault(); grab();
+  const ed = S.editing, old = S.lists[ed.id];
+  const typed = [...new Set(ed.wordsText.split(/[\n,]+/).map(s => s.trim().replace(/^\d+[.)]\s*/, "")).filter(Boolean))].slice(0, 80);
+  if (!typed.length || !ed.title.trim()) return;
+  const prevWords = old ? old.words : [];
+  const list = { id: ed.id || uid(), childId: ed.childId, title: clip(ed.title.trim(), 60), kind: ed.kind === "fixed" ? "fixed" : "patterned",
+    pattern: ed.kind === "fixed" ? "" : clip(ed.pattern, 120), weekOf: ed.testDate ? "" : clip(ed.weekOf, 10), testDate: clip(ed.testDate, 10), format: "", notes: clip(ed.notes, 600),
+    created: old ? old.created : Date.now(),
+    words: typed.map(w => { const p = prevWords.find(x => key(x.w) === key(w)); return p ? { ...p, w: clip(w, 40) } : { w: clip(w, 40) }; }) };
+  if (ed.kind === "fixed") list.words.forEach(w => delete w.rel);
+  S.busy = "Saving…"; render();
+  S.lists[list.id] = list; saveList(list);
+  if (S.sample && list.words.some(w => !w.def)) { S.busy = "Claude is writing card notes…"; render(); await fillWords(list); S.lists[list.id] = list; saveList(list); }
+  S.busy = null; S.listId = list.id; S.childId = list.childId; S.view = "list"; render();
+});
+
+/* ---------- start: render first, then light up storage, voice and Claude ---------- */
+try { S.childId = localStorage.getItem("vocabKid"); } catch (_) {}
+render();
+(async () => {
+  const c = window.claude;
+  const use = n => (c && c.use) ? c.use(n).catch(() => null) : Promise.resolve(null);
+  const [db, user, tts, sample] = await Promise.all([use("db"), use("user"), use("tts"), use("sample")]);
+  S.tts = tts; S.sample = sample;
+  if (sample && sample.limits) { try { const lim = await sample.limits(); S.photoOK = !!(lim && lim.images); } catch (_) {} }
+  if (!db) { S.mode = "local"; render(); return; }
+  S.db = db;
+  if (user) { try { const w = await user.can("data.write"); if (w === false) { S.canWrite = false; S.notice = "You can view these lists but not change them. Ask whoever shared this page to give you Contributor or Editor access."; } } catch (_) {} }
+  const seen = { s: false, l: false, p: false };
+  const slow = setTimeout(() => { if (!(seen.s && seen.l && seen.p)) { S.mode = "slow"; render(); } }, 10000);
+  const settle = k => { seen[k] = true; if (seen.s && seen.l && seen.p) { clearTimeout(slow); if (S.mode !== "ok") { S.mode = "ok"; } } };
+  db.doc("app/settings").onSnapshot(snap => {
+    const d = snap.exists ? snap.data() : null;
+    S.children = Array.isArray(d && d.children) ? d.children.filter(k => k && k.id && k.name).map(k => ({ id: String(k.id), name: String(k.name), theme: THEMES[k.theme] ? k.theme : "grass" })) : [];
+    if (!snap.metadata.fromCache) settle("s");
+    if (S.view !== "kids") render();
+  }, () => { settle("s"); render(); });
+  db.collection("lists").onSnapshot(snap => {
+    const L = {};
+    for (const d of snap.docs) { const v = d.data(); if (v && Array.isArray(v.words)) L[d.id] = { ...v, id: d.id, words: v.words.filter(w => w && w.w).map(w => ({ ...w, w: String(w.w), rel: Array.isArray(w.rel) ? w.rel.map(String) : undefined })) }; }
+    S.lists = L; if (!snap.metadata.fromCache) settle("l");
+    if (S.view !== "edit" && S.view !== "card") render();
+  }, () => { settle("l"); render(); });
+  db.collection("progress").onSnapshot(snap => {
+    const P = {}; for (const d of snap.docs) { const v = d.data(); if (v && v.w && typeof v.w === "object") P[d.id] = { w: v.w }; }
+    S.prog = P; if (!snap.metadata.fromCache) settle("p");
+    if (S.view === "home" || S.view === "list") render();
+  }, () => { settle("p"); });
+})();
+}
+</script>
+</body>
+</html>

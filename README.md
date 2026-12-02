@@ -13,12 +13,13 @@ living-knowledge/index.html   Every project reads the same source now
 design-time-logic/index.html  Digital Sous Chef
 focus-room/index.html         Pit Wall Focus Room write-up
 creature-adventure/index.html Creature Adventure write-up (images load from the game's repo)
+vocab-practice/index.html     School Vocab Practice write-up (screenshots in assets/img, names blurred)
 assets/site.css               one stylesheet for every page
 assets/site.js                back-to-top button
-assets/img/                   SVG figures, plus two PNG share images (LinkedIn needs PNG)
+assets/img/                   SVG figures, two PNG share images (LinkedIn needs PNG), and JPG app screenshots
 ```
 
-Plain HTML, no build step. The nav and footer are repeated in each page, so a change to them means editing all six files.
+Plain HTML, no build step. The nav and footer are repeated in each page, so a change to them means editing all seven files.
 
 ## Off-shoots (their own repos)
 

@@ -8,6 +8,7 @@ Dayn Johnson's AI practice portfolio: how I architect systems, handle permission
 
 ```
 index.html                    the hub
+apps/index.html               Apps: one card per tool, linking to the tool and its write-up
 unpack-ai/index.html          Everyone I've helped with AI started by talking it out
 living-knowledge/index.html   Every project reads the same source now
 design-time-logic/index.html  Digital Sous Chef
@@ -20,9 +21,11 @@ assets/site.js                back-to-top button
 assets/img/                   SVG figures, two PNG share images (LinkedIn needs PNG), and JPG app screenshots
 ```
 
-Plain HTML, no build step. The nav and footer are repeated in each page, so a change to them means editing all seven files.
+Plain HTML, no build step. The nav and footer are repeated in each page, so a change to them means editing all eight files. The nav is Articles · Apps · Resume.
 
 ## Off-shoots (their own repos)
+
+Each tool keeps its own repo and its own address, and the Apps page links to it. When a new tool ships, add a card to `apps/index.html`; don't move the tool into this repo.
 
 - Resume: https://daynwj.github.io/resume/
 - Pit Wall Focus Room (the tool): https://daynwj.github.io/pit-wall-focus-room/

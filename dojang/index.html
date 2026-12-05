@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Created: 2026-12-05 · Written for: Opus 5.5 · Replaces: none (new page) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayn Johnson — The Dojang</title>
+<meta name="description" content="How Dayn Johnson built The Dojang, a phone app that tracks his kids' taekwondo classes, events, testing dates and belts, in one morning with Claude.">
+<link rel="canonical" href="https://daynwj.github.io/ai/dojang/">
+<meta property="og:title" content="Our taekwondo schedule lives on a whiteboard in the window. Now it's on my phone too.">
+<meta property="og:description" content="The Dojang: classes, events, testing dates and belt progress for each kid, read from a photo of the whiteboard. Built in one morning with Claude.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://daynwj.github.io/ai/dojang/">
+<meta property="og:image" content="https://daynwj.github.io/ai/assets/img/dojang-kid.jpg">
+<meta property="og:image:width" content="390">
+<meta property="og:image:height" content="844">
+<meta property="og:image:alt" content="A kid's card in The Dojang: a dragon crest, an orange belt drawn with one black stripe, the next belt, and the belt road.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ai/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ai/assets/site.css">
+<style>
+  .phone{max-width:340px}
+  .strip{border:0!important}
+</style>
+</head>
+<body>
+<div class="page" id="content">
+
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="sitenav" aria-label="Site">
+    <a class="brand" href="/ai/">Dayn Johnson<span class="dot">.</span></a>
+    <ul>
+      <li><a href="/ai/#articles">Articles</a></li>
+      <li><a href="/ai/apps/">Apps</a></li>
+      <li><a href="https://daynwj.github.io/resume/">Resume<span class="out" aria-hidden="true"> ↗</span></a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1 class="thesis">Our taekwondo schedule lives on a whiteboard in the window. Now it's on my phone too.</h1>
+    <p class="standfirst">The Dojang tracks my kids' taekwondo classes, the school's events and testing dates, and where each kid is on their belt road. I built it in one morning with Claude: I brought photos of the whiteboard and the handouts, answered Claude's questions before anything got built, and Claude wrote the code.</p>
+    <div class="links">
+      <a href="#get-a-copy">Get your own copy</a>
+      <a href="/ai/vocab-practice/">The spelling app it borrows from</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sectlabel">Where it started</div>
+      <h2>Three sources, and none of them agreed.</h2>
+      <div class="prose">
+        <p>Both of my kids train at the same taekwondo school. My son is in the junior class, and my daughter is in the little kids' class, which has its own belt system with an animal on every belt. Everything we need to know about the school comes from three places: a handwritten whiteboard in the front window, a stack of printed handouts, and a monthly newsletter.</p>
+        <p>The whiteboard is where the news goes first, and it's hard to work from. There's no year on anything, the lines aren't in date order, and one date I first read as the 10th was the 16th on the printed flyer. The weekly class times aren't on the board at all – they're only on a printed sheet. I'd put our classes on the family calendar as repeating events, and when I checked the calendar against the board, 14 of them landed during the school's holiday closure. Repeating events don't know when the school is closed.</p>
+        <p>I'd also had a dojang idea parked for a few weeks: a "stop and think" page for my son with a belt road and the belt colors. This brought it back as something the whole family could use, with a copy I could hand to other parents at the school.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">How we planned it</div>
+      <h2>Claude asked questions before it built anything.</h2>
+      <div class="prose">
+        <p>I started with one long message (schedule, events, testing dates, each kid's belt, photos of the whiteboard, and a version other parents could use) plus a write-up of what I'd already worked out by hand. Claude came back with six questions, and a couple of the photos changed the plan before any code was written. Every answer turned into a design decision:</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="tag">THE WHOLE SCHEDULE</span>
+          <h3>Every class, not just ours.</h3>
+          <p>We don't go to every class our kids could take, but I wanted the full printed schedule in the app anyway – adult classes included, in case I start. When next year's sheet comes out, I can bring it in from a photo instead of relying on the piece of paper.</p>
+        </li>
+        <li>
+          <span class="tag">TWO BELT SYSTEMS</span>
+          <h3>One for each kid.</h3>
+          <p>The junior and adult classes use eleven belts, white through black, and the handout says every student spends four months at each rank. The little kids' program uses nine belts with an animal on each one. Both are in the app, and each kid gets the one they're in.</p>
+        </li>
+        <li>
+          <span class="tag">BLACK STRIPES</span>
+          <h3>The stripes matter more than the dates.</h3>
+          <p>Kids earn black stripes on a belt before they can test – two stripes to register, according to the newsletter. Both of mine had one, and my son was close to his second. So stripes are one tap to add or take back, with no date attached, and the app says who's eligible next to every testing deadline.</p>
+        </li>
+        <li>
+          <span class="tag">CONFLICTS</span>
+          <h3>The app catches what the calendar can't.</h3>
+          <p>Classes don't show up on days the school is closed, and a class that overlaps an event gets a warning. The first one it caught: the holiday party runs 6:00 to 8:00 PM on a Wednesday, right over both of our Wednesday classes.</p>
+        </li>
+        <li class="turn">
+          <span class="tag">THE PHOTO</span>
+          <h3>I wanted to skip the review step. Claude pushed back.</h3>
+          <p>My first instinct was to have the app save whatever it read from a photo. Claude pointed at my own notes: the 10th-versus-16th mix-up happened to me, reading the board in person. We landed on a check-off list – everything it read, already checked, and you uncheck anything wrong – plus a small chat with Claude's fastest model (Haiku) for when something needs fixing: "the party is the 16th, not the 10th."</p>
+        </li>
+      </ol>
+      <div class="figgrid">
+        <figure>
+          <img class="phone" src="/ai/assets/img/dojang-next.jpg" width="390" height="844" loading="lazy" alt="The Up next screen for Wednesday, December 16: holiday party decorating at 10 AM, the potluck party from 6 to 8 PM, and two classes at 6:15 and 6:45 PM, each with a red warning that it overlaps the party.">
+          <figcaption><b>Up next.</b> Two weeks of classes and events, with the party conflict flagged. The kids here are stand-ins.</figcaption>
+        </figure>
+        <figure>
+          <img class="phone" src="/ai/assets/img/dojang-photo.jpg" width="390" height="844" loading="lazy" alt="The Add events from a photo panel: a check-off list where a holiday party read as December 10 is unchecked with a warning that the app has it on December 16, a registration deadline is marked Already in the app, and a new clinic is checked.">
+          <figcaption><b>The check-off list.</b> Anything the app already has, anything past, and anything that disagrees with a saved date starts unchecked. This one uses a stand-in result.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What changed along the way</div>
+      <h2>Sharing it took a different shape than I expected.</h2>
+      <div class="prose">
+        <p>I wanted to share this with a friend whose son trains at the same school, and hopefully with more parents there. My first idea was one link that every family could use, each with their own kids. Claude checked how these Claude pages handle storage and found that someone outside my account can open the page but can't save anything to it. So every family gets their own copy instead: it starts empty, they publish it in their own Claude account, and their kids stay in their copy. My wife sees ours because I share it with her as an Editor.</p>
+        <p>The calendar went the same way. I want two-way sync with our family calendar, and that's the next update. Other families get an "Add to calendar" file for each event, which works with any calendar app.</p>
+        <p><b>The art grew up.</b> The first characters were round, smiley animal faces. I wanted them older, closer to the crew in <a href="/ai/focus-room/">Pit Wall Focus Room</a> and The Galley, so they became shield crests – a sports-team look that still works small in a list. The little kids' handout has an animal patch in the middle of every belt, so the crests went there too.</p>
+        <p>Everything is drawn from scratch. The school's logo and characters belong to the school's organization, so none of them are copied here.</p>
+      </div>
+      <figure>
+          <img class="strip" src="/ai/assets/img/dojang-crests.svg" width="1080" height="150" loading="lazy" alt="Nine shield crests in a row: turtle, tiger, cheetah, lion, eagle, phoenix, dragon, cobra and panther, each on a dark shield with a colored rim.">
+          <figcaption><b>Nine crests.</b> Each kid picks one, and the little kids' belts carry the crest for that belt's animal on the knot.</figcaption>
+      </figure>
+      <figure>
+        <img class="strip" src="/ai/assets/img/dojang-icons.png" width="1296" height="240" loading="lazy" alt="Five app icons in a row: a blond student seen from behind on a red mat; a cartoon flying side kick on the Korean flag's red and blue circle; the same kick as a black silhouette; a white-uniform figure on navy; and the final version with yellow head, hands and feet.">
+        <figcaption><b>Five tries at the Home Screen icon.</b> A student from behind, then a flying side kick on the taegeuk and trigrams from the flag on the school's wall, then a silhouette, then back to a white uniform on navy so the belt stands out, with a plain head so it isn't a boy or a girl. The emoji yellow was the last call.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <div class="sectlabel">What's in it</div>
+      <h2>Four tabs and a photo button.</h2>
+      <dl class="parts">
+        <div><dt>UP NEXT</dt><dd>The next two weeks: each kid's classes, the school's events, closures, and deadlines with a countdown. Conflicts and testing eligibility show right on the day.</dd></div>
+        <div><dt>KIDS</dt><dd>A crest, the current belt drawn with its black stripes, the next belt, the earliest test date (four months at each rank), and the belt road with the date each belt was earned. "Ranked up!" moves to the next belt and can be undone.</dd></div>
+        <div><dt>CLASSES</dt><dd>Each kid's classes come from the printed schedule, picked with checkboxes. The schedule tab shows every class and marks the ones your kids go to.</dd></div>
+        <div><dt>EVENTS</dt><dd>Events, testing, deadlines, closures and camps, each with an Add to calendar file. Add one by hand or from a photo.</dd></div>
+        <div><dt>FROM A PHOTO</dt><dd>Whiteboard, flyer, newsletter page or sign-up sheet for events. The printed sheet for the schedule, which comes back as a list of what was added, moved or removed before anything changes.</dd></div>
+        <div><dt>THE WORKSHOP</dt><dd>A short chat with Haiku about the same photo, for fixing what it read. You can talk instead of typing in Chrome or the Claude desktop app.</dd></div>
+      </dl>
+      <div class="figgrid">
+        <figure>
+          <img class="phone" src="/ai/assets/img/dojang-kid.jpg" width="390" height="844" loading="lazy" alt="A junior student's card: dragon crest, orange belt with one black stripe, minus and plus stripe buttons, Next belt Yellow with an earliest test around January 2027, a Ranked up to Yellow button, and the start of the belt road.">
+          <figcaption><b>A junior belt.</b> One stripe on, one to go before testing. The name is a stand-in.</figcaption>
+        </figure>
+        <figure>
+          <img class="phone" src="/ai/assets/img/dojang-tigers.jpg" width="390" height="844" loading="lazy" alt="A little kids' program card: panther crest, a yellow-striped white belt with a cheetah crest on the knot, one black stripe, the belt road with a crest on each belt and dates under the earned ones, and three classes.">
+          <figcaption><b>A little kids' belt.</b> The crest on the knot changes with each belt.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img class="phone" src="/ai/assets/img/dojang-schedule.jpg" width="390" height="844" loading="lazy" alt="The Class schedule tab: Monday's classes from 12:30 to 7:15 PM with colored dots for each program, and a red edge on the two classes the stand-in kids attend.">
+          <figcaption><b>The whole printed schedule.</b> The red edge marks your kids' classes.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">Process notes</div>
+      <h2>A few things from build day.</h2>
+      <div class="prose">
+        <p>Claude tested each version in a phone-sized browser with stand-in kids (Sam and Riley, who don't exist) and a stand-in photo result. The real photo reading and the workshop only work inside Claude, so the first whiteboard photo is the real test. The screenshots here use the same stand-ins.</p>
+        <p>The Home Screen icon took a workaround. A Claude page can't set its own icon, so I keep a tiny page on this site that carries the icon and forwards to the app, the same trick I used for The Galley.</p>
+      </div>
+    </section>
+
+    <section id="get-a-copy">
+      <div class="sectlabel">Get your own copy</div>
+      <h2>You can set up your own in Claude.</h2>
+      <div class="prose">
+        <p>The app runs inside Claude, so a copy belongs to whoever publishes it, with its own storage. This one starts empty: no school, no schedule, no kids, nothing of ours. You'll need to be signed in to Claude on a plan that can publish artifacts.</p>
+        <p><b>1. Download the file.</b> <a href="/ai/dojang/the-dojang.html" download="the-dojang.html">Download the-dojang.html</a> and save it to Files.</p>
+        <p><b>2. Open Claude, attach the file, and paste this:</b></p>
+      </div>
+      <div class="callout">
+        <p>Publish this file as an artifact for me. Then declare these capabilities on it: user, downloads, dictation, sample with images turned on, and db with two rules: path "family" with read admin and write admin, and path "studio" with read view and write admin. Send me the link when it's done.</p>
+      </div>
+      <div class="prose" style="margin-top:24px">
+        <p><b>3. Add your school's schedule.</b> Open the link, go to Class schedule, tap Update from photo, and take a picture of the printed schedule. Check the list and save.</p>
+        <p><b>4. Add your kids</b> on the Kids tab: name, belt system, current belt, stripes, and a crest. Then check the classes they go to.</p>
+        <p><b>5. Add events</b> from a photo of the whiteboard or the newsletter on the Events tab.</p>
+        <p><b>6. Share it with your partner</b> from the Share menu as an <b>Editor</b>. Your kids are visible only to you and your Editors.</p>
+        <p><b>7. Put it on your Home Screen.</b> Open the link in Safari, then Share &gt; Add to Home Screen. The icon will most likely be Claude's.</p>
+        <p>The first time you read a photo, Claude asks you to allow it, and photo reading uses your own Claude account. The full setup notes are in the <a href="https://github.com/daynwj/ai/tree/main/dojang">README on GitHub</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="close">
+    <h2>Next up: two-way sync with our family calendar.</h2>
+    <p>Our kids' weekly classes go on the calendar as repeating events that skip closures, and new events come from the app after I approve them. After that, the first real whiteboard photo, and the December testing.</p>
+    <p>If your kids train too and you set up your own copy, let me know how it goes!</p>
+    <div class="nextlinks">
+      <a href="/ai/vocab-practice/">School Vocab Practice</a>
+      <a href="/ai/galley/">The Galley</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+    <p class="credits-line">Idea and design calls: me · Code and art: Claude, drawn from scratch</p>
+  </div>
+
+  <div class="foot">
+    <span>Dayn Johnson · Charlotte, NC</span>
+    <span><a href="https://daynwj.github.io/resume/">Resume</a> · <a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="mailto:daynwj@gmail.com">daynwj@gmail.com</a></span>
+    <span class="stamp">First published <time datetime="2026-12-05">December 5, 2026</time></span>
+  </div>
+
+</div>
+
+<a class="totop" href="#content" aria-label="Back to top"><span class="arr" aria-hidden="true">↑</span>Back to top</a>
+<script src="/ai/assets/site.js" defer></script>
+</body>
+</html>

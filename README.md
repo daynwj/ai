@@ -16,12 +16,15 @@ focus-room/index.html         Pit Wall Focus Room write-up
 creature-adventure/index.html Creature Adventure write-up (images load from the game's repo)
 vocab-practice/index.html     School Vocab Practice write-up (screenshots in assets/img, names blurred)
 vocab-practice/school-vocab-practice.html + README.md   empty starter copy of the app, with setup steps
+dojang/index.html             The Dojang write-up (screenshots use stand-in kids)
+dojang/the-dojang.html + README.md   empty starter copy of the app, with setup steps
+go/<app>/index.html           home-screen launchers for private Claude apps (open with ?stay to add to the home screen)
 assets/site.css               one stylesheet for every page
 assets/site.js                back-to-top button
 assets/img/                   SVG figures, two PNG share images (LinkedIn needs PNG), and JPG app screenshots
 ```
 
-Plain HTML, no build step. The nav and footer are repeated in each page, so a change to them means editing all eight files. The nav is Articles · Apps · Resume.
+Plain HTML, no build step. The nav and footer are repeated in each page, so a change to them means editing all nine files. The nav is Articles · Apps · Resume.
 
 ## Off-shoots (their own repos)
 

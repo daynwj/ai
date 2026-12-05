@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://daynwj.github.io/ai/vocab-practice/">
 <meta property="og:image" content="https://daynwj.github.io/ai/assets/img/vocab-card.jpg">
 <meta property="og:image:width" content="780">
-<meta property="og:image:height" content="1688">
-<meta property="og:image:alt" content="A practice card for the word gnat, with its pronunciation, a silent-letter tip, a definition, a sentence, and three more words with the same pattern.">
+<meta property="og:image:height" content="1400">
+<meta property="og:image:alt" content="A practice card for the word gnat, with its pronunciation, a silent-letter tip, a definition, a sentence, and back, X, check, and next buttons.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/ai/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,7 +72,7 @@
         <li>
           <span class="tag">THE QUIZ</span>
           <h3>A check mark and an X, nothing else.</h3>
-          <p>I wanted marking an answer to feel like a swipe, so it's a big ✓ or ✗ (or swipe the card right or left). A miss flags the word for follow-up automatically. Two right in a row marks it "got it."</p>
+          <p>Marking an answer is one tap: a big ✓ or ✗. A miss flags the word for follow-up automatically, and two right in a row marks it "got it." (I first had swiping mark the card right or wrong. It didn't survive real use – more on that below.)</p>
         </li>
         <li>
           <span class="tag">GOT IT</span>
@@ -82,7 +82,7 @@
         <li>
           <span class="tag">THE CARD</span>
           <h3>Everything on one screen.</h3>
-          <p>Since the grown-up is the one holding the phone, there's no flipping. The word, a pronunciation guide, a definition, a sentence, and a "Say it" button are all right there. I asked for definitions on every list, even though most of these words aren't hard yet – they will be.</p>
+          <p>Since the grown-up is the one holding the phone, there's no flipping. The word, a pronunciation guide, a definition, a sentence, and a speaker button to hear it are all right there. I asked for definitions on every list, even though most of these words aren't hard yet – they will be.</p>
         </li>
         <li>
           <span class="tag">THE WORLDS</span>
@@ -97,8 +97,8 @@
       </ol>
       <div class="figgrid">
         <figure>
-          <img src="/ai/assets/img/vocab-card.jpg" width="780" height="1688" loading="lazy" alt="A practice card for the word gnat: pronunciation NAT, noun, a tip that says silent g before n, a definition, a sentence with a Say the sentence button, three more words with the same pattern, Follow up and Got it buttons, and a big red X and green check at the bottom over a spring forest background.">
-          <figcaption><b>One word, one screen.</b> The red X and green check sit where a thumb lands.</figcaption>
+          <img src="/ai/assets/img/vocab-card.jpg" width="780" height="1400" loading="lazy" alt="A practice card for the word gnat: pronunciation NAT, noun, a tip that says silent g before n, a definition, and a sentence with a speaker button. A Show button sits at the top, and one row at the bottom holds a back arrow, a big red X, a big green check, and a next arrow, over a spring forest background.">
+          <figcaption><b>One word, one screen.</b> Back, ✗, ✓, and Next in one row where a thumb lands. The list name is blurred.</figcaption>
         </figure>
         <figure>
           <img src="/ai/assets/img/vocab-home.jpg" width="780" height="1688" loading="lazy" alt="The home screen titled School Vocab Practice: two kid buttons (blurred), a pattern list with 10 words and a full green progress bar, and a fixed list of 50 words with a test date of Wednesday, December 16. List names are blurred.">
@@ -144,8 +144,9 @@
         <div><dt>KIDS</dt><dd>As many as you need, each with a name and one of six worlds: Volcano, Ocean, Spring Forest, Thunderstorm, Treasure Cave, or Mountains.</dd></div>
         <div><dt>LISTS</dt><dd>Words, a list name, a test date, pattern or fixed, and notes. Upcoming lists sit on top, and earlier ones move down once the test date passes.</dd></div>
         <div><dt>CARDS</dt><dd>Shuffled every round, never the same word twice in a row. Follow-up words show up twice, and "got it" words show up less often.</dd></div>
-        <div><dt>THE QUIZ</dt><dd>✓ or ✗, or swipe. A miss flags the word, and the end of each round offers a quick pass through just the misses.</dd></div>
-        <div><dt>VOICE</dt><dd>"Say it" reads the word, and "Say the sentence" reads it in context, so we can check our own pronunciation.</dd></div>
+        <div><dt>THE QUIZ</dt><dd>✓ or ✗ marks a card. Swipe or use the arrows to go back and forth, and re-mark any card you go back to. A miss flags the word, and the end of each round offers a quick pass through just the misses.</dd></div>
+        <div><dt>SHOW</dt><dd>Toggles for what each card shows: definition, sentence, tip, same-pattern words, and the Follow up / Got it buttons. Saved per phone.</dd></div>
+        <div><dt>VOICE</dt><dd>Speaker buttons read the word and the sentence, so we can check our own pronunciation.</dd></div>
         <div><dt>CARD NOTES</dt><dd>Claude writes them when a list is saved. The two lists we started with were written in the build itself and checked against the sheets.</dd></div>
         <div><dt>SHARED</dt><dd>Lists, flags, and progress are the same on my phone and my wife's.</dd></div>
       </dl>
@@ -167,6 +168,16 @@
       <div class="prose">
         <p>Before anything went live, Claude tested the whole flow in a phone-sized browser with stand-in data: switching kids, running rounds, flagging words, changing worlds, and loading a list from the photo of this week's sheet. Three pieces can't be tested that way, because they only work inside Claude: the voice, the card notes Claude writes for a new list, and the real photo reading (the photo test used a stand-in answer). The first time we use each one, our phones will ask for permission.</p>
         <p>The changes I asked for after seeing it on my phone all made it simpler: one date instead of two, fewer fields, and no shortcut that skipped choosing a kid.</p>
+      </div>
+    </section>
+
+    <section id="update">
+      <div class="sectlabel">Update · December 5</div>
+      <h2>A few days of real practice changed two things.</h2>
+      <div class="prose">
+        <p><b>Swiping to mark didn't work at the table.</b> It was a good idea on paper, but my son would want to go back to a word he'd just done, and once I'd swiped past it, there was no way back without restarting the list. Now swiping just pages through the cards (left for the next one, right to go back), there are Back and Next arrows on either side of ✓ and ✗, and if you go back to a card you already marked, tapping the other button replaces the mark instead of counting twice.</p>
+        <p><b>The card didn't fit on my phone.</b> Opened from claude.ai, with its toolbar across the top, I had to scroll to reach the buttons. So the card got tighter: the count moved up into the title line, the word got a little smaller, "Say it" became a speaker icon, and Back, ✗, ✓, and Next share one row at the bottom that never moves. The bigger change is a Show button that lets you pick what each card shows (definition, sentence, tip, same-pattern words, and the Follow up / Got it buttons), saved on each phone. Same-pattern words and the flag buttons start off, since ✓ and ✗ already handle the flags.</p>
+        <p>Both changes went out to the app without touching any of our saved lists or progress, and the starter copy below has them too.</p>
       </div>
     </section>
 
@@ -206,7 +217,7 @@
   <div class="foot">
     <span>Dayn Johnson · Charlotte, NC</span>
     <span><a href="https://daynwj.github.io/resume/">Resume</a> · <a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="mailto:daynwj@gmail.com">daynwj@gmail.com</a></span>
-    <span class="stamp">First published <time datetime="2026-12">December 2026</time> · Updated <time datetime="2026-12-02">December 2, 2026</time> with a starter copy</span>
+    <span class="stamp">First published <time datetime="2026-12">December 2026</time> · Updated <time datetime="2026-12-05">December 5, 2026</time></span>
   </div>
 
 </div>

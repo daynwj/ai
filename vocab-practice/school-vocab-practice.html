@@ -74,8 +74,36 @@ button:disabled{opacity:.5;cursor:default}
 .flags{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .flag[aria-pressed=true].fu{background:var(--bad);color:#fff}
 .flag[aria-pressed=true].got{background:var(--gold);color:var(--ink)}
-.dock{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:4px}
+.dock{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));display:grid;gap:10px;margin-top:4px}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.navb{min-height:52px;background:rgba(255,253,248,.95);color:var(--ink)}
+.count{font:900 15px system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}
+.marks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.marked{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 10px;border-radius:12px;border:2px solid var(--line);font:800 13px system-ui,sans-serif}
+.marked.ok{background:#d6f5df;color:#145c2c}.marked.miss{background:#ffd6cf;color:#8a1c0c}
 .big{min-height:74px;border-radius:37px;font-size:20px;color:#fff}
+body[data-view=card] main{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.cv{display:flex;flex-direction:column;gap:10px;height:calc(100dvh - max(14px,env(safe-area-inset-top)) - 14px - env(safe-area-inset-bottom))}
+.cvtop{display:flex;align-items:center;gap:8px}
+.cvt{flex:1;display:flex;flex-direction:column;line-height:1.2;color:#fff;text-shadow:0 1px 2px #000;overflow:hidden}
+.cvt b{font:900 17px system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvt span{font:700 13px system-ui,sans-serif}
+.cvtop button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.cvcard{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:22px}
+.cvcard .panel{margin:0;min-height:100%}
+.cv .card{padding:14px 16px}
+.wrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cv .word{font-size:clamp(34px,11vw,46px);margin:0}
+.sayb{min-width:48px;padding:0 10px}
+.cv .pron{font-size:17px}.cv .pron i{font-weight:400;font-size:15px;margin-left:6px}
+.cv .tip{margin-top:10px;padding:7px 10px;font-size:15px}
+.cv .lbl{margin:10px 0 2px;display:flex;align-items:center;gap:6px}
+.say2{min-height:28px;padding:0 8px;border-width:2px;box-shadow:none;border-radius:10px}
+.cv .sent{font-size:17px;line-height:1.4}
+.cv .marked{margin-top:6px}
+.cvdock{display:grid;grid-template-columns:56px 1fr 1fr 56px;gap:8px;align-items:center}
+.cvdock .navb{padding:0;min-height:64px;border-radius:20px}.cvdock .big{min-height:64px}
+.showp{margin:0;padding:12px 14px}.tgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tg{min-height:36px;padding:0 12px;font-size:14px;box-shadow:none;border-width:2px}.tg[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 .big.no{background:var(--bad)}.big.yes{background:var(--good)}
 .skip{min-height:52px;background:rgba(255,253,248,.95);color:var(--ink)}
 label{display:block;font:800 14px system-ui,sans-serif;margin:14px 0 6px}
@@ -187,6 +215,8 @@ const sceneSvg = (t, gid, ratio = "xMidYMax slice") => `<svg viewBox="0 0 400 86
 const S = { children: [], lists: {}, prog: {}, childId: null, view: "home", listId: null, deck: [], idx: 0, round: null, editing: null, kidsDraft: null,
   db: null, tts: null, sample: null, canWrite: true, mode: "loading", notice: "" };
 let curTheme = null;
+S.show = { def: true, sent: true, tip: true, rel: false, flags: false };
+try { Object.assign(S.show, JSON.parse(localStorage.getItem("vocabShow") || "{}")); } catch (_) {}
 
 function child() { return S.children.find(c => c.id === S.childId) || S.children[0] || null; }
 function applyTheme() {
@@ -231,19 +261,28 @@ function setStat(lid, w, patch) {
 }
 function mark(right) {
   const c = S.deck[S.idx]; if (!c) return;
-  const st = stat(S.listId, c.w);
+  const prev = S.round.marks[S.idx];
+  if (prev) {   // re-marking a card you went back to: undo its first mark, then apply the new one
+    const p = S.prog[S.listId] = { w: { ...progOf(S.listId) } };
+    if (prev.before) p.w[key(c.w)] = prev.before; else delete p.w[key(c.w)];
+  }
+  const before = progOf(S.listId)[key(c.w)], st = before || {};
   if (right) {
     const s = (st.s || 0) + 1;
     // two right in a row = got it; that also clears a follow-up flag
     setStat(S.listId, c.w, { r: (st.r || 0) + 1, s, got: s >= 2 ? true : !!st.got, fu: s >= 2 ? false : !!st.fu });
-    S.round.right++;
   } else {
     setStat(S.listId, c.w, { x: (st.x || 0) + 1, s: 0, got: false, fu: true });
-    S.round.wrong++; if (!S.round.missed.includes(c.w)) S.round.missed.push(c.w);
   }
-  next();
+  S.round.marks[S.idx] = { right, before: prev ? prev.before : (before ? { ...before } : null) };
+  go(1);
 }
-function next() { S.idx++; if (S.idx >= S.deck.length) S.view = "done"; render(); window.scrollTo(0, 0); }
+function go(step) {   // move through the deck; past the last card is the round summary
+  S.idx = Math.max(0, Math.min(S.deck.length, S.idx + step));
+  S.view = S.idx >= S.deck.length ? "done" : "card"; render(); window.scrollTo(0, 0);
+}
+const tally = () => { const m = Object.values(S.round.marks); return { right: m.filter(x => x.right).length, wrong: m.filter(x => !x.right).length }; };
+const missed = () => [...new Set(Object.entries(S.round.marks).filter(([, m]) => !m.right).map(([i]) => S.deck[i].w))];
 
 /* ---------- building a deck: shuffled, got-it words show up less, follow-ups more ---------- */
 function buildDeck(list, mode, startWord) {
@@ -261,7 +300,7 @@ function buildDeck(list, mode, startWord) {
     const j = items.findIndex((x, k) => k > i && x.w !== items[i].w); if (j > 0) [items[i], items[j]] = [items[j], items[i]];
   }
   if (startWord) { const k = items.findIndex(x => x.w === startWord); if (k > 0) items.unshift(items.splice(k, 1)[0]); else if (k < 0) items.unshift(list.words.find(x => x.w === startWord)); }
-  S.deck = items; S.idx = 0; S.round = { right: 0, wrong: 0, missed: [], mode }; S.view = "card";
+  S.deck = items; S.idx = 0; S.round = { marks: {}, mode }; S.view = "card";
 }
 
 /* ---------- views ---------- */
@@ -317,40 +356,48 @@ function vList() {
 
 function vCard() {
   const l = S.lists[S.listId], c = S.deck[S.idx]; if (!l || !c) { S.view = "list"; return vList(); }
-  const st = stat(l.id, c.w), pat = l.kind !== "fixed";
-  return `<div class="top"><button class="ghost small" data-a="list" aria-label="Back to list">${I.back()}</button><h1 style="font-size:19px">${esc(l.title)}</h1></div>
-    <div id="cardWrap"><div class="panel card">
-      <div class="cardTop"><span>${S.idx + 1} of ${S.deck.length}${S.round.mode === "fu" ? " · follow-ups" : ""}</span><span>${S.round.right} right · ${S.round.wrong} to practice</span></div>
-      <div class="row" style="justify-content:space-between;align-items:flex-end">
-        <div class="word">${esc(c.w)}</div>
-        ${S.tts ? `<button class="small" data-a="say" aria-label="Say the word">${I.sound()} Say it</button>` : ""}
-      </div>
-      ${c.pron ? `<div class="pron">${esc(c.pron)}</div>` : ""}${c.pos ? `<div class="pos">${esc(c.pos)}</div>` : ""}
-      ${c.tip ? `<div class="tip">${esc(c.tip)}</div>` : ""}
-      ${c.def ? `<div class="lbl">Definition</div><div>${esc(c.def)}</div>` : `<p class="note" style="margin-top:12px">No card notes yet for this word.</p>`}
-      ${c.sent ? `<div class="lbl">Use it in a sentence</div><div class="sent">${esc(c.sent)}</div>${S.tts ? `<button class="small" style="margin-top:8px" data-a="saysent">${I.sound(18)} Say the sentence</button>` : ""}` : ""}
-      ${pat && c.rel && c.rel.length ? `<div class="lbl">Same pattern — try these too</div><div class="rel">${c.rel.map(r => `<span>${esc(r)}</span>`).join("")}</div>` : ""}
-      <div class="flags">
-        <button class="flag fu small" aria-pressed="${!!st.fu}" data-a="tfu">${I.flag(16)} Follow up</button>
-        <button class="flag got small" aria-pressed="${!!st.got}" data-a="tgot">${I.star(16)} Got it</button>
-      </div>
-    </div></div>
-    <div class="dock">
-      <button class="big no" data-a="no" aria-label="Missed it">${I.x(30)}</button>
-      <button class="skip small" data-a="skip">Skip</button>
-      <button class="big yes" data-a="yes" aria-label="Got it right">${I.check(30)}</button>
+  const st = stat(l.id, c.w), pat = l.kind !== "fixed", sh = S.show, m = S.round.marks[S.idx], t = tally();
+  const tog = (k, label) => `<button class="tg" aria-pressed="${!!sh[k]}" data-a="show" data-k="${k}">${label}</button>`;
+  return `<div class="cv">
+    <div class="cvtop">
+      <button class="ghost small" data-a="list" aria-label="Back to list">${I.back()}</button>
+      <div class="cvt"><b>${esc(l.title)}</b><span>${S.idx + 1} of ${S.deck.length} · ${t.right} right · ${t.wrong} to practice</span></div>
+      <button class="ghost small" data-a="showp" aria-pressed="${!!S.showPanel}">Show</button>
     </div>
-    <p class="note" style="text-align:center;color:#fff;text-shadow:0 1px 2px #000">Swipe the card right for correct, left for missed.</p>`;
+    ${S.showPanel ? `<div class="panel showp"><b>Show on each card</b><div class="tgs">
+      ${tog("def", "Definition")}${tog("sent", "Sentence")}${tog("tip", "Tip")}${pat ? tog("rel", "Same-pattern words") : ""}${tog("flags", "Follow up / Got it buttons")}</div>
+      <p class="note">Saved on this phone. Swipe left for the next card, right to go back.</p></div>` : ""}
+    <div id="cardWrap" class="cvcard"><div class="panel card">
+      <div class="wrow"><div class="word">${esc(c.w)}</div>
+        ${S.tts ? `<button class="small sayb" data-a="say" aria-label="Say the word">${I.sound()}</button>` : ""}</div>
+      <div class="pron">${esc(c.pron || "")}${c.pos ? ` <i>${esc(c.pos)}</i>` : ""}</div>
+      ${m ? `<div class="marked ${m.right ? "ok" : "miss"}">${m.right ? I.check(14) + " Marked right" : I.x(14) + " Marked missed"} · tap ✓ or ✗ to change</div>` : ""}
+      ${sh.tip && c.tip ? `<div class="tip">${esc(c.tip)}</div>` : ""}
+      ${sh.def ? (c.def ? `<div class="lbl">Definition</div><div>${esc(c.def)}</div>` : `<p class="note">No card notes yet for this word.</p>`) : ""}
+      ${sh.sent && c.sent ? `<div class="lbl">Sentence ${S.tts ? `<button class="say2" data-a="saysent" aria-label="Say the sentence">${I.sound(16)}</button>` : ""}</div><div class="sent">${esc(c.sent)}</div>` : ""}
+      ${sh.rel && pat && c.rel && c.rel.length ? `<div class="lbl">Same pattern</div><div class="rel">${c.rel.map(r => `<span>${esc(r)}</span>`).join("")}</div>` : ""}
+      ${sh.flags ? `<div class="flags">
+        <button class="flag fu small" aria-pressed="${!!st.fu}" data-a="tfu">${I.flag(16)} Follow up</button>
+        <button class="flag got small" aria-pressed="${!!st.got}" data-a="tgot">${I.star(16)} Got it</button></div>` : ""}
+    </div></div>
+    <div class="cvdock">
+      <button class="navb" data-a="prev" aria-label="Previous card" ${S.idx === 0 ? "disabled" : ""}>${I.back(24)}</button>
+      <button class="big no" data-a="no" aria-label="Missed it">${I.x(30)}</button>
+      <button class="big yes" data-a="yes" aria-label="Got it right">${I.check(30)}</button>
+      <button class="navb" data-a="fwd" aria-label="Next card"><span style="display:inline-flex;transform:scaleX(-1)">${I.back(24)}</span></button>
+    </div>
+  </div>`;
 }
 
 function vDone() {
-  const r = S.round, l = S.lists[S.listId];
+  const t = tally(), ms = missed(), l = S.lists[S.listId];
   return `<div class="panel done"><h2>Round done!</h2>
-    <div class="score">${r.right} <span style="font-size:24px;color:var(--soft)">right</span></div>
-    ${r.missed.length ? `<p>These get a follow-up flag:</p><div class="miss">${r.missed.map(w => `<span class="chip" style="background:#ffd6cf;font-size:15px;font-family:Andika,system-ui">${esc(w)}</span>`).join("")}</div>` : `<p>Nothing missed this round.</p>`}
+    <div class="score">${t.right} <span style="font-size:24px;color:var(--soft)">right</span></div>
+    ${ms.length ? `<p>These get a follow-up flag:</p><div class="miss">${ms.map(w => `<span class="chip" style="background:#ffd6cf;font-size:15px;font-family:Andika,system-ui">${esc(w)}</span>`).join("")}</div>` : `<p>Nothing missed this round.</p>`}
     <div class="row" style="justify-content:center;margin-top:14px">
-      ${r.missed.length ? `<button class="pri" data-a="go" data-m="fu">Practice the misses</button>` : ""}
-      <button ${r.missed.length ? "" : 'class="pri"'} data-a="go" data-m="all">Shuffle again</button>
+      ${ms.length ? `<button class="pri" data-a="go" data-m="fu">Practice the misses</button>` : ""}
+      <button ${ms.length ? "" : 'class="pri"'} data-a="go" data-m="all">Shuffle again</button>
+      <button data-a="prev">${I.back(18)} Last card</button>
       <button data-a="list">Back to ${esc(l ? l.title : "list")}</button></div></div>`;
 }
 
@@ -451,7 +498,7 @@ function vKids() {
 }
 
 function render() {
-  applyTheme();
+  applyTheme(); document.body.dataset.view = S.view;
   const banner = (S.mode === "local" ? `<div class="banner">Practice works, but nothing saves here. Open this page signed in to Claude to keep lists and progress.</div>`
     : S.mode === "slow" ? `<div class="banner">Still reaching your saved lists… if this sticks, check your connection.</div>` : "") +
     (S.notice ? `<div class="banner">${esc(S.notice)}</div>` : "");
@@ -461,12 +508,14 @@ function render() {
 }
 
 /* ---------- swipe the card ---------- */
-function bindSwipe() {
+function bindSwipe() {   // swiping pages through the deck; it never marks a card
   const el = $("#cardWrap"); let x0 = null, dx = 0;
   el.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; x0 = e.clientX; dx = 0; el.style.transition = "none"; });
-  el.addEventListener("pointermove", e => { if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) > 8) el.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`; });
+  el.addEventListener("pointermove", e => { if (x0 === null) return; dx = e.clientX - x0;
+    if (S.idx === 0 && dx > 0) dx = dx / 4;   // nothing before the first card: just a little give
+    if (Math.abs(dx) > 8) el.style.transform = `translateX(${dx}px)`; });
   const end = () => { if (x0 === null) return; x0 = null; el.style.transition = ""; el.style.transform = "";
-    if (dx > 90) mark(true); else if (dx < -90) mark(false); };
+    if (dx < -70) go(1); else if (dx > 70 && S.idx > 0) go(-1); };
   el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
 }
 
@@ -510,7 +559,10 @@ document.addEventListener("click", async e => {
     case "one": buildDeck(l, "all", b.dataset.w); break;
     case "yes": return mark(true);
     case "no": return mark(false);
-    case "skip": return next();
+    case "showp": S.showPanel = !S.showPanel; break;
+    case "show": S.show[b.dataset.k] = !S.show[b.dataset.k]; try { localStorage.setItem("vocabShow", JSON.stringify(S.show)); } catch (_) {} break;
+    case "prev": return go(-1);
+    case "fwd": return go(1);
     case "tfu": { const c = S.deck[S.idx], st = stat(l.id, c.w); setStat(l.id, c.w, { fu: !st.fu, got: st.fu ? !!st.got : false }); break; }
     case "tgot": { const c = S.deck[S.idx], st = stat(l.id, c.w); setStat(l.id, c.w, { got: !st.got, fu: st.got ? !!st.fu : false, s: st.got ? 0 : 2 }); break; }
     case "say": case "saysent": { const c = S.deck[S.idx]; if (!S.tts || !c) return;
@@ -540,6 +592,10 @@ function grab() {   // keep typed form values when a button re-renders the form
 }
 function grabKids() { document.querySelectorAll(".kname").forEach(el => { S.kidsDraft[+el.dataset.i].name = el.value; }); }
 
+document.addEventListener("keydown", e => {
+  if (!["card", "done"].includes(S.view) || e.target.closest("input,textarea,[contenteditable]")) return;
+  if (e.key === "ArrowRight" && S.view === "card") go(1); else if (e.key === "ArrowLeft") go(-1);
+});
 document.addEventListener("submit", async e => {
   if (e.target.id !== "ef") return; e.preventDefault(); grab();
   const ed = S.editing, old = S.lists[ed.id];

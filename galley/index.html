@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Created: 2026-12-02 · Written for: Opus 5.5 · Replaces: none (new page) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayn Johnson — The Galley</title>
+<meta name="description" content="How Dayn Johnson built The Galley, a private recipe app inside Claude, shelved it the same day, and brought it back once it had room to talk a recipe through.">
+<link rel="canonical" href="https://daynwj.github.io/ai/galley/">
+<meta property="og:title" content="I shelved my recipe app the same day I built it.">
+<meta property="og:description" content="The Galley: a private recipe app inside Claude. It came back once it had a workshop for talking a recipe through before the card gets built.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://daynwj.github.io/ai/galley/">
+<meta property="og:image" content="https://daynwj.github.io/ai/assets/img/og-galley.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="The Galley: a dark galley kitchen drawn in code, with a range hood light shining on a cast iron skillet over a blue flame.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ai/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ai/assets/site.css">
+</head>
+<body>
+<div class="page" id="content">
+
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="sitenav" aria-label="Site">
+    <a class="brand" href="/ai/">Dayn Johnson<span class="dot">.</span></a>
+    <ul>
+      <li><a href="/ai/#articles">Articles</a></li>
+      <li><a href="/ai/apps/">Apps</a></li>
+      <li><a href="https://www.linkedin.com/in/daynjohnson/">LinkedIn<span class="out" aria-hidden="true"> ↗</span></a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1 class="thesis">I shelved my recipe app the same day I built it.</h1>
+    <p class="standfirst">The Galley is a private recipe app that runs inside Claude. It holds my recipe library, my household's food notes, and a workshop where I talk a recipe through before the card gets built. That workshop is the reason it exists. The first version didn't have one, and I put the whole thing on hold within hours.</p>
+    <div class="links">
+      <a href="/ai/design-time-logic/">The system it grew out of</a>
+      <a href="/ai/focus-room/">Where the drawn look came from</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sectlabel">Where it started</div>
+      <h2>My recipes lived in Notion, and I cooked from a Claude project.</h2>
+      <div class="prose">
+        <p>For months my meal planning has run through <a href="/ai/design-time-logic/">Digital Sous Chef</a>: a Claude project that reads my recipes, food profile, and kitchen reference out of Notion and writes recipe cards I cook from. It works. What I wanted was something on my phone that opened straight to "what do you want to cook?" – search what I already have first, and only go looking for something new when I don't have it.</p>
+        <p>I also wanted to stop typing recipes in. A screenshot, a photo of a cookbook page, a handwritten card from my mother-in-law, or a link should all turn into a card, the way Paprika does it.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">The first version</div>
+      <h2>Search, cards, and photo import, built in stages.</h2>
+      <div class="prose">
+        <p>The first stage was the core: ask what I want to cook, see my own recipes that match, then offer a new one from a web search if nothing fits. Import from photos, screenshots, links, or pasted text. A drawn galley kitchen across the top – a range hood with its light on, cast iron on the flame, steam off a stock pot – in the same drawn-in-code style as my <a href="/ai/focus-room/">focus room</a>, and a layout that switches on its own when I open it on a tablet.</p>
+        <p>Then I moved the library in. The Galley holds the recipes, the food profile, and the kitchen reference itself now, one copy of each, with screens to review and edit them. Notion became a frozen archive: nothing deleted, nothing new added there.</p>
+      </div>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/galley-home.jpg" width="780" height="1688" loading="lazy" alt="The Galley home screen: a drawn galley kitchen across the top with a range hood, a skillet and a steaming stock pot, then three choices: What do you want to cook, Add a recipe, and Your kitchen. Below them is a line to pick up an unfinished Greek chicken with couscous workshop.">
+          <figcaption><b>Three doors.</b> Cook, add, or open the kitchen, plus a line to pick up the last workshop.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/galley-card.jpg" width="780" height="1688" loading="lazy" alt="The Overview of a card for slow cooker chuck roast with marinara and potatoes: prep 20 to 30 minutes, cook 7 to 8 hours, serves 4, buttons to make it at half, 1, 1½, 2, or 3 times, a fork point to serve the sauce on the side, and the list of tools.">
+          <figcaption><b>The Overview, read before starting.</b> Times as ranges, the scale buttons, and the fork point up top.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">Why I shelved it</div>
+      <h2>The app didn't leave room for the back-and-forth.</h2>
+      <div class="prose">
+        <p>After testing that first version, I put it on hold and went back to Notion and the Claude project. The reason was how I actually cook: I rarely take a recipe as written. I go back and forth with Claude (Haiku, mostly) until it's right – I have a roast, some broth, and potatoes, should this go in the Instant Pot or the slow cooker, what can I swap for the thing I'm out of. The app could find and show a recipe, but it couldn't have that conversation.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What brought it back</div>
+      <h2>A workshop for talking it through first.</h2>
+      <div class="prose">
+        <p>So the missing piece became the main feature. The workshop is a chat inside The Galley, running on Haiku, where I can type or dictate what I've got and what I'm thinking. A few rules came straight from how I cook:</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="tag">PLAN FIRST</span>
+          <h3>A rough plan before any card.</h3>
+          <p>The workshop keeps a running ingredient-and-method plan as we talk. The card only gets built when I say so, and then I review the card.</p>
+        </li>
+        <li>
+          <span class="tag">REAL MEASUREMENTS</span>
+          <h3>Never "1 medium carrot."</h3>
+          <p>Every ingredient comes with an actual amount, because a medium carrot in my kitchen isn't a medium carrot in yours.</p>
+        </li>
+        <li>
+          <span class="tag">SUGGESTIONS</span>
+          <h3>Changes I can edit, then apply.</h3>
+          <p>When the workshop suggests a change, I can adjust it before it goes in. Saved recipes keep both the original and my edited version.</p>
+        </li>
+        <li>
+          <span class="tag">TWO KINDS OF NOTES</span>
+          <h3>The author's words, and mine.</h3>
+          <p>Imported recipes keep the author's notes as written, with a separate Chef's notes section for what I'd do differently next time.</p>
+        </li>
+        <li class="turn">
+          <span class="tag">THE TURN</span>
+          <h3>A separate app frees up Claude.</h3>
+          <p>What finally brought it back: with The Galley as its own app, I can keep using Claude for everything else while the recipe sits open on the counter.</p>
+        </li>
+      </ol>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/galley-workshop.jpg" width="780" height="1688" loading="lazy" alt="The workshop mid-conversation, with my message blurred. The Sous Chef suggests russets in 2-inch chunks and jarred marinara in place of passata, and a Suggested plan box shows the change and an editable recipe name, above an Open the card button and a message box with Photo and Talk buttons.">
+          <figcaption><b>The workshop.</b> Each reply comes with a suggested plan I can edit before applying. My side of the chat is blurred.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/galley-kitchen.jpg" width="780" height="1688" loading="lazy" alt="The Your kitchen screen open to Who eats what, with an Add a line button and every name and line blurred.">
+          <figcaption><b>Your kitchen.</b> Who eats what, blurred here because it's my family's.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What's in it</div>
+      <h2>One private page that holds the whole kitchen.</h2>
+      <div class="cardshot">
+        <figure>
+          <img src="/ai/assets/img/galley-cook.jpg" width="780" height="1688" loading="lazy" alt="The Cook tab for the chuck roast at 1 times: Phase 1, Prep and set up, with a checkbox for each ingredient and each step, and every amount in bold inside the step that uses it.">
+          <figcaption><b>The Cook tab.</b> One phase at a time, with each amount bolded in the step that uses it.</figcaption>
+        </figure>
+        <dl class="parts">
+          <div><dt>ASK</dt><dd>"What do you want to cook?" shows my own matching recipes first, then offers a new one from a web search.</dd></div>
+          <div><dt>ADD</dt><dd>A photo, a screenshot, a link, or pasted text becomes a card, with the author's words kept as written.</dd></div>
+          <div><dt>WORKSHOP</dt><dd>A Haiku chat with dictation, a running plan, and a card built only when I approve it.</dd></div>
+          <div><dt>CARDS</dt><dd>Halve, double, or triple a recipe right on the card, without rebuilding it.</dd></div>
+          <div><dt>YOUR KITCHEN</dt><dd>Who eats what, what's in the kitchen, and standing notes every card follows, editable in place.</dd></div>
+          <div><dt>YOUR DATA</dt><dd>The whole library downloads as one HTML file, so it never gets stuck in the app.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">Why it's private</div>
+      <h2>There's no Open button on this one.</h2>
+      <div class="prose">
+        <p>Everything else on my Apps page is a plain website anyone can use. The Galley isn't, for two reasons. It's built around my own food profile and my own recipe library, so a copy wouldn't be much use to anyone else. And it runs inside Claude, where it can call Claude for the workshop and the photo reading, and keep the library saved between visits.</p>
+        <p>One side effect: a page inside Claude can't set its own home-screen icon, so for a while mine was a generic book. Now there's a small launcher page with a Galley icon (a range hood lighting a skillet) that sends me straight in.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="close">
+    <h2>Next up: cooking from it every night.</h2>
+    <p>Next on the list: slow cooker and Instant Pot conversion, and a weekly backup of the recipes and the app to a private GitHub repo.</p>
+    <p>Do you cook from something like this, or still from a cookbook propped against the backsplash? I'd love to hear how you've set yours up!</p>
+    <div class="nextlinks">
+      <a href="/ai/design-time-logic/">Digital Sous Chef</a>
+      <a href="/ai/racecar/">Racecar</a>
+      <a href="/ai/apps/">All apps</a>
+    </div>
+    <p class="credits-line">Idea and design calls: me · Code: Claude · Workshop: Claude Haiku</p>
+  </div>
+
+  <div class="foot">
+    <span>Dayn Johnson · Charlotte, NC</span>
+    <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
+    <span class="stamp">First published <time datetime="2026-12">December 2026</time></span>
+  </div>
+
+</div>
+
+<a class="totop" href="#content" aria-label="Back to top"><span class="arr" aria-hidden="true">↑</span>Back to top</a>
+<script src="/ai/assets/site.js" defer></script>
+</body>
+</html>

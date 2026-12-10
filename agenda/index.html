@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Created: 2026-12-07 · Written for: Opus 5.5 · Replaces: none (new page) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayn Johnson — Family Agenda</title>
+<meta name="description" content="How Dayn Johnson set out to build a school app for every parent, then scaled it back to a private family planner for him and his wife, built in a day inside Claude.">
+<link rel="canonical" href="https://daynwj.github.io/ai/agenda/">
+<meta property="og:title" content="I built a school app for every parent. Then I built it for two.">
+<meta property="og:description" content="Family Agenda: a private family planner inside Claude. It started as an app for every parent at school and shipped as one page for my wife and me.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://daynwj.github.io/ai/agenda/">
+<meta property="og:image" content="https://daynwj.github.io/ai/assets/img/og-agenda.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Family Agenda: a calendar icon beside the title Family Agenda.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ai/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ai/assets/site.css">
+</head>
+<body>
+<div class="page" id="content">
+
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="sitenav" aria-label="Site">
+    <a class="brand" href="/ai/">Dayn Johnson<span class="dot">.</span></a>
+    <ul>
+      <li><a href="/ai/#articles">Articles</a></li>
+      <li><a href="/ai/apps/">Apps</a></li>
+      <li><a href="https://www.linkedin.com/in/daynjohnson/">LinkedIn<span class="out" aria-hidden="true"> ↗</span></a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1 class="thesis">I built a school app for every parent. Then I built it for two.</h1>
+    <p class="standfirst">The Family Agenda is a private family planner that runs inside Claude. It knows what each kid wears tomorrow, what's on both our calendars, and what the school emailed about this week. It started out as an app any parent at our school could use. By the end of the day I'd cut it down to one page for my wife and me, and that's the version that works.</p>
+    <div class="links">
+      <a href="/ai/galley/">The app this one copies</a>
+      <a href="/ai/dojang/">Its sibling, The Dojang</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sectlabel">Where it started</div>
+      <h2>Four skills, a script, and a Slack channel.</h2>
+      <div class="prose">
+        <p>School stuff used to reach us through a pile of Claude skills. One scanned the school email and wrote the week ahead into Notion. Another was a backup for the first. A morning briefing read our calendars, and a daily checklist reader did one more job on top of that. They posted to a family Slack channel, and a Google Apps Script moved the school's PDFs into Drive so the skills could read them.</p>
+        <p>Then the script broke, and everything downstream of it broke too. I paused the skills myself. What I actually wanted wasn't more digests anyway. I wanted to open one thing and see the school week for each kid: today's uniform, the letter day, field trips, things to bring in, what's due.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">The first plan</div>
+      <h2>Big, empty, and for everybody.</h2>
+      <div class="prose">
+        <p>My first plan was ambitious. I'd build it empty, so any parent at the school could add their own kids, their own teachers, and their own email. A friend with kids there was first on my list to share it with. It would read school email by each teacher's name, take photos of flyers, and have a workshop chat like <a href="/ai/galley/">The Galley</a>. It would have an icon for the school mascot, drawn in the same F1 garage style as my <a href="/ai/focus-room/">focus room</a>.</p>
+        <p>Before writing any code I turned the school's PDFs into markdown: the family handbook, the afterschool handbook, carpool rules, the calendar, the curriculum, the nut-free food list. Then I went through our Gmail and the school's calendar to see what was really in there.</p>
+      </div>
+      <figure>
+        <img src="/ai/assets/img/agenda-scope.svg" width="1000" height="520" loading="lazy" alt="The first plan: a school app for every parent, empty so each family adds its own kids, with a mascot icon, F1 garage art, and digests posted to Slack. What shipped: a private planner for my wife and me, with both our calendars, school, taekwondo and swim, the kids' school year built in, a drawn crest, and one scan twice a day.">
+        <figcaption><b>Where I started, and where I ended up.</b> Every card on the right is something I cut down from the card next to it.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <div class="sectlabel">Scaling it back</div>
+      <h2>Every cut made it more useful.</h2>
+      <div class="prose">
+        <p>Going through that material changed the plan. An empty app for every family meant every rule had to be data someone typed in, and the rules are the useful part: which letter day it is, which kid wears PE clothes on which letter, which Fridays are half days. For our family, all of that can just be built in. And school turned out to be only part of our week. The pickup conflicts come from my calendar, my wife's, taekwondo, and swim.</p>
+        <p>So I pushed sharing with other parents back until it was built, and then I stopped planning for it. These are the cuts, in order:</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="tag">AUDIENCE</span>
+          <h3>Every parent, then the two of us.</h3>
+          <p>It's private to me, shared with my wife. She can Accept or Dismiss things from her own free Claude account.</p>
+        </li>
+        <li>
+          <span class="tag">SCOPE</span>
+          <h3>A school app, then a family planner.</h3>
+          <p>Both our calendars, the kids' calendars, the school's calendar, and holidays, with school still first. Chores and allowance will get their own kid app instead.</p>
+        </li>
+        <li>
+          <span class="tag">LOOK</span>
+          <h3>The garage, the car, and the racing banner came out.</h3>
+          <p>The F1 art was fun for a focus timer and too much for a page I open to pack backpacks. What's left is dark, red, and blue, with a crest drawn in code. Its gold leopard hosts the chat.</p>
+        </li>
+        <li>
+          <span class="tag">PLUMBING</span>
+          <h3>Four skills and Slack, then one scan.</h3>
+          <p>One scheduled scan reads school email and our calendars twice a day and drops what it finds in an inbox on the page. The old skills, their scheduled tasks, the Slack posts, and the Apps Script are gone. The Notion school databases are frozen as an archive.</p>
+        </li>
+        <li class="turn">
+          <span class="tag">THE TURN</span>
+          <h3>Small enough to finish in a day.</h3>
+          <p>Once it was for two people, every phase fit in one sitting, and each one ended on something that worked.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sectlabel">Built in phases</div>
+      <h2>The school sheet first, then everything around it.</h2>
+      <div class="prose">
+        <p>Phase one was the part I'd wanted from the start: a sheet that shows today until 3 pm, then flips to "Pack tonight" for the next school day. Letter day, each kid's uniform and specials, anything on the calendar, the usual Wednesday quiz, and pickup.</p>
+        <p>Phase two added the database and the agenda: a chip for each of us plus the whole family, and Day, Week, Month, and 30-day views. The scan's finds land in a "New from school" inbox, and nothing goes on the agenda until one of us taps Accept.</p>
+      </div>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/agenda-sheet.jpg" width="780" height="1688" loading="lazy" alt="The Pack tonight sheet for Tuesday, an A Day, with a card for each kid: a blue PE uniform shirt with the note tennis shoes, no Crocs, then that day's events and the pickup plan, all blurred.">
+          <figcaption><b>Pack tonight.</b> The letter day and each kid's uniform up top. Names and events are blurred.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/agenda-week.jpg" width="780" height="1688" loading="lazy" alt="The agenda in Week view: person chips above Day, Week, Month and 30 days buttons, then a block for each day with its letter day, each kid's uniform, and the day's events with colored dots for who they belong to, all blurred.">
+          <figcaption><b>The week.</b> One block per day, with a colored dot for each person an event belongs to.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">The same afternoon</div>
+      <h2>Ask it, snap it, accept it.</h2>
+      <div class="prose">
+        <p>Once the data was in one place, the rest went quickly, because each feature reads the same data:</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="tag">ASK THE LEOPARD</span>
+          <h3>A chat about the calendar, coming up or past.</h3>
+          <p>Pick a person or the whole family, ask "what do we need to pack tomorrow?", and it answers only from what's on the page. Each question uses the asker's own Claude account.</p>
+        </li>
+        <li>
+          <span class="tag">PHOTO UPDATE</span>
+          <h3>Flyers and sign-up sheets become events.</h3>
+          <p>A gold button at the top opens the camera. Up to four photos or screenshots get read, and each event comes back as a card I can edit. Each card flags overlaps, school hours, no-school days, and things that look already added.</p>
+        </li>
+        <li>
+          <span class="tag">CORRECTIONS</span>
+          <h3>Tell it once, and it remembers.</h3>
+          <p>The taekwondo schedule says "class," and it isn't school. When I correct a reading, the leopard offers to remember the rule for every future photo.</p>
+        </li>
+        <li>
+          <span class="tag">UPDATES TO ACCEPT</span>
+          <h3>One tap puts it on the Family calendar.</h3>
+          <p>Photo events go on the agenda right away and wait for an Accept. Accept writes them to our shared Google Calendar, since either of us might be the one driving.</p>
+        </li>
+      </ol>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/agenda-top.jpg" width="780" height="1688" loading="lazy" alt="The top of the app: the header with Family Agenda and the date, a gold Agenda photo update button, and Ask the leopard with blurred person chips, Coming up, Past and Both toggles, a question box, and four suggested questions.">
+          <figcaption><b>The top of the page.</b> Photo update first, then the leopard.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/agenda-inbox.jpg" width="780" height="1688" loading="lazy" alt="The inbox: Updates to accept, with one photo-added event and two conflict flags above Accept and Keep here buttons, then New from school with seven items found in email, each with Accept and Dismiss, all details blurred.">
+          <figcaption><b>The inbox.</b> Nothing reaches the calendar until one of us says so.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="/ai/assets/img/agenda-month.jpg" width="1600" height="1309" loading="lazy" alt="The agenda in Month view on a wide screen: December laid out Sunday to Saturday, each school day marked with its letter or Ch for chapel, and each day's events as color-coded lines, all blurred, above the start of the Rest of the school year list.">
+          <figcaption><b>The month, on a wider screen.</b> Letter days in the corners, the rest of the school year underneath.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">Why it's private</div>
+      <h2>There's no Open button on this one either.</h2>
+      <div class="prose">
+        <p>The part that makes it useful is the part nobody else can use: our kids' school year, their uniforms by letter day, our calendars, and the email the scan reads. A version for everybody would have been a form to fill in before it did anything.</p>
+        <p>It works like <a href="/ai/galley/">The Galley</a>: a page inside Claude with its own saved data, a home-screen launcher with the crest's shield as its icon, and a nightly backup of the page and its data to a private GitHub repo. The backup only reads the app, and it runs in the cloud, so nothing depends on my laptop being open.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="close">
+    <h2>Next up: birthdays and the long view.</h2>
+    <p>Next on the list: birthdays and party invitations, a six-month view, and a recap button that writes the week up for my wife.</p>
+    <p>How does your family keep track of the school week? One calendar, a whiteboard, a group text? I'd love to hear what's worked for you!</p>
+    <div class="nextlinks">
+      <a href="/ai/galley/">The Galley</a>
+      <a href="/ai/dojang/">The Dojang</a>
+      <a href="/ai/apps/">All apps</a>
+    </div>
+    <p class="credits-line">Idea and design calls: me · Code: Claude · Photo reading and the leopard: Claude</p>
+  </div>
+  <div class="foot">
+    <span>Dayn Johnson · Charlotte, NC</span>
+    <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
+    <span class="stamp">First published <time datetime="2026-12">December 2026</time></span>
+  </div>
+</div>
+<a class="totop" href="#content" aria-label="Back to top"><span class="arr" aria-hidden="true">↑</span>Back to top</a>
+<script src="/ai/assets/site.js" defer></script>
+</body>
+</html>

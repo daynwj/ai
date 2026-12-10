@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Created: 2026-12-02 · Written for: Opus 5.5 · Replaces: none (new page) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayn Johnson — Racecar</title>
+<meta name="description" content="How Dayn Johnson rebuilt a palindrome tip calculator he missed from an old iPhone app: the total reads the same both ways, so a changed tip stands out on the card statement.">
+<link rel="canonical" href="https://daynwj.github.io/ai/racecar/">
+<meta property="og:title" content="I missed an old iPhone tip app, so I rebuilt it.">
+<meta property="og:description" content="Racecar: a restaurant tip calculator that picks a total reading the same both ways, so a changed tip stands out on the card statement.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://daynwj.github.io/ai/racecar/">
+<meta property="og:image" content="https://daynwj.github.io/ai/assets/img/og-racecar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="RACECAR, palindrome tip calculator. A total of $49.94, with the note: the cents read 4994 both ways. A red race car sits in a pit bay below.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ai/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ai/assets/site.css">
+</head>
+<body>
+<div class="page" id="content">
+
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="sitenav" aria-label="Site">
+    <a class="brand" href="/ai/">Dayn Johnson<span class="dot">.</span></a>
+    <ul>
+      <li><a href="/ai/#articles">Articles</a></li>
+      <li><a href="/ai/apps/">Apps</a></li>
+      <li><a href="https://www.linkedin.com/in/daynjohnson/">LinkedIn<span class="out" aria-hidden="true"> ↗</span></a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1 class="thesis">I missed an old iPhone tip app, so I rebuilt it.</h1>
+    <p class="standfirst">Racecar is a tip calculator for restaurants. You give it the bill and the lowest tip you'd leave, and it picks a total that reads the same forwards and backwards, like $49.94. If the charge on my card statement doesn't read that way later, I know the tip was changed. I built it in one evening with Claude.</p>
+    <div class="links">
+      <a href="https://daynwj.github.io/racecar/">Open the calculator</a>
+      <a href="/ai/focus-room/">Where the car came from</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sectlabel">Where it started</div>
+      <h2>One feature I've missed for years.</h2>
+      <div class="prose">
+        <p>Years ago I had an iPhone app that rounded the tip so the total came out as a palindrome, a number like 1661 or 4664 that reads the same forwards and backwards. No tip calculator I've used since does it.</p>
+        <p>The point was never the pattern itself. A palindrome total is easy to check at a glance, so when the charge posts to my card, I know right away whether someone changed what I wrote on the slip.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">How we planned it</div>
+      <h2>Five questions before any code.</h2>
+      <div class="prose">
+        <p>I described what I wanted in one message: restaurant use only, split the bill, the palindrome tip, a public page on my site, and the look and the race car from my <a href="/ai/focus-room/">Pit Wall Focus Room</a>, small enough to fit on a phone. Claude came back with five questions, each with a default I could accept:</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="tag">WHICH NUMBER</span>
+          <h3>The total is the palindrome.</h3>
+          <p>That's the number on the statement, so that's the one that has to read both ways. The tip is whatever it takes to get there.</p>
+        </li>
+        <li>
+          <span class="tag">ROUNDING</span>
+          <h3>Never below the percent I pick.</h3>
+          <p>The app finds the first palindrome total at or above my minimum, then shows two higher ones in case I want to round up a little more.</p>
+        </li>
+        <li>
+          <span class="tag">TAX</span>
+          <h3>Tip on the pre-tax amount.</h3>
+          <p>That means two fields instead of one (food and drink, then tax), but it's how I actually tip.</p>
+        </li>
+        <li>
+          <span class="tag">SPLITTING</span>
+          <h3>One person by default, one button to split.</h3>
+          <p>The split is even. Claude flagged that the total and every person's share usually can't all be palindromes at once, so only the total is. If the split leaves a stray cent, the app says who pays it.</p>
+        </li>
+        <li class="turn">
+          <span class="tag">THE NAME</span>
+          <h3>I let Claude pick, and it picked Racecar.</h3>
+          <p>"Racecar" reads the same backwards, and it fits the car. I told Claude the name mattered less than the app, and I can change it later with one line.</p>
+        </li>
+      </ol>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/racecar-home.jpg" width="780" height="1688" loading="lazy" alt="The Racecar home screen: fields for food and drink before tax and for tax, tip buttons for 15, 18, 20, 22, and 25 percent with 20 selected, a custom percent box, a Split the bill button, and a red Calculate button, over a dark race garage with an empty pit bay at the bottom.">
+          <figcaption><b>Two amounts and a minimum.</b> 20% is picked when it opens.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/racecar-result.jpg" width="780" height="1688" loading="lazy" alt="Racecar after calculating a $38.50 bill with $3.12 tax at 20 percent: the total to write on the slip is $49.94, with an $8.32 tip, 21.6 percent of pre-tax, against a $7.70 floor. Below are other palindrome totals, $49.94 and $50.05, and the red race car has pulled into the pit bay at the bottom.">
+          <figcaption><b>The car pulls in with the answer.</b> $49.94, an $8.32 tip, and two other totals to choose from.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">How the math works</div>
+      <h2>It counts up one cent at a time.</h2>
+      <div class="prose">
+        <p>Racecar adds the bill, the tax, and your minimum tip, then counts up a cent at a time until the total reads the same both ways. Under $1,000, palindrome totals are never much more than a dollar apart, so it never counts far.</p>
+        <p>Everything runs in whole cents. In JavaScript, 0.1 + 0.2 comes out to 0.30000000000000004, and one stray digit like that would break a check that depends on every digit lining up. Whole numbers don't drift.</p>
+        <p>There's one tradeoff I didn't expect. On a small check the next palindrome can be far above your percent: a $9 bill at 18% comes out to $11.11, which is closer to a 23% tip. On a normal dinner bill it lands within a point or two.</p>
+      </div>
+      <div class="cardshot">
+        <figure>
+          <img src="/ai/assets/img/racecar-split.jpg" width="780" height="1688" loading="lazy" alt="The same bill split three ways with the second option picked: a $50.05 total, an $8.43 tip at 21.9 percent, and the note: 3 ways, $16.68 each, with 1 person paying $16.69 to cover the last cent.">
+          <figcaption><b>Split three ways.</b> The second option is picked here, and the stray cent goes to one person.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>The matching digits in the total are colored in pairs (the 4s white, the 9s teal) so the mirror is easy to see at the table.</p>
+          <p>Change any number after calculating and the car backs out and the old total disappears, so there's no reading last round's answer by mistake.</p>
+          <p>After you open it once with signal, it works offline. Restaurants aren't known for their reception.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What's in it</div>
+      <h2>One page, nothing saved, nothing sent.</h2>
+      <dl class="parts">
+        <div><dt>THE BILL</dt><dd>Food and drink before tax, plus the tax. The tip is figured on the first number only.</dd></div>
+        <div><dt>THE MINIMUM</dt><dd>15, 18, 20, 22, or 25%, or type your own. The tip never drops below it.</dd></div>
+        <div><dt>THE TOTALS</dt><dd>The closest palindrome total, plus two higher ones, each with its tip and actual percent.</dd></div>
+        <div><dt>THE SPLIT</dt><dd>One button, then plus and minus for the number of people. Even shares, with the stray cents called out.</dd></div>
+        <div><dt>THE CHECK</dt><dd>A reminder under every result: if your statement shows a total that doesn't read both ways, the tip was changed.</dd></div>
+        <div><dt>THE HOME SCREEN</dt><dd>Its own icon, a race-number roundel with a dollar sign, and it opens full screen like an app.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <div class="sectlabel">Process notes</div>
+      <h2>Three bugs, all caught before I used it.</h2>
+      <div class="prose">
+        <p>Claude ran the math against six different bills to make sure every answer was a palindrome and never under the minimum, then looked at the page at phone size. That caught two bugs: the tax box ran off the side of the screen, and the results never appeared at all. A third showed up while taking the screenshots for this page: once the results scrolled up, the card covered the car. Now the pit bay stays on top.</p>
+        <p>The car is the same one from the focus room, drawn in code and scaled down to about 60%.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="close">
+    <h2>Next up: a few real dinners.</h2>
+    <p>The real test is the next few restaurant checks, and then watching my card statement.</p>
+    <p>Did you have one of the old palindrome tip apps too? I'd love to know which one it was!</p>
+    <div class="nextlinks">
+      <a href="https://daynwj.github.io/racecar/">Open Racecar</a>
+      <a href="/ai/focus-room/">Pit Wall Focus Room</a>
+      <a href="/ai/apps/">All apps</a>
+    </div>
+    <p class="credits-line">Idea and design calls: me · Code: Claude · Car and garage: from Pit Wall Focus Room, drawn in code</p>
+  </div>
+
+  <div class="foot">
+    <span>Dayn Johnson · Charlotte, NC</span>
+    <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
+    <span class="stamp">First published <time datetime="2026-12">December 2026</time></span>
+  </div>
+
+</div>
+
+<a class="totop" href="#content" aria-label="Back to top"><span class="arr" aria-hidden="true">↑</span>Back to top</a>
+<script src="/ai/assets/site.js" defer></script>
+</body>
+</html>

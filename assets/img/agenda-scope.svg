@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="The first plan: a school app for every parent, empty so each family adds its own kids, with a mascot icon, F1 garage art, and digests posted to Slack. What shipped: a private planner for my wife and me, with both our calendars, school, taekwondo and swim, the kids' school year built in, a drawn crest, and one scan twice a day.">
+  <rect width="1000" height="520" fill="#FFFFFF"/>
+  <line x1="500" y1="40" x2="500" y2="480" stroke="#E4E6EA" stroke-width="1.5"/>
+
+  <text x="60" y="62" font-size="11" font-weight="700" fill="#5B6066" letter-spacing="0.6">THE FIRST PLAN</text>
+  <text x="60" y="88" font-size="17" font-weight="700" fill="#14161A">A school app for every parent</text>
+  <g font-size="14" fill="#2b2e33">
+    <rect x="60" y="116" width="380" height="56" fill="#F7F8FA" stroke="#E4E6EA"/>
+    <text x="78" y="140" font-weight="700" fill="#14161A">Empty on purpose</text>
+    <text x="78" y="160">Any parent adds their own kids and teachers</text>
+    <rect x="60" y="184" width="380" height="56" fill="#F7F8FA" stroke="#E4E6EA"/>
+    <text x="78" y="208" font-weight="700" fill="#14161A">School only</text>
+    <text x="78" y="228">Uniforms, letter days, trips, things to bring</text>
+    <rect x="60" y="252" width="380" height="56" fill="#F7F8FA" stroke="#E4E6EA"/>
+    <text x="78" y="276" font-weight="700" fill="#14161A">A school mascot and an F1 garage</text>
+    <text x="78" y="296">Drawn art in the focus room's racing style</text>
+    <rect x="60" y="320" width="380" height="56" fill="#F7F8FA" stroke="#E4E6EA"/>
+    <text x="78" y="344" font-weight="700" fill="#14161A">Four skills and a Slack channel</text>
+    <text x="78" y="364">Separate digests, held together by a script</text>
+  </g>
+  <text x="60" y="420" font-size="13" font-weight="600" fill="#B0050A">Big, and built for people who never asked for it.</text>
+
+  <text x="560" y="62" font-size="11" font-weight="700" fill="#5B6066" letter-spacing="0.6">WHAT SHIPPED</text>
+  <text x="560" y="88" font-size="17" font-weight="700" fill="#14161A">A private planner for two</text>
+  <g font-size="14" fill="#2b2e33">
+    <rect x="560" y="116" width="380" height="56" fill="#FFFFFF" stroke="#14161A" stroke-width="1.2"/>
+    <text x="578" y="140" font-weight="700" fill="#14161A">Shared with my wife, nobody else</text>
+    <text x="578" y="160">Our kids' context is built in, not typed in</text>
+    <rect x="560" y="184" width="380" height="56" fill="#FFFFFF" stroke="#14161A" stroke-width="1.2"/>
+    <text x="578" y="208" font-weight="700" fill="#14161A">The whole family's week</text>
+    <text x="578" y="228">Both our calendars, school, taekwondo, swim</text>
+    <rect x="560" y="252" width="380" height="56" fill="#FFFFFF" stroke="#14161A" stroke-width="1.2"/>
+    <text x="578" y="276" font-weight="700" fill="#14161A">A drawn crest</text>
+    <text x="578" y="296">Drawn in code from a painting; no garage, no car</text>
+    <rect x="560" y="320" width="380" height="56" fill="#FFFFFF" stroke="#14161A" stroke-width="1.2"/>
+    <text x="578" y="344" font-weight="700" fill="#14161A">One scan, twice a day</text>
+    <text x="578" y="364">Email and calendars in; we Accept or Dismiss</text>
+  </g>
+  <text x="560" y="420" font-size="13" font-weight="600" fill="#0033A0">Smaller, and built for the two people who use it.</text>
+</svg>

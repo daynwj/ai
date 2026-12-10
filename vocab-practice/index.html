@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Created: 2026-12-02 · Written for: Opus 5.5 · Replaces: none (new page) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayn Johnson — School Vocab Practice</title>
+<meta name="description" content="How Dayn Johnson built School Vocab Practice, a phone app for him and his wife to share for quizzing their kids on weekly spelling lists, in one morning with Claude.">
+<link rel="canonical" href="https://daynwj.github.io/ai/vocab-practice/">
+<meta property="og:title" content="The spelling list comes home on paper. We practice from our phones.">
+<meta property="og:description" content="School Vocab Practice: a shared phone app for quizzing my kids on their weekly word lists, built in one morning with Claude.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://daynwj.github.io/ai/vocab-practice/">
+<meta property="og:image" content="https://daynwj.github.io/ai/assets/img/vocab-card.jpg">
+<meta property="og:image:width" content="780">
+<meta property="og:image:height" content="1400">
+<meta property="og:image:alt" content="A practice card for the word gnat, with its pronunciation, a silent-letter tip, a definition, a sentence, and back, X, check, and next buttons.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ai/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ai/assets/site.css">
+</head>
+<body>
+<div class="page" id="content">
+
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="sitenav" aria-label="Site">
+    <a class="brand" href="/ai/">Dayn Johnson<span class="dot">.</span></a>
+    <ul>
+      <li><a href="/ai/#articles">Articles</a></li>
+      <li><a href="/ai/apps/">Apps</a></li>
+      <li><a href="https://www.linkedin.com/in/daynjohnson/">LinkedIn<span class="out" aria-hidden="true"> ↗</span></a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1 class="thesis">The spelling list comes home on paper. We practice from our phones.</h1>
+    <p class="standfirst">School Vocab Practice is a small phone app for my wife and me to share, for quizzing our kids on their weekly word lists. I built it in one morning with Claude: I described how we actually practice at home, answered Claude's questions before anything got built, and Claude wrote the code.</p>
+    <div class="links">
+      <a href="#get-a-copy">Get your own copy</a>
+      <a href="/ai/creature-adventure/">Where the backgrounds came from</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sectlabel">Where it started</div>
+      <h2>Every week, a new list comes home in the backpack.</h2>
+      <div class="prose">
+        <p>Every week my son brings home a word work sheet. This week it was silent letters (knot, gnat, comb, listen, and six more), and the sheet says it plainly: the exact words may not be on the test, but the spelling patterns will be. On top of that, there's a classroom spelling bee coming up in a couple of weeks, with a list of 50 study words from school.</p>
+        <p>I wanted one thing on my phone AND my wife's phone, with the same lists and the same progress, so whichever of us is practicing can pick up where the other left off. I also wanted the words shuffled every time, so the kids don't get used to the order – or to the pattern – and start answering from memory instead of spelling.</p>
+        <p>The kids never touch it. We hold the phone, read the word, and talk them through it.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">How we planned it</div>
+      <h2>Claude asked questions before it built anything.</h2>
+      <div class="prose">
+        <p>I started by talking through the whole idea in one long message – cards that shuffle, notes for us, pronunciation, flags for the hard words, a way to load the list from a photo, and a version other parents could customize for their own kids. Claude came back with two rounds of questions, and every answer turned into a design decision:</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="tag">TWO KINDS OF LISTS</span>
+          <h3>Pattern lists and fixed lists.</h3>
+          <p>The weekly lists test a pattern, so each card suggests a few more words that follow it (gnat comes with gnaw, gnome, and sign). The bee is a fixed list of 50 words, so those cards stick to the list and suggest nothing extra.</p>
+        </li>
+        <li>
+          <span class="tag">THE QUIZ</span>
+          <h3>A check mark and an X, nothing else.</h3>
+          <p>Marking an answer is one tap: a big ✓ or ✗. A miss flags the word for follow-up automatically, and two right in a row marks it "got it." (I first had swiping mark the card right or wrong. It didn't survive real use – more on that below.)</p>
+        </li>
+        <li>
+          <span class="tag">GOT IT</span>
+          <h3>Mastered words still come back.</h3>
+          <p>A "got it" word shows up less often instead of disappearing, since things get forgotten. And it doesn't carry across lists: if a word is on both a weekly list and the bee list, he has to show it on each one.</p>
+        </li>
+        <li>
+          <span class="tag">THE CARD</span>
+          <h3>Everything on one screen.</h3>
+          <p>Since the grown-up is the one holding the phone, there's no flipping. The word, a pronunciation guide, a definition, a sentence, and a speaker button to hear it are all right there. I asked for definitions on every list, even though most of these words aren't hard yet – they will be.</p>
+        </li>
+        <li>
+          <span class="tag">THE WORLDS</span>
+          <h3>Each kid picks their own background.</h3>
+          <p>The backgrounds are the six worlds from <a href="/ai/creature-adventure/">Creature Adventure</a>, the game my son designed last week, stood up vertically for a phone. Each kid picks one, and the app switches worlds when you switch kids.</p>
+        </li>
+        <li class="turn">
+          <span class="tag">THE PHOTO</span>
+          <h3>A screenshot instead of the inbox.</h3>
+          <p>My first idea was to pull the list from the teacher's email. Taking a screenshot turned out to be simpler than searching an inbox, and the same photo option handles the paper sheet from the backpack.</p>
+        </li>
+      </ol>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/vocab-card.jpg" width="780" height="1400" loading="lazy" alt="A practice card for the word gnat: pronunciation NAT, noun, a tip that says silent g before n, a definition, and a sentence with a speaker button. A Show button sits at the top, and one row at the bottom holds a back arrow, a big red X, a big green check, and a next arrow, over a spring forest background.">
+          <figcaption><b>One word, one screen.</b> Back, ✗, ✓, and Next in one row where a thumb lands. The list name is blurred.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/vocab-home.jpg" width="780" height="1688" loading="lazy" alt="The home screen titled School Vocab Practice: two kid buttons (blurred), a pattern list with 10 words and a full green progress bar, and a fixed list of 50 words with a test date of Wednesday, December 16. List names are blurred.">
+          <figcaption><b>Each kid's lists, with progress.</b> Names and list titles are blurred here. The progress bar is from my own test rounds.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What I cut</div>
+      <h2>The version for other parents can wait.</h2>
+      <div class="prose">
+        <p>I came in wanting two things at once: the app for our family, and a build kit any parent could set up for one kid, two kids, or more. Claude pointed out that building both at the same time would slow the family version down for the sake of people who hadn't used it yet. I agreed. We'll use it for a few weeks of real lists first, and the kit can package something that has already worked.</p>
+        <p>A few other things came out once I saw them on my phone. I'd asked for a "week of" date and a test date, and the two date boxes ran off the side of the screen. The test date covers both (it can be a Monday, a Friday, or whatever day the test lands on), so now there's one. The "how the test works" field folded into Notes, and a photo shortcut on the home screen went away, since adding a list should start from the kid it's for.</p>
+        <p>Our youngest isn't practicing words yet, so their cards are a later update. For now they have a name and a world picked out.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">Where it lives</div>
+      <h2>Two phones sharing the same lists needed somewhere to keep them.</h2>
+      <div class="prose">
+        <p>My other projects are plain websites on GitHub Pages, and nothing gets saved anywhere but your own browser. That doesn't work when my wife marks a word wrong on her phone and I need to see the follow-up flag on mine. So this one is a Claude artifact instead: a private page that stores the lists and progress for both of us, says words out loud, and can ask Claude to read a photo or write card notes.</p>
+        <p>There are tradeoffs, and Claude was upfront about them. My wife needs to be signed in to Claude, and I have to share it with her at a level that lets her make changes. The Home Screen icon will most likely be Claude's, not a custom one. And the page can't open a live camera (the sandbox it runs in blocks it), so it uses the phone's own photo picker instead.</p>
+      </div>
+      <div class="cardshot">
+        <figure>
+          <img src="/ai/assets/img/vocab-photo.jpg" width="780" height="1560" loading="lazy" alt="The new list screen. A dashed box titled Words from a photo or screenshot has three buttons: Take a photo, Choose a screenshot or photo, and Tap here to paste a screenshot. Below it, a blurred photo thumbnail and the note: Added 10 words below. Check them before saving. Read gant as gnat. The words box below lists honest, wrong, knot, gnat, comb.">
+          <figcaption><b>Three ways in.</b> Photo, screenshot, or paste. The thumbnail is blurred here because the sheet has a name on it.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>Adding a list starts with a picture. You can take a photo of the sheet, choose a screenshot from your photo library, or paste one you've already copied. Claude reads the words into the list and adds notes on anything it wasn't sure about.</p>
+          <p>This week's sheet is a good test: "gant" is written on line 4, with "gnat" written beside it in green, and the app should catch that and say so. You check the words, add the test date, and save, and Claude writes the pronunciation, definition, sentence, and pattern words for each one.</p>
+          <p>Only the words get saved. The picture goes to Claude to be read and isn't kept.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What's in it</div>
+      <h2>One page, a few saved lists, and no app store.</h2>
+      <dl class="parts">
+        <div><dt>KIDS</dt><dd>As many as you need, each with a name and one of six worlds: Volcano, Ocean, Spring Forest, Thunderstorm, Treasure Cave, or Mountains.</dd></div>
+        <div><dt>LISTS</dt><dd>Words, a list name, a test date, pattern or fixed, and notes. Upcoming lists sit on top, and earlier ones move down once the test date passes.</dd></div>
+        <div><dt>CARDS</dt><dd>Shuffled every round, never the same word twice in a row. Follow-up words show up twice, and "got it" words show up less often.</dd></div>
+        <div><dt>THE QUIZ</dt><dd>✓ or ✗ marks a card. Swipe or use the arrows to go back and forth, and re-mark any card you go back to. A miss flags the word, and the end of each round offers a quick pass through just the misses.</dd></div>
+        <div><dt>SHOW</dt><dd>Toggles for what each card shows: definition, sentence, tip, same-pattern words, and the Follow up / Got it buttons. Saved per phone.</dd></div>
+        <div><dt>VOICE</dt><dd>Speaker buttons read the word and the sentence, so we can check our own pronunciation.</dd></div>
+        <div><dt>CARD NOTES</dt><dd>Claude writes them when a list is saved. The two lists we started with were written in the build itself and checked against the sheets.</dd></div>
+        <div><dt>SHARED</dt><dd>Lists, flags, and progress are the same on my phone and my wife's.</dd></div>
+      </dl>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/vocab-done.jpg" width="780" height="840" loading="lazy" alt="A Round done screen: 9 right, with gnat flagged for follow-up, and buttons for Practice the misses and Shuffle again.">
+          <figcaption><b>End of a round.</b> The missed word is flagged, and you can run just the misses.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/vocab-worlds.jpg" width="780" height="940" loading="lazy" alt="The Kids screen: a blurred name field above six world tiles, Volcano, Ocean, Spring Forest, Thunderstorm, Treasure Cave, and Mountains, with Spring Forest selected.">
+          <figcaption><b>Pick a world.</b> The same six worlds as Creature Adventure, drawn in code and turned vertical.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">Process notes</div>
+      <h2>A few things from build day.</h2>
+      <div class="prose">
+        <p>Before anything went live, Claude tested the whole flow in a phone-sized browser with stand-in data: switching kids, running rounds, flagging words, changing worlds, and loading a list from the photo of this week's sheet. Three pieces can't be tested that way, because they only work inside Claude: the voice, the card notes Claude writes for a new list, and the real photo reading (the photo test used a stand-in answer). The first time we use each one, our phones will ask for permission.</p>
+        <p>The changes I asked for after seeing it on my phone all made it simpler: one date instead of two, fewer fields, and no shortcut that skipped choosing a kid.</p>
+      </div>
+    </section>
+
+    <section id="update">
+      <div class="sectlabel">Update · December 5</div>
+      <h2>A few days of real practice changed two things.</h2>
+      <div class="prose">
+        <p><b>Swiping to mark didn't work at the table.</b> It was a good idea on paper, but my son would want to go back to a word he'd just done, and once I'd swiped past it, there was no way back without restarting the list. Now swiping just pages through the cards (left for the next one, right to go back), there are Back and Next arrows on either side of ✓ and ✗, and if you go back to a card you already marked, tapping the other button replaces the mark instead of counting twice.</p>
+        <p><b>The card didn't fit on my phone.</b> Opened from claude.ai, with its toolbar across the top, I had to scroll to reach the buttons. So the card got tighter: the count moved up into the title line, the word got a little smaller, "Say it" became a speaker icon, and Back, ✗, ✓, and Next share one row at the bottom that never moves. The bigger change is a Show button that lets you pick what each card shows (definition, sentence, tip, same-pattern words, and the Follow up / Got it buttons), saved on each phone. Same-pattern words and the flag buttons start off, since ✓ and ✗ already handle the flags.</p>
+        <p>Both changes went out to the app without touching any of our saved lists or progress, and the starter copy below has them too.</p>
+      </div>
+    </section>
+
+    <section id="get-a-copy">
+      <div class="sectlabel">Get your own copy</div>
+      <h2>You can set up your own in Claude.</h2>
+      <div class="prose">
+        <p>The app runs inside Claude, so a copy belongs to whoever publishes it, with its own storage. This one starts empty: no kids, no lists, nothing of ours. You'll need to be signed in to Claude on a plan that can publish artifacts.</p>
+        <p><b>1. Download the file.</b> <a href="/ai/vocab-practice/school-vocab-practice.html" download="school-vocab-practice.html">Download school-vocab-practice.html</a> and save it to Files.</p>
+        <p><b>2. Open Claude, attach the file, and paste this:</b></p>
+      </div>
+      <div class="callout">
+        <p>Publish this file as an artifact for me. Then declare these capabilities on it: db, user, tts, and sample with images turned on. Send me the link when it's done.</p>
+      </div>
+      <div class="prose" style="margin-top:24px">
+        <p><b>3. Open the link and add your kids</b> from the Kids button, and let each one pick a world.</p>
+        <p><b>4. Share it with your partner</b> from the Share menu, as a Contributor or Editor, so their changes save. (A Viewer can see everything but can't save anything.)</p>
+        <p><b>5. Put it on your Home Screen.</b> Open the link in Safari, then Share &gt; Add to Home Screen.</p>
+        <p>The first time you use the voice, the card notes, or a photo, your phone will ask you to allow it. The full setup notes, including what each of those capabilities does, are in the <a href="https://github.com/daynwj/ai/tree/main/vocab-practice">README on GitHub</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="close">
+    <h2>Next up: a few weeks of real lists.</h2>
+    <p>The bee is the first real test. After that, cards for our youngest once they start bringing words home, and a fuller kit for other parents if the family version earns it (the starter copy above is the first step).</p>
+    <p>Have you built something like this for your own kids? If you set up your own copy, let me know how it goes!</p>
+    <div class="nextlinks">
+      <a href="/ai/creature-adventure/">Creature Adventure</a>
+      <a href="/ai/focus-room/">Pit Wall Focus Room</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+    <p class="credits-line">Idea and design calls: me · Code: Claude · Worlds: from Creature Adventure, drawn in code</p>
+  </div>
+
+  <div class="foot">
+    <span>Dayn Johnson · Charlotte, NC</span>
+    <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
+    <span class="stamp">First published <time datetime="2026-12">December 2026</time> · Updated <time datetime="2026-12-05">December 5, 2026</time></span>
+  </div>
+
+</div>
+
+<a class="totop" href="#content" aria-label="Back to top"><span class="arr" aria-hidden="true">↑</span>Back to top</a>
+<script src="/ai/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Created: 2026-12-11 · Written for: Opus 5.5 · Replaces: none (new page; moved here from connect/how-i-made-this) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayn Johnson — Connect</title>
+<meta name="description" content="How Dayn Johnson built Connect, his own digital business card, with Claude: a QR code that's always one tap away, no ads, no phone number, and contact notes that remember where you met.">
+<link rel="canonical" href="https://daynwj.github.io/ai/connect/">
+<meta property="og:title" content="LinkedIn's QR code was buried in the menus, so I built my own card.">
+<meta property="og:description" content="Connect: my digital business card, with no ads, no phone number, and contact notes that remember where we met.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://daynwj.github.io/ai/connect/">
+<link rel="icon" href="/ai/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ai/assets/site.css">
+</head>
+<body>
+<div class="page" id="content">
+
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="sitenav" aria-label="Site">
+    <a class="brand" href="/ai/">Dayn Johnson<span class="dot">.</span></a>
+    <ul>
+      <li><a href="/ai/#articles">Articles</a></li>
+      <li><a href="/ai/apps/">Apps</a></li>
+      <li><a href="https://www.linkedin.com/in/daynjohnson/">LinkedIn<span class="out" aria-hidden="true"> ↗</span></a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1 class="thesis">LinkedIn's QR code was buried in the menus, so I built my own card.</h1>
+    <p class="standfirst">Connect is my digital business card. You scan a QR code on my phone, you get my card, and you can save me to your contacts with a note about where we met. I built it with Claude. I described what I wanted, reacted to what came back, and tested it on my iPhone.</p>
+    <div class="links">
+      <a href="https://daynwj.github.io/connect/">Open the card</a>
+      <a href="/ai/apps/">All apps</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sectlabel">Where it started</div>
+      <h2>Two frustrations.</h2>
+      <div class="prose">
+        <p>First, LinkedIn's own QR code. It exists, but every time I needed it I was digging through menus while the other person stood there waiting.</p>
+        <p>Second, the digital business card apps, free and paid. None of them were built around me, and nearly all of them came with advertising built in (on my card, in front of the people I was trying to meet).</p>
+        <p>So I built my own. It does exactly what I want and nothing I don't, and it doubles as a small example of what I can build.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What I left off</div>
+      <h2>No phone number, no email.</h2>
+      <div class="prose">
+        <p>The first version had both. I took them off. A card like this gets scanned by people I've known for thirty seconds, and the contact file lives in their phone for good (along with whatever that phone syncs to). So the card carries my name, my photo, one line about what I do, and three ways to reach me: LinkedIn as the front door, a contact card to save, and Signal for anyone who'd rather just send a message.</p>
+        <p>The page has no analytics and makes no outside requests. Even the QR code is drawn right in the page.</p>
+      </div>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/connect-card.jpg" width="780" height="1688" loading="lazy" alt="The Connect card: headshot, name, the line Giving customer success teams time back through programs and AI with a See how I work with AI link, then a red Connect on LinkedIn button, a Customize contact card notes dropdown, a blue Save my contact button, and a Message me on Signal button.">
+          <figcaption><b>What you see after you scan.</b> One red button, and everything else stays quiet.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/connect-qr.jpg" width="780" height="1688" loading="lazy" alt="The QR view: a large QR code on a white card with the label Scan to connect with Dayn Johnson.">
+          <figcaption><b>What I hold up.</b> Opened from my home screen, it leads with the QR code.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">How we met</div>
+      <h2>Contact notes in your own words.</h2>
+      <div class="cardshot">
+        <figure>
+          <img src="/ai/assets/img/connect-notes.jpg" width="780" height="1688" loading="lazy" alt="The Customize contact card notes dropdown open, with Met at Pulse 2026 typed in the box and a preview: Your notes will say: Giving customer success teams time back through programs and AI. Met at Pulse 2026 · Dec 2026.">
+          <figcaption><b>The preview shows what lands in your contacts.</b> The month and year get added for you.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>Six months after a conference, nobody remembers where a contact came from. So there's a dropdown called Customize contact card notes. Type how we met ("Met at Pulse 2026," "Met at PES after school"), tap Save my contact, and that line goes into the notes of my contact card with the month and year added. Later you can search your contacts for "Pulse" and find me.</p>
+          <p>What you type stays on YOUR phone. The page builds the contact card right there in the browser, so nothing gets sent to me or stored anywhere. Skip the box and you get the plain card.</p>
+          <p>I started out wanting to tag the QR code myself before each scan. Then the idea flipped: let the person type it. Their words are the ones they'll search for later anyway.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">How the building went</div>
+      <h2>Every change went through the same loop.</h2>
+      <ol class="timeline">
+        <li>
+          <span class="tag">DESCRIBE</span>
+          <h3>I lay out what I want.</h3>
+          <p>The notes idea started as a long message about telling contacts from Pulse apart from contacts from a kid's birthday party.</p>
+        </li>
+        <li>
+          <span class="tag">QUESTIONS</span>
+          <h3>Claude asks before building.</h3>
+          <p>Where should the box live? Free text or presets? Should the date be automatic? (Free text, no presets, automatic date.)</p>
+        </li>
+        <li>
+          <span class="tag">BUILD</span>
+          <h3>Claude builds it and shows me a phone-size screenshot.</h3>
+          <p>It also tests the contact file itself, including the commas and semicolons that need special handling in a .vcf.</p>
+        </li>
+        <li class="turn">
+          <span class="tag">REACT</span>
+          <h3>"That's making it a little crowded."</h3>
+          <p>My first reaction to the first screenshot. So "See how I work with AI" went from a button to a link after my tagline, and the dropdown label got shorter.</p>
+        </li>
+        <li>
+          <span class="tag">SHIP</span>
+          <h3>It goes up for review, then live.</h3>
+          <p>Claude puts the change in a pull request on GitHub, and I say when it ships. Then I test it on my own phone.</p>
+        </li>
+      </ol>
+      <div class="prose" style="margin-top:28px">
+        <p>The part I'd point other people to: Claude asked its questions up front, and it flagged the one thing it couldn't confirm (whether iPhone Contacts search reads the notes field) instead of guessing. That changed how I tested it.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What's in it</div>
+      <h2>One page, nothing tracked.</h2>
+      <dl class="parts">
+        <div><dt>THE CARD</dt><dd>Headshot, name, one line about what I do, and a link to how I work with AI.</dd></div>
+        <div><dt>THE BUTTONS</dt><dd>Connect on LinkedIn, Save my contact, Message me on Signal.</dd></div>
+        <div><dt>THE CONTACT FILE</dt><dd>A .vcf with my name, photo, tagline and links. No phone, no email.</dd></div>
+        <div><dt>THE NOTES</dt><dd>Your own "how we met" line plus the month and year, built on your phone.</dd></div>
+        <div><dt>THE QR CODE</dt><dd>Leads the page when I open it from my home screen, drawn in code.</dd></div>
+        <div><dt>THE PRESENTER KIT</dt><dd>The same QR code and slide images, so the card shows up the same way in decks, webinars and show notes.</dd></div>
+      </dl>
+    </section>
+
+  </main>
+
+  <div class="close">
+    <h2>Want one like it?</h2>
+    <p>Ask me on LinkedIn, and I'll walk you through it.</p>
+    <div class="nextlinks">
+      <a href="https://daynwj.github.io/connect/">Open the card</a>
+      <a href="https://www.linkedin.com/in/daynjohnson/">Connect on LinkedIn</a>
+      <a href="/ai/apps/">All apps</a>
+    </div>
+    <p class="credits-line">Idea and design calls: me · Code: Claude · Hosting: GitHub Pages</p>
+  </div>
+
+  <div class="foot">
+    <span>Dayn Johnson · Charlotte, NC</span>
+    <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
+    <span class="stamp">First published <time datetime="2026-12">December 2026</time></span>
+  </div>
+
+</div>
+
+<a class="totop" href="#content" aria-label="Back to top"><span class="arr" aria-hidden="true">↑</span>Back to top</a>
+<script src="/ai/assets/site.js" defer></script>
+</body>
+</html>

@@ -20,13 +20,15 @@ dojang/index.html             The Dojang write-up (screenshots use stand-in kids
 dojang/the-dojang.html + README.md   empty starter copy of the app, with setup steps
 agenda/index.html             Family Agenda write-up (private app, no copy; screenshots blurred)
 connect/index.html            Connect write-up (the card itself lives in the connect repo)
+wrapped/2026/index.html       AI Wrapped 2026 write-up, with the story embedded
+wrapped/2026/story/           the 13-slide story itself (self-contained page + img/); next year goes in wrapped/2027/
 go/<app>/index.html           home-screen launchers for private Claude apps (open with ?stay to add to the home screen)
 assets/site.css               one stylesheet for every page
 assets/site.js                back-to-top button
 assets/img/                   SVG figures, two PNG share images (LinkedIn needs PNG), and JPG app screenshots
 ```
 
-Plain HTML, no build step. The nav and footer are repeated in each page, so a change to them means editing every page (thirteen now). The nav is Articles · Apps · Resume.
+Plain HTML, no build step. The nav and footer are repeated in each page, so a change to them means editing every page (fourteen now; the story page has no nav). The nav is Articles · Apps · Resume.
 
 ## Off-shoots (their own repos)
 

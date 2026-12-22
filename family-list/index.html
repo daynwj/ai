@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Created: 2026-12-22 · Written for: Opus 5.6 · Replaces: none (new page) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayn Johnson — Family List</title>
+<meta name="description" content="How Dayn Johnson built a private family shopping list and to-do app with Claude, including gifts that stay hidden from whoever they're for.">
+<link rel="canonical" href="https://daynwj.github.io/ai/family-list/">
+<meta property="og:title" content="My shopping list has to keep secrets from my own family.">
+<meta property="og:description" content="Family List: a private shopping and to-do app where a planned gift never reaches the phone of the person it's for.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://daynwj.github.io/ai/family-list/">
+<meta property="og:image" content="https://daynwj.github.io/ai/assets/img/og-family-list.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Two phones showing the same wishlist. The parent's says Planned beside a kite. The kid's doesn't.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ai/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ai/assets/site.css">
+</head>
+<body>
+<div class="page" id="content">
+
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="sitenav" aria-label="Site">
+    <a class="brand" href="/ai/">Dayn Johnson<span class="dot">.</span></a>
+    <ul>
+      <li><a href="/ai/#articles">Articles</a></li>
+      <li><a href="/ai/apps/">Apps</a></li>
+      <li><a href="https://www.linkedin.com/in/daynjohnson/">LinkedIn<span class="out" aria-hidden="true"> ↗</span></a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1 class="thesis">My shopping list has to keep secrets from my own family.</h1>
+    <p class="standfirst">Family List is a private shopping list and to-do app for our house. It's the most ambitious thing I've built so far. Claude wrote the code. I didn't touch it, other than pasting it in (mostly in the terminal). I made the decisions, ran every deploy, and tested it on my own devices.</p>
+    <div class="links">
+      <a href="/ai/agenda/">Its sibling, the Family Agenda</a>
+      <a href="/ai/apps/">All apps</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sectlabel">Where it started</div>
+      <h2>A grocery list in Reminders, and no to-do list at all.</h2>
+      <div class="prose">
+        <p>I do most of our family's shopping, and I'd been asking Siri to add groceries to a list in Apple Reminders. That covered one store. It didn't cover Costco, the pharmacy, a school uniform order, or the things the kids tell us they'd like.</p>
+        <p>I also wanted to see every list at once on my computer, without going in and out of each one. While I was asking Claude how that could work on a larger screen, I typed that it looked like a Kanban board. That gave me the idea to turn it into a to-do list, too, so everything was visible in one spot. (I normally talk to Claude instead of typing, but not while I'm sitting with my kids.)</p>
+      </div>
+      <figure>
+          <img src="/ai/assets/img/list-board.jpg" width="1600" height="860" loading="lazy" alt="The app on a computer: Groceries, Household, Pharmacy, Gifts and Wishlist side by side as columns, each with its own add box.">
+          <figcaption><b>Every list at once.</b> Each list is a column, and I can drag an item from one to another. (Every item and name in these screenshots is made up.)</figcaption>
+        </figure>
+      <div class="prose">
+        <p>I don't really have a personal to-do list right now, and I didn't want ANOTHER app. When something new comes along, I like to try it out: Todoist, Any.do, Google Keep, Google Tasks (you can't share a list), Apple Reminders. Each one had its own annoyances, and what I really want is something that works for my wife, too.</p>
+        <p>The two lists belong together anyway. When we're out running errands, some of it is things to do and some of it is things to buy.</p>
+      </div>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/list-groceries.jpg" width="780" height="1688" loading="lazy" alt="The Groceries list on a phone: bread under Bakery, strawberries under Produce, coffee under Pantry and canned, cookies tagged Sam added, and milk under Dairy and eggs, with an add box and a switch between Shopping and To-dos at the bottom.">
+          <figcaption><b>The list, in walking order.</b> Bakery and produce first, cold food last, in every store.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/list-todos.jpg" width="780" height="1688" loading="lazy" alt="The Parents to-do list on a phone: Renew passports and Call the dentist under New, who's got it, each with buttons for Dayn, Sam or Both.">
+          <figcaption><b>The other half.</b> A new parent to-do waits until one of us takes it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">How it fits together</div>
+      <h2>Four apps that hand things to each other.</h2>
+      <div class="prose">
+        <p>I'd already made the <a href="/ai/agenda/">Family Agenda</a> for our calendar and school email, <a href="/ai/galley/">The Galley</a> for recipes and meal planning, and <a href="/ai/dojang/">The Dojang</a> for taekwondo. Family List connects to them:</p>
+      </div>
+      <figure style="max-width:560px">
+        <img src="/ai/assets/img/list-map.svg" width="640" height="580" loading="lazy" alt="School email and The Dojang feed the Family Agenda. What a parent accepts goes to Family List, and Family List sends due dates back. The Galley sends ingredients to Family List. Family List sends open to-dos to Gemini.">
+        <figcaption><b>What goes where.</b> I add the photos or screenshots, paste in the ingredients, and tap Accept. The rest runs on a schedule.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><b>Meals become groceries.</b> The Galley could already list the ingredients for the meals I'm planning, but that list didn't really go anywhere. Now I paste it into a box called Add several. It unchecks what's already on my list, I uncheck what's already in the kitchen, and the rest gets added.</p>
+      </div>
+      <div class="figgrid">
+        <figure>
+        <img src="/ai/assets/img/list-paste.jpg" width="780" height="1520" loading="lazy" alt="The Add several box on a phone, with a pasted taco-night list: corn tortillas, cabbage, limes, cilantro, sour cream, milk, and eggs.">
+        <figcaption><b>Paste the list.</b> Or dictate it.</figcaption>
+      </figure>
+        <figure>
+        <img src="/ai/assets/img/list-check.jpg" width="780" height="1520" loading="lazy" alt="The same list as a checklist, with amounts split out. Milk and eggs are unchecked and marked Already on Groceries.">
+        <figcaption><b>Check it.</b> Milk and eggs were already on the list.</figcaption>
+      </figure>
+      </div>
+      <div class="prose" style="margin-top:30px">
+        <p><b>School email becomes to-dos.</b> The Agenda finds things that need doing in our school email. Of the first eight it found, we'd dismissed five, so nothing reaches the to-do list until a parent taps Accept.</p>
+        <p><b>The whiteboard becomes events.</b> The Dojang reads the whiteboard at taekwondo. Photos or screenshots work. I accept or pass on each event, and it writes the ones I keep to our Google Calendar.</p>
+        <p><b>Gemini knows about it too.</b> Every morning, Claude writes our open to-dos into a Google Doc that Gemini reads, so I can ask Gemini what's coming up. The first morning, it didn't wait for me to ask. Its good-morning message pointed out that one of our to-dos had a date but wasn't on the calendar, and it offered to add it.</p>
+        <p>That message came from Gemini's new agent. It also alerts me to things I've added to the Family Agenda, or that have popped up in my email, so it can catch things I may have added from The Dojang, too.</p>
+      </div>
+      <figure style="max-width:560px">
+        <img src="/ai/assets/img/list-gemini-skill.jpg" width="710" height="415" loading="lazy" alt="The Skills page in Gemini, with one installed skill showing, named family-context. Our family name is covered.">
+        <figcaption><b>Where it lives in Gemini.</b> The Doc is attached to a skill called family-context. (I covered our family name. The to-dos below are made up.)</figcaption>
+      </figure>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/list-app-open.jpg" width="780" height="1932" loading="lazy" alt="Nine made-up open to-dos. Two are marked in red: Wrap Ivy's birthday gift, because it has the word gift in it, and Plan Dayn's birthday dinner, because it's tagged Private.">
+          <figcaption><b>What's open.</b> Nine to-dos, and two of them are secrets.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/list-gemini-doc.jpg" width="780" height="1932" loading="lazy" alt="The Family to-dos document Gemini reads, with the time it was refreshed and seven to-dos grouped by person. The gift and the private to-do aren't in it.">
+          <figcaption><b>What Gemini gets.</b> Seven. The gift and the Private one never make it into the Doc.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">The view from the Agenda</div>
+      <h2>The whole week, right in front of us.</h2>
+      <div class="prose">
+        <p>On a laptop or a tablet, it's all on one page. So if my wife says, "I'm just going to use the Agenda," that's fine. She can still see that the cake has to be ordered by Monday, and that the baguette should wait until Wednesday so it's fresh.</p>
+      </div>
+      <figure>
+        <img src="/ai/assets/img/list-agenda.jpg" width="1600" height="2073" loading="lazy" alt="The Family Agenda on a wide screen for a made-up Halloween week: seven day columns with school letter days, taekwondo, a dentist visit and each night's dinner; then to-dos grouped by person; then shopping errands with a birthday cake to order by Monday, black beans needed by Tuesday, a baguette by Wednesday, and Halloween candy and party favors by Friday.">
+        <figcaption><b>One made-up week.</b> The calendar and dinners on top, then to-dos by person, then what to buy and when. The names, events, and items are all invented.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <div class="sectlabel">Keeping secrets</div>
+      <h2>A gift can't just be hidden.</h2>
+      <div class="prose">
+        <p>The kids will be able to add to a wishlist from their own devices, once I set those up. When a parent plans to buy something on it, the app marks the wish as planned, so we don't both buy it.</p>
+        <p>The easy way to keep that quiet is to send everything to every device and hide the secret parts. But then the gift would still be sitting on the kid's iPad. So the server decides before anything is sent, and a gift planned for you never reaches YOUR device. That includes mine.</p>
+      </div>
+      <figure style="max-width:560px">
+        <img src="/ai/assets/img/list-gift.svg" width="640" height="470" loading="lazy" alt="A device asks for the wishlist. The server checks who is asking before it sends anything. The parent who planned the gift gets the wish marked Planned. The kid it's for gets the same list as before.">
+        <figcaption><b>Before anything is sent.</b> The tests check that a kid's device gets exactly the same data before and after a gift is planned.</figcaption>
+      </figure>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/list-wish-parent.jpg" width="780" height="1400" loading="lazy" alt="The wishlist on a parent's phone: a kite with a gold Planned tag, then a telescope and walkie-talkies.">
+          <figcaption><b>My phone.</b> The kite is planned.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/list-wish-kid.jpg" width="780" height="1400" loading="lazy" alt="The same wishlist on the kid's device: kite, telescope and walkie-talkies, with no Planned tag.">
+          <figcaption><b>What a kid's iPad gets, same moment.</b> Nothing about the kite looks different.</figcaption>
+        </figure>
+      </div>
+      <div class="prose" style="margin-top:30px">
+        <p>There's one limit: the Notion database behind the app can still show the gifts. I can open it, but I don't. So if my wife ever wants to surprise me, she can add it on her phone and it won't show up on mine. (Granted, that's not how we do gifts. We ask each other what we want and send the exact link.)</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">Who Notion is for</div>
+      <h2>My Notion is organized for Claude now.</h2>
+      <div class="prose">
+        <p>Setting up the keys for this app had me in Notion more over a few days than in probably the last couple of months. I don't go into my databases. Claude goes into them for me, and it builds them, too. Five didn't exist when I started: three for this app, and two for the one that's next.</p>
+        <p>My Notion used to be a dashboard, and kind of a pretty one. Now it's organized for Claude a lot more than it's organized for me. (More on that in <a href="/ai/living-knowledge/">Every project reads the same source now</a>.)</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What went wrong</div>
+      <h2>Two mistakes of mine, and one a test caught.</h2>
+      <ol class="timeline">
+        <li>
+          <span class="tag">THE TOKEN</span>
+          <h3>I pasted a secret in the wrong spot.</h3>
+          <p>I pasted my Notion token where the secret's NAME goes, which put it in my terminal history and in the chat. When you're copying one thing after another, it's easy to grab the wrong one. I replaced the token, and now Claude marks which text belongs in the terminal.</p>
+        </li>
+        <li class="turn">
+          <span class="tag">THE KEY</span>
+          <h3>I deleted the master key too early.</h3>
+          <p>The warning to wait was in the middle of a paragraph, and I'd already gone past it. I put the key back and asked for a ⚠️ right at the step from then on.</p>
+        </li>
+        <li>
+          <span class="tag">THE OFFLINE LIST</span>
+          <h3>A test caught this one.</h3>
+          <p>A late change would have wiped the copy of the list saved on my phone for when there's no signal. The test failed, so it got fixed before it shipped.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sectlabel">How the building went</div>
+      <h2>A weekend and a day off, one small step at a time.</h2>
+      <div class="prose">
+        <p>I'd worked out the design with Claude about a week earlier, and started building the weekend before Christmas. I took this week off work, and Monday was the first day of the kids' Christmas break, so I was home with them and kept going. By that night I was at 32 commits. For most of them, Claude tested the change against a fake version of Notion, then gave me a patch. I pasted it in, deployed it, tried it on a real device, and only then pushed it.</p>
+        <p>There are 528 automated checks now. They tell me when a change breaks something. They don't prove it's secure: Claude wrote the checks too, and nobody outside has reviewed it.</p>
+        <p>I also cut a Siri shortcut, a Reminders sync, a watch app, and a widget, mostly to keep everything in one place.</p>
+        <p>And I had some lucky timing. Opus, one of Claude's bigger models, uses up a plan's limits quickly. That same Monday, Anthropic's <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">holiday offer</a> started: usage counts half as much for two weeks, plus a one-time reset. Nearly half of the commits came after that. By Tuesday morning I was at 93% of my limit, so I'm using the reset today. I'm counting it as a Christmas present.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What's next</div>
+      <h2>A chores and allowance app that can grow up with my kids.</h2>
+      <div class="prose">
+        <p>The next app is for the kids: chores, an allowance, and learning to budget it. The plan is for chores to link with their to-dos here, so checking something off in one app checks it off in the other.</p>
+        <p>I'm planning to bring over the art from <a href="/ai/dojang/">The Dojang</a>. Each kid gets a crest, and the crest stays the same while the rest of the screen grows up with them. It has to work for a 5-year-old, a 10-year-old, and a 15-year-old.</p>
+      </div>
+      <div class="figgrid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <figure>
+          <img src="/ai/assets/img/chores-age-5.jpg" width="780" height="1472" loading="lazy" alt="A sketch for a 5-year-old named Ivy: a tiger crest, five shields with three filled in, one large picture of a toy bin labeled Pick up toys, and a big I did it button.">
+          <figcaption><b>Age 5.</b> One chore at a time, with a big picture. Each one that's done fills in a crest.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/chores-age-10.jpg" width="780" height="1472" loading="lazy" alt="A sketch for a 10-year-old named Max: a dragon crest, five chores with small pictures and their status, and Spend, Save and Give amounts.">
+          <figcaption><b>Age 10.</b> The whole day, what's waiting for a parent, and three places to put their money.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/chores-age-15.jpg" width="780" height="1472" loading="lazy" alt="A sketch for a 15-year-old named Theo: a dark screen with a small panther crest, a week of chores with days, and a budget with three goals.">
+          <figcaption><b>Age 15.</b> The whole week and a budget. The crest is still there, just smaller.</figcaption>
+        </figure>
+      </div>
+      <div class="prose" style="margin-top:30px">
+        <p>These are early sketches, and the kids, chores, and dollar amounts are made up. Only the databases exist so far.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="close">
+    <h2>But first, getting my family on board.</h2>
+    <p>I'm still the only one using Family List. But it's a lot easier to make the case for an app that's built around how OUR family works, that I can change when something bugs us, and that both kids can grow into.</p>
+    <p>How does your house handle the shopping list, and where do you hide the gift ideas? I'd love to hear what works for you!</p>
+    <div class="nextlinks">
+      <a href="/ai/agenda/">Family Agenda</a>
+      <a href="/ai/galley/">The Galley</a>
+      <a href="/ai/apps/">All apps</a>
+    </div>
+    <p class="credits-line">Idea and design calls: me · Code and tests: Claude · Deploys and live testing: me</p>
+  </div>
+
+  <div class="foot">
+    <span>Dayn Johnson · Charlotte, NC</span>
+    <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
+    <span class="stamp">First published <time datetime="2026-12">December 2026</time></span>
+  </div>
+
+</div>
+
+<a class="totop" href="#content" aria-label="Back to top"><span class="arr" aria-hidden="true">↑</span>Back to top</a>
+<script src="/ai/assets/site.js" defer></script>
+</body>
+</html>

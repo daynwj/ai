@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" width="640" height="580" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="School email and The Dojang feed the Family Agenda. What a parent accepts goes to Family List, and Family List sends due dates back. The Galley sends ingredients to Family List. Family List sends open to-dos to Gemini.">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5b626b"/></marker></defs>
+  <rect width="640" height="580" fill="#FFFFFF"/>
+  <g stroke="#5b626b" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M105 135V221"/><path d="M300 135V221"/><path d="M525 135V221"/><path d="M330 262H426"/><path d="M430 332H334"/><path d="M525 370V461"/></g>
+  <rect x="15" y="20" width="185" height="115" fill="#EEF2FA" stroke="#0033A0" stroke-width="1.6"/><text x="29" y="54" font-size="20" font-weight="700" fill="#0033A0">School email</text><text x="29" y="82" font-size="16" fill="#2b2e33">Read by Claude</text>
+  <rect x="215" y="20" width="185" height="115" fill="#EEF2FA" stroke="#0033A0" stroke-width="1.6"/><text x="229" y="54" font-size="20" font-weight="700" fill="#0033A0">The Dojang</text><text x="229" y="82" font-size="16" fill="#2b2e33">Photos of the</text><text x="229" y="105" font-size="16" fill="#2b2e33">taekwondo board</text>
+  <rect x="430" y="20" width="195" height="115" fill="#EEF2FA" stroke="#0033A0" stroke-width="1.6"/><text x="444" y="54" font-size="20" font-weight="700" fill="#0033A0">The Galley</text><text x="444" y="82" font-size="16" fill="#2b2e33">Recipes and</text><text x="444" y="105" font-size="16" fill="#2b2e33">meal plans</text>
+  <rect x="15" y="225" width="315" height="145" fill="#EEF2FA" stroke="#0033A0" stroke-width="1.6"/><text x="29" y="259" font-size="20" font-weight="700" fill="#0033A0">Family Agenda</text><text x="29" y="287" font-size="16" fill="#2b2e33">Calendar, school, dinners,</text><text x="29" y="310" font-size="16" fill="#2b2e33">and what needs doing</text>
+  <rect x="430" y="225" width="195" height="145" fill="#E10600" stroke="none" stroke-width="1.6"/><text x="444" y="259" font-size="20" font-weight="700" fill="#FFFFFF">Family List</text><text x="444" y="287" font-size="16" fill="#FFFFFF">What to buy</text><text x="444" y="310" font-size="16" fill="#FFFFFF">What to do</text>
+  <rect x="430" y="465" width="195" height="95" fill="#EEF2FA" stroke="#0033A0" stroke-width="1.6"/><text x="444" y="499" font-size="20" font-weight="700" fill="#0033A0">Gemini</text><text x="444" y="527" font-size="16" fill="#2b2e33">Answers and alerts</text>
+  <text x="115" y="185" font-size="16" fill="#2b2e33" text-anchor="start">to-dos, events</text>
+  <text x="310" y="185" font-size="16" fill="#2b2e33" text-anchor="start">events</text>
+  <text x="515" y="185" font-size="16" fill="#2b2e33" text-anchor="end">ingredients</text>
+  <text x="380" y="250" font-size="16" fill="#2b2e33" text-anchor="middle">accepted</text>
+  <text x="380" y="358" font-size="16" fill="#2b2e33" text-anchor="middle">due dates</text>
+  <text x="515" y="424" font-size="16" fill="#2b2e33" text-anchor="end">open to-dos</text>
+</svg>

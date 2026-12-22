@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 370" width="440" height="370" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Two columns. Crosses over: How I write, How I like to work, Who’s in our family, How we plan things, What’s coming up, Open to-dos. Stays behind: Gifts, surprises, Private to-dos, To-do notes, links, Health, Addresses, phones.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5b626b"/></marker></defs>
+<rect width="440" height="370" fill="#FFFFFF"/>
+<rect x="15" y="15" width="200" height="340" fill="#EEF2FA" stroke="#0033A0" stroke-width="1.6"/>
+<rect x="15" y="15" width="200" height="50" fill="#0033A0"/>
+<text x="29" y="47" font-size="19" font-weight="700" fill="#FFFFFF" >Crosses over</text>
+<rect x="225" y="15" width="200" height="340" fill="#FDF0EF" stroke="#E10600" stroke-width="1.6"/>
+<rect x="225" y="15" width="200" height="50" fill="#E10600"/>
+<text x="239" y="47" font-size="19" font-weight="700" fill="#FFFFFF" >Stays behind</text>
+<text x="29" y="98" font-size="17" font-weight="500" fill="#14161A" >How I write</text>
+<path d="M29 114h172" stroke="#c9ced6" stroke-width="1"/>
+<text x="29" y="144" font-size="17" font-weight="500" fill="#14161A" >How I like to work</text>
+<path d="M29 160h172" stroke="#c9ced6" stroke-width="1"/>
+<text x="29" y="190" font-size="17" font-weight="500" fill="#14161A" >Who’s in our family</text>
+<path d="M29 206h172" stroke="#c9ced6" stroke-width="1"/>
+<text x="29" y="236" font-size="17" font-weight="500" fill="#14161A" >How we plan things</text>
+<path d="M29 252h172" stroke="#c9ced6" stroke-width="1"/>
+<text x="29" y="282" font-size="17" font-weight="500" fill="#14161A" >What’s coming up</text>
+<path d="M29 298h172" stroke="#c9ced6" stroke-width="1"/>
+<text x="29" y="328" font-size="17" font-weight="500" fill="#14161A" >Open to-dos</text>
+<text x="239" y="98" font-size="17" font-weight="500" fill="#14161A" >Gifts, surprises</text>
+<path d="M239 114h172" stroke="#c9ced6" stroke-width="1"/>
+<text x="239" y="144" font-size="17" font-weight="500" fill="#14161A" >Private to-dos</text>
+<path d="M239 160h172" stroke="#c9ced6" stroke-width="1"/>
+<text x="239" y="190" font-size="17" font-weight="500" fill="#14161A" >To-do notes, links</text>
+<path d="M239 206h172" stroke="#c9ced6" stroke-width="1"/>
+<text x="239" y="236" font-size="17" font-weight="500" fill="#14161A" >Health</text>
+<path d="M239 252h172" stroke="#c9ced6" stroke-width="1"/>
+<text x="239" y="282" font-size="17" font-weight="500" fill="#14161A" >Addresses, phones</text>
+</svg>

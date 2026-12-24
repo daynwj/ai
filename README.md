@@ -18,7 +18,7 @@ vocab-practice/index.html     School Vocab Practice write-up (screenshots in ass
 vocab-practice/school-vocab-practice.html + README.md   empty starter copy of the app, with setup steps
 dojang/index.html             The Dojang write-up (screenshots use stand-in kids)
 dojang/the-dojang.html + README.md   empty starter copy of the app, with setup steps
-agenda/index.html             Family Agenda write-up (private app, no copy; screenshots blurred)
+agenda/index.html             Family Agenda write-up (private app, no copy; first screenshots blurred, later ones use made-up data)
 family-list/index.html        Family List write-up (private app, no copy; screenshots use made-up data)
 reserve-driver/index.html     My second AI: how Claude keeps Google Docs current for Gemini
 connect/index.html            Connect write-up (the card itself lives in the connect repo)

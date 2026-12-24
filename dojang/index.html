@@ -53,7 +53,7 @@
 
     <section>
       <div class="sectlabel">Where it started</div>
-      <h2>Three sources, and none of them agreed.</h2>
+      <h2>The whiteboard is only part of it.</h2>
       <div class="prose">
         <p>Both of my kids train at the same taekwondo school. My son is in the junior class, and my daughter is in the little kids' class, which has its own belt system with an animal on every belt. Everything we need to know about the school comes from three places: a handwritten whiteboard in the front window, a stack of printed handouts, and a monthly newsletter.</p>
         <p>The whiteboard is where the news goes first, and it's hard to work from. There's no year on anything, the lines aren't in date order, and one date I first read as the 10th was the 16th on the printed flyer. The weekly class times aren't on the board at all – they're only on a printed sheet. I'd put our classes on the family calendar as repeating events, and when I checked the calendar against the board, 14 of them landed during the school's holiday closure. Repeating events don't know when the school is closed.</p>
@@ -63,9 +63,9 @@
 
     <section>
       <div class="sectlabel">How we planned it</div>
-      <h2>Claude asked questions before it built anything.</h2>
+      <h2>How the plan took shape.</h2>
       <div class="prose">
-        <p>I started with one long message (schedule, events, testing dates, each kid's belt, photos of the whiteboard, and a version other parents could use) plus a write-up of what I'd already worked out by hand. Claude came back with six questions, and a couple of the photos changed the plan before any code was written. Every answer turned into a design decision:</p>
+        <p>I started with one long message (schedule, events, testing dates, each kid's belt, photos of the whiteboard, and a version other parents could use) plus a write-up of what I'd already worked out by hand. Claude came back with six questions, and a couple of the photos changed the plan before any code was written. My answers turned into these decisions:</p>
       </div>
       <ol class="timeline">
         <li>
@@ -85,12 +85,12 @@
         </li>
         <li>
           <span class="tag">CONFLICTS</span>
-          <h3>The app catches what the calendar can't.</h3>
+          <h3>The app checks for closures and conflicts.</h3>
           <p>Classes don't show up on days the school is closed, and a class that overlaps an event gets a warning. The first one it caught: the holiday party runs 6:00 to 8:00 PM on a Wednesday, right over both of our Wednesday classes.</p>
         </li>
         <li class="turn">
           <span class="tag">THE PHOTO</span>
-          <h3>I wanted to skip the review step. Claude pushed back.</h3>
+          <h3>Claude talked me out of skipping the review step.</h3>
           <p>My first instinct was to have the app save whatever it read from a photo. Claude pointed at my own notes: the 10th-versus-16th mix-up happened to me, reading the board in person. We landed on a check-off list – everything it read, already checked, and you uncheck anything wrong – plus a small chat with Claude's fastest model (Haiku) for when something needs fixing: "the party is the 16th, not the 10th."</p>
         </li>
       </ol>
@@ -112,7 +112,7 @@
       <div class="prose">
         <p>I wanted to share this with a friend whose son trains at the same school, and hopefully with more parents there. My first idea was one link that every family could use, each with their own kids. Claude checked how these Claude pages handle storage and found that someone outside my account can open the page but can't save anything to it. So every family gets their own copy instead: it starts empty, they publish it in their own Claude account, and their kids stay in their copy. My wife sees ours because I share it with her as an Editor.</p>
         <p>The calendar went the same way. When I accept an event, the app writes it to our family calendar. Other families get an "Add to calendar" file for each event, which works with any calendar app.</p>
-        <p><b>The art grew up.</b> The first characters were round, smiley animal faces. I wanted them older, closer to the crew in <a href="/ai/focus-room/">Pit Wall Focus Room</a> and The Galley, so they became shield crests – a sports-team look that still works small in a list. The little kids' handout has an animal patch in the middle of every belt, so the crests went there too.</p>
+        <p><b>The art changed, too.</b> The first characters were round, smiley animal faces. I wanted them older, closer to the crew in <a href="/ai/focus-room/">Pit Wall Focus Room</a> and The Galley, so they became shield crests – a sports-team look that still works small in a list. The little kids' handout has an animal patch in the middle of every belt, so the crests went there too.</p>
         <p>Everything is drawn from scratch. The school's logo and characters belong to the school's organization, so none of them are copied here.</p>
       </div>
       <figure>

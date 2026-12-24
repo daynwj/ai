@@ -37,7 +37,7 @@
 
   <header class="header">
     <h1 class="thesis">I built a school app for every parent. Then I built it for two.</h1>
-    <p class="standfirst">The Family Agenda is a private family planner that runs inside Claude. It knows what each kid wears tomorrow, what's on both our calendars, and what the school emailed about this week. It started out as an app any parent at our school could use. By the end of the day I'd cut it down to one page for my wife and me, and that's the version that works.</p>
+    <p class="standfirst">The Family Agenda is a private family planner that runs inside Claude. It knows what each kid wears tomorrow, what's on both our calendars, and what the school emailed about this week. It started out as an app any parent at our school could use. By the end of the day I'd cut it down to one page for my wife and me.</p>
     <div class="links">
       <a href="/ai/galley/">The app this one copies</a>
       <a href="/ai/dojang/">Its sibling, The Dojang</a>
@@ -58,7 +58,7 @@
 
     <section>
       <div class="sectlabel">The first plan</div>
-      <h2>Big, empty, and for everybody.</h2>
+      <h2>The plan was bigger than our family.</h2>
       <div class="prose">
         <p>My first plan was ambitious. I'd build it empty, so any parent at the school could add their own kids, their own teachers, and their own email. A friend with kids there was first on my list to share it with. It would read school email by each teacher's name, take photos of flyers, and have a workshop chat like <a href="/ai/galley/">The Galley</a>. It would have an icon for the school mascot, drawn in the same F1 garage style as my <a href="/ai/focus-room/">focus room</a>.</p>
         <p>Before writing any code I turned the school's PDFs into markdown: the family handbook, the afterschool handbook, carpool rules, the calendar, the curriculum, the nut-free food list. Then I went through our Gmail and the school's calendar to see what was really in there.</p>
@@ -71,7 +71,7 @@
 
     <section>
       <div class="sectlabel">Scaling it back</div>
-      <h2>Every cut made it more useful.</h2>
+      <h2>What I cut, and why.</h2>
       <div class="prose">
         <p>Going through that material changed the plan. An empty app for every family meant every rule had to be data someone typed in, and the rules are the useful part: which letter day it is, which kid wears PE clothes on which letter, which Fridays are half days. For our family, all of that can just be built in. And school turned out to be only part of our week. The pickup conflicts come from my calendar, my wife's, taekwondo, and swim.</p>
         <p>So I pushed sharing with other parents back until it was built, and then I stopped planning for it. These are the cuts, in order:</p>
@@ -79,13 +79,13 @@
       <ol class="timeline">
         <li>
           <span class="tag">AUDIENCE</span>
-          <h3>Every parent, then the two of us.</h3>
-          <p>It's private to me, shared with my wife. She can Accept or Dismiss things from her own free Claude account.</p>
+          <h3>Sharing it with every parent.</h3>
+          <p>Now it's private to me, shared with my wife. She can Accept or Dismiss things from her own free Claude account.</p>
         </li>
         <li>
           <span class="tag">SCOPE</span>
-          <h3>A school app, then a family planner.</h3>
-          <p>Both our calendars, the kids' calendars, the school's calendar, and holidays, with school still first. Chores and allowance will get their own kid app instead.</p>
+          <h3>Making it only about school.</h3>
+          <p>It has school first, plus the rest of our week: both our calendars, the kids' calendars, the school's calendar, and holidays. Chores and allowance will get their own kid app instead.</p>
         </li>
         <li>
           <span class="tag">LOOK</span>
@@ -94,7 +94,7 @@
         </li>
         <li>
           <span class="tag">PLUMBING</span>
-          <h3>Four skills and Slack, then one scan.</h3>
+          <h3>One scan replaced four skills and Slack.</h3>
           <p>One scheduled scan reads school email and our calendars twice a day and drops what it finds in an inbox on the page. The old skills, their scheduled tasks, the Slack posts, and the Apps Script are gone. The Notion school databases are frozen as an archive.</p>
         </li>
         <li class="turn">
@@ -126,7 +126,7 @@
 
     <section>
       <div class="sectlabel">The same afternoon</div>
-      <h2>Ask it, snap it, accept it.</h2>
+      <h2>Questions, flyers, and the calendar.</h2>
       <div class="prose">
         <p>Once the data was in one place, the rest went quickly, because each feature reads the same data:</p>
       </div>
@@ -143,7 +143,7 @@
         </li>
         <li>
           <span class="tag">CORRECTIONS</span>
-          <h3>Tell it once, and it remembers.</h3>
+          <h3>It remembers corrections.</h3>
           <p>The taekwondo schedule says "class," and it isn't school. When I correct a reading, the leopard offers to remember the rule for every future photo.</p>
         </li>
         <li>
@@ -172,7 +172,7 @@
       <div class="sectlabel">Why it's private</div>
       <h2>There's no Open button on this one either.</h2>
       <div class="prose">
-        <p>The part that makes it useful is the part nobody else can use: our kids' school year, their uniforms by letter day, our calendars, and the email the scan reads. A version for everybody would have been a form to fill in before it did anything.</p>
+        <p>It's useful because of things only we can use: our kids' school year, their uniforms by letter day, our calendars, and the email the scan reads. A version for everybody would have been a form to fill in before it did anything.</p>
         <p>It works like <a href="/ai/galley/">The Galley</a>: a page inside Claude with its own saved data, a home-screen launcher with the crest's shield as its icon, and a nightly backup of the page and its data to a private GitHub repo. The backup only reads the app, and it runs in the cloud, so nothing depends on my laptop being open.</p>
       </div>
     </section>

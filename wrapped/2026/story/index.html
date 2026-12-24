@@ -99,7 +99,7 @@ p.s{font-size:clamp(14px,3.7vw,18px);line-height:1.55;max-width:30em;margin-top:
   <div><span class="eye">The season arc</span></div>
   <div class="flap" data-v="26×" data-red="1"></div>
   <h2>more crew work for every message I sent, <span class="red">Jan&nbsp;→&nbsp;Dec.</span></h2>
-  <p class="s">January: Claude took <b>0.3</b> actions per message. A chat window. December: <b>6.8</b>. A pit crew.</p>
+  <p class="s">In January, Claude took <b>0.26</b> actions per message, like a chat window. By December it was <b>6.8</b>, more like a pit crew.</p>
   <svg class="line" id="arc" viewBox="0 0 600 230" preserveAspectRatio="none"></svg>
  </div>
 </section>
@@ -157,9 +157,9 @@ p.s{font-size:clamp(14px,3.7vw,18px);line-height:1.55;max-width:30em;margin-top:
 <section class="sl" id="s6">
  <div class="txt">
   <div><span class="eye">Starting grid · In build order</span></div>
-  <h2>Six builds.<br><span class="it red">Each one taught the next.</span></h2>
+  <h2>Six builds.<br><span class="it red">What I learned from each went into the next.</span></h2>
   <div class="grid6" id="grid6"></div>
-  <p class="s">Along the way, my crew built, shaped and shipped <b>4,455</b> files, artifacts and edits.</p>
+  <p class="s">Along the way, my crew made <b>4,455</b> files, artifacts and edits.</p>
  </div>
 </section>
 
@@ -261,7 +261,7 @@ p.s{font-size:clamp(14px,3.7vw,18px);line-height:1.55;max-width:30em;margin-top:
  <div class="plate obj" style="background-image:url(img/trophy.jpg)"></div>
  <div class="txt">
   <div><span class="eye">Post-race debrief</span></div>
-  <blockquote>I didn't set out to build a system. I fixed one annoyance at a time. By December, every line I typed set off <em>seven</em> moves by the crew.</blockquote>
+  <blockquote>I fixed one annoyance at a time, and it added up to a system. By December, every line I typed set off <em>seven</em> moves by the crew.</blockquote>
  </div>
 </section>
 
@@ -312,7 +312,7 @@ notion:[0,0,0,0,0,0,242,623,697,689,784,163],granola:[0,17,68,11,2,12,128,221,11
 depts:[["Building files & artifacts",4455],["Running code",3976],["Notion",3198],["Searching the web",2233],["Reading skills & files",1675],["Memory & past chats",1176],["Granola",793],["Browsing sites",631],["Gmail, Calendar & Slack",546]],
 builds:["Pit Wall Focus Room","Creature Adventure","Racecar","The Dojang","Family Agenda","The Galley"]};
 const URL_="https://daynwj.github.io/ai/wrapped/2026/";
-const CAPTION="My year with AI, told as a race season. In January, Claude took 0.3 actions for every message I sent. By December it was 6.8. Notion joined the crew in July, Granola turned conversations into raw material, and six builds shipped, each one teaching the next. Also: I say please 36× more often than thanks. "+URL_;
+const CAPTION="My year with AI, told as a race season. In January, Claude took 0.26 actions for every message I sent. By December it was 6.8. Notion joined the crew in July, Granola turned conversations into raw material, and six builds shipped, with what I learned from each going into the next. Also: I say please 36× more often than thanks. "+URL_;
 const S=[...document.querySelectorAll('.sl')],bars=document.getElementById('bars');
 S.forEach(()=>bars.insertAdjacentHTML('beforeend','<i><b></b></i>'));const BI=[...bars.children];let cur=-1;
 const M='JFMAMJJASOND';
@@ -323,7 +323,7 @@ document.querySelectorAll('.mbars').forEach(el=>{const v=D[el.dataset.series],mx
 [0,2,4,6].forEach(y=>h+=`<line x1="30" x2="580" y1="${Y(y)}" y2="${Y(y)}" stroke="#bbb" stroke-dasharray="3 5"/><text x="0" y="${Y(y)+4}">${y}</text>`);
 h+=`<path class="l" d="M${D.per.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' L')}"/>`;
 D.per.forEach((v,i)=>h+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${i==11?6:3}" fill="${i==11?'#D40000':'#000'}"/><text x="${X(i)-4}" y="226">${M[i]}</text>`);
-h+=`<text x="${X(11)-44}" y="${Y(6.79)+6}" style="font:18px Anton;fill:#D40000">6.8</text><text x="${X(0)+6}" y="${Y(.26)-14}" style="font:16px Anton;fill:#000">0.3</text>`;g.innerHTML=h})();
+h+=`<text x="${X(11)-44}" y="${Y(6.79)+6}" style="font:18px Anton;fill:#D40000">6.8</text><text x="${X(0)+6}" y="${Y(.26)-14}" style="font:16px Anton;fill:#000">0.26</text>`;g.innerHTML=h})();
 const opts=document.getElementById('opts');opts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();opts.classList.add('done');
  document.getElementById('qa').innerHTML=(b.classList.contains('win')?'<b>Pole position.</b> ':'<b>Close, but no.</b> ')+'July. For six months my crew never touched Notion. By November it was one of the busiest parts of the system.'});
 function flap(el){const v=el.dataset.v;el.innerHTML='';[...v].forEach((ch,i)=>{const s=document.createElement('span');if(el.dataset.red&&i===v.length-1&&/\D/.test(ch))s.className='r';el.appendChild(s);

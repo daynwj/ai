@@ -129,12 +129,12 @@
 
     <section>
       <div class="sectlabel">What changed</div>
-      <h2>Claude writes to Notion. I don't.</h2>
+      <h2>Claude does the writing in Notion now.</h2>
       <div class="prose">
         <p>In late July and early August 2026, I stood up a new project knowing I didn't want to keep updating markdown files in it. So instead of attaching knowledge files, I had Claude design databases in Notion and point the project at them. Then I did the same for the next project, and the one after that.</p>
-        <p>What makes it work is that I'm not the one maintaining it. When something changes, I say so in conversation and Claude updates the row. Claude reads from it, builds a new database when a project needs one, and marks a page as history when its job is done instead of deleting it. The rules for how it writes live on the hub pages themselves: check for a duplicate before creating a row, update a row instead of adding a second one, and tag the person instead of typing their name.</p>
-        <p>Because Claude designed the databases, they're related in ways I never bothered to build by hand. People is the spine. Trips, celebrations, activities, and more all tag against it, so a person flows through everything connected to them, and Claude can follow that thread across all of it.</p>
-        <p>Recipes were the proof. They used to live in a separate app, with a Gemini gem that forgot every good dish the moment the chat ended. Now they're a Notion database. My Digital Sous Chef project pulls from it, and when we build a new recipe together and I like it, I ask and it goes into the library as a new recipe. I don't lift a finger.</p>
+        <p>When something changes, I say so in conversation and Claude updates the row. Claude reads from it, builds a new database when a project needs one, and marks a page as history when its job is done instead of deleting it. The rules for how it writes live on the hub pages themselves: check for a duplicate before creating a row, update a row instead of adding a second one, and tag the person instead of typing their name.</p>
+        <p>Because Claude designed the databases, they're related in ways I never bothered to build by hand. Trips, celebrations, activities, and more all tag back to a People database, so Claude can follow one person across all of it.</p>
+        <p>Recipes show what changed. They used to live in a separate app, with a Gemini gem that forgot every good dish the moment the chat ended. Now they're a Notion database. My Digital Sous Chef project pulls from it, and when we build a new recipe together and I like it, I ask and it goes into the library as a new recipe. I don't lift a finger.</p>
       </div>
       <p class="deep"><a href="/ai/design-time-logic/">How my meal-planning system moved everything out of the instructions →</a></p>
     </section>
@@ -211,7 +211,7 @@
       </figure>
 
       <div class="prose">
-        <p>The manifest is the part most people would skip. It's one database listing every Claude project and skill I run, what each one owns, and which Notion pages it reads, with a separate queue for ideas that haven't been built yet. When I need to know whether something exists, I ask the manifest instead of my memory.</p>
+        <p>The manifest is one database listing every Claude project and skill I run, what each one owns, and which Notion pages it reads, with a separate queue for ideas that haven't been built yet. When I need to know whether something exists, I ask the manifest instead of my memory.</p>
         <p>One source still drifts if nobody checks it. While I was building this page, Claude read the household hub and found it still describing Digital Sous Chef as an idea that hadn't been built, while the manifest had it as active. It took one edit in one place to fix. Before, I'd have had to hunt down every project that believed the old version.</p>
       </div>
     </section>
@@ -221,8 +221,8 @@
       <h2>Two hubs, because not every project should read everything.</h2>
       <div class="prose">
         <p>The first version was one shared hub. It holds household logistics – schedules, trips, subscriptions, celebrations – and my wife and I share it, along with every household project. Then I started putting career material in Notion, and some of it had no business sitting where every household project could read it. So there's a second, private hub for professional work and anything else that's mine alone.</p>
-        <p>The honest limit is written on the private hub itself. The Notion connector reads whatever my account can see, with no per-project scoping. Putting a page on the private hub keeps it away from other people, and it does nothing to keep it away from other Claude projects. Anything that truly can't be read everywhere needs real Notion permissions, not a different parent page.</p>
-        <p>It's the same lesson as the permissioning work on <a href="/ai/">my AI practice page</a>: what the tool can reach decides what you can build, so find that out before you design around it.</p>
+        <p>The private hub has a limit, and it's written on the hub itself. The Notion connector reads whatever my account can see, with no per-project scoping. Putting a page on the private hub keeps it away from other people, and it does nothing to keep it away from other Claude projects. Anything that truly can't be read everywhere needs real Notion permissions, not a different parent page.</p>
+        <p>It's the same lesson as the permissioning work on <a href="/ai/">my AI practice page</a>: find out what the tool can reach before you design around it.</p>
       </div>
     </section>
 
@@ -232,7 +232,7 @@
       <div class="prose">
         <p>I pitched Notion as the CS Ops knowledge system and lost, so I built it in SharePoint with licenses the org already had. The SOPs sat in an Excel list that only premium Copilot users could search, inside an ungoverned document library. I restructured the CS SharePoint site into governed libraries (enablement guides, infographics, and Office files in one, team call recordings in another) plus a list of external-facing product links, and kept the structure flat with heavy metadata.</p>
         <p>The agent on top of it is grounded only in those sources. A CSM asks the Microsoft Copilot agent a question and gets leadership-approved steps with a link to the source document, or a content request form when no SOP exists yet. It can't see account data, so CSMs paste that in by hand, and that part still feels half rolled out.</p>
-        <p>The two builds teach each other. What I learn at home about keeping one source current shows up at work, and what work forces on me – governance, permissions, a form for the gaps – comes back home.</p>
+        <p>What I learn at home about keeping one source current shows up at work, and what work forces on me – governance, permissions, a form for the gaps – comes back home.</p>
       </div>
     </section>
 
@@ -242,7 +242,7 @@
     <h2>What this gives me back.</h2>
     <p>This week I listened to an episode of <a href="https://podcasts.apple.com/us/podcast/un-churned-the-no-1-podcast-for-customer-retention/id1635997357?i=1000791305799">Unchurned</a>, with Josh Schachter at Notion's New York office talking to Christina Parra, Ariel Risman, and Kellie Woodin from Notion's Outcomes Architects team. It described what I've been building this summer almost step for step.</p>
     <p>Christina walked through the maturity model they use with customers: AI as a thought partner, then a personal assistant working from your context, then a teammate, and finally AI as the system. She also talked about using Notion to handle the administrative load at home so she can be more present with her family.</p>
-    <p>That's the arc on my AI practice page, and this knowledge base is how I got from the third step to the fourth. Claude took over the admin work of keeping it all straight. I keep the judgment, and I get more time with my family.</p>
+    <p>The path on my AI practice page looks a lot like that model. Claude took over the admin work of keeping it all straight. I still make the calls, and I get more time with my family.</p>
     <div class="nextlinks">
       <a href="/ai/">AI practice</a>
       <a href="/ai/design-time-logic/">Digital Sous Chef</a>

@@ -33,7 +33,7 @@
   <header class="header">
     <div class="name">Dayn Johnson<span class="dot">.</span></div>
     <h1 class="thesis">Nothing that changes should live in the instructions.</h1>
-    <p class="standfirst">I build the AI and lifecycle layer a customer success team runs on. What I've landed on: architect the system once, keep the moving parts somewhere they're allowed to move, and let runtime be the easy part.</p>
+    <p class="standfirst">I build the AI and lifecycle layer a customer success team runs on. I do most of the thinking when I design a system, so there's less to work out each time it runs.</p>
     <div class="links">
       <a href="https://linkedin.com/in/daynjohnson">LinkedIn</a>
       <a href="https://daynwj.github.io/connect/">Connect</a>
@@ -76,7 +76,7 @@
         </a>
         <a href="/ai/agenda/">
           <div class="t">I built a school app for every parent. Then I built it for two.</div>
-          <div class="d">Family Agenda: a private family planner inside Claude that got better every time I cut it back.</div>
+          <div class="d">Family Agenda: a private family planner inside Claude that started as an app for every parent at school.</div>
           <div class="when"><time datetime="2026-12">December 2026</time></div>
         </a>
         <a href="/ai/dojang/">
@@ -137,7 +137,7 @@
         <p>That went on for about a year and a half. Every time I tried it I ended up back where I started, because Google was what I knew and it was easy. It also never touched the shape of the job I actually did — we had no AI tooling at work at all, so everything I learned early on, I learned at home.</p>
         <p>July 2025 is the date I can point to. My manager at Recorded Future sent me a Reddit post about using Gemini's Gem Builder to interview ME, to have it ask the questions instead of waiting for instructions. That's when I started telling it who I was: my background, my expertise, my writing samples, my resume. Same model, but now it had context.</p>
         <p>The next six months I built constantly. A customer success email planner trained on hundreds of the lifecycle emails we'd actually sent. Something to get the cursor moving on a webinar invitation. A place to log what I'd shipped so I wasn't reconstructing a quarter from memory at review time. I'd hand it a sheet of email performance and get the aggregates back instead of doing month-over-month by hand.</p>
-        <p>Then all that context started working against me. I'd given it so much about me that it started using all of it, everywhere. I cook with cast iron, so it brought up cast iron constantly. I play Destiny, so everything turned into a Destiny metaphor. It wasn't hallucinating. It was applying context where nobody asked for it, and that's the failure mode I design against now.</p>
+        <p>Then all that context started working against me. I'd given it so much about me that it started using all of it, everywhere. I cook with cast iron, so it brought up cast iron constantly. I play Destiny, so everything turned into a Destiny metaphor. It was applying context where nobody asked for it, and that's the failure mode I design against now.</p>
         <p>February 2026 I moved to Claude and started building projects, and what changed was that things persisted. Now Claude writes the research prompts, Gemini runs the deep research, and Claude synthesizes it, checks the sources, and cold-reads its own conclusions before any of it lands in an instruction set.</p>
       </div>
       <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Timeline from AI skeptic in early 2023 to a load-bearing practice in 2026">
@@ -221,7 +221,7 @@
 
     <section id="design-time">
       <div class="sectlabel">Design time vs. runtime</div>
-      <h2>The harder you work at design time, the lighter the model you need at runtime.</h2>
+      <h2>I design with a heavy model and run on a lighter one.</h2>
       <div class="prose">
         <p>I don't want to update an instruction set every time something changes. So the only things in mine are the parts that don't move: how the system works, where to go looking, the rules it can't break. Everything else lives in a grounding source it reads when it needs to and writes back to when something changes. Notion for me, SharePoint for the knowledge system I stood up at Henry Schein One, Drive or a notebook if you're on Gemini.</p>
         <p>There's still reasoning happening at runtime. The difference is that the rules already decided it. The instructions and the grounding source together supply the logic, so the model is applying a decision rather than making a fresh one and hoping it matches the last one.</p>
@@ -320,18 +320,18 @@
 <a class="fullsize" href="/ai/assets/img/visual-02-design-time-runtime.svg">Open full size ↗</a></figure>
       <div class="receipt mono">Business review prep, leadership estimate: 60+ minutes → 15–30 minutes.</div>
       <p class="deep"><a href="/ai/design-time-logic/">How my meal-planning system moved everything out of the instructions →</a></p>
-      <p class="deep"><a href="/ai/living-knowledge/">How every one of my projects reads the same Notion source →</a></p>
+      <p class="deep"><a href="/ai/living-knowledge/">How each of my projects reads the same Notion source →</a></p>
     </section>
 
     <section id="permissioning">
       <div class="sectlabel">Permissioning</div>
-      <h2>What the tool is allowed to reach decides what you can build.</h2>
+      <h2>I had to find out what the tool was allowed to reach.</h2>
       <div class="prose">
-        <p>At Recorded Future I rolled out Gainsight's Slack AI agent to the CSM team, replacing a notification-only app. Piloted with under ten people first. Access inherited each rep's Salesforce permissions, so a CSM saw their own book and a manager saw what rolled up to them — no second permission model to maintain.</p>
+        <p>At Recorded Future I rolled out Gainsight's Slack AI agent to the CSM team, replacing a notification-only app. Piloted with under ten people first. Access inherited each rep's Salesforce permissions, so a CSM saw their own book and a manager saw what rolled up to them, with no second permission model to maintain.</p>
         <p>Clearing legal and InfoSec at a threat intelligence company was never going to be a formality. It meant working with Gainsight's product team to confirm a wildcard operator that confined the agent to DMs and kept it out of every channel, public and private.</p>
-        <p>My current role is the more useful half of the story. I wanted an agent with a live line into our customer data. The answer that came back was to use what our vendors already offered.</p>
+        <p>In my current role, I wanted an agent with a live line into our customer data. The answer that came back was to use what our vendors already offered.</p>
         <p>So we rerouted. Our CS platform's own assistant already reaches the account data, so account questions go there without asking anyone for anything. For everything else we built a knowledge agent grounded in our own documentation and training. It doesn't reach customer systems, and it doesn't need to.</p>
-        <p>We got blocked, found the workaround, and the knowledge agent turned out to be really good. The part that still feels half rolled out is getting account context into it. Ask for the thing you actually want. Then go find out what you're allowed to reach, because that answer is going to shape the architecture either way.</p>
+        <p>We got blocked, found the workaround, and the knowledge agent turned out to be really good. The part that still feels half rolled out is getting account context into it. If you're building something like this, find out early what you're allowed to reach, because that shapes the architecture.</p>
       </div>
       <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Two permissioning outcomes: an agent that shipped as designed at Recorded Future, and one that was blocked and rerouted in my current role">
   <rect width="1000" height="700" fill="#FFFFFF"/>
@@ -424,12 +424,12 @@
 
     <section id="failure-discipline">
       <div class="sectlabel">Failure discipline</div>
-      <h2>Build it, watch it break, add the rule.</h2>
+      <h2>I test on my phone, and each bug becomes a rule.</h2>
       <div class="prose">
-        <p>Ten bugs in a single session, all found the same way: build a card, open it on my phone, screenshot whatever's wrong. A recipe where the title and the body text both rendered dark-on-dark and disappeared, because I keep my phone in dark mode and the card assumed I wouldn't. Raw HTML dumped into the chat as plain text, because the skill didn't resolve and the build quietly fell back to something else. A card that claimed it saved my progress and lost it the second I closed it.</p>
-        <p>I caught the dark-mode one because of email operations. Getting a message to render across clients that each make their own decisions about your CSS is most of the job in email design, and dark mode is where the majority of it goes wrong. That instinct came with me.</p>
+        <p>Ten bugs in a single session, all found the same way: build a card, open it on my phone, screenshot whatever's wrong. A recipe where the title and the body text both rendered dark-on-dark and disappeared, because I keep my phone in dark mode and the card assumed I wouldn't. Raw HTML dumped into the chat as plain text, because the skill didn't resolve and the build fell back to something else. A card that claimed it saved my progress and lost it the second I closed it.</p>
+        <p>I caught the dark-mode one because of email operations. Getting a message to render across clients that each make their own decisions about your CSS is most of the job in email design, and dark mode is where the majority of it goes wrong.</p>
         <p>None of it was caught by the system. There's no automated check that tells you the text is invisible on the device someone is actually going to read it on. I found it by testing, then handed the screenshot back and asked what went wrong.</p>
-        <p>Fixing the card in front of me was never the point. Each one went back into the skill as a permanent rule, so the next build can't reintroduce it. One declared palette, never two. Every JS lookup null-safe. If a button can't reliably do the thing, don't draw the button.</p>
+        <p>I fixed the card in front of me, and each fix went back into the skill as a permanent rule, so the next build can't bring the bug back: one declared palette, null-safe JS lookups, and no button on the card unless it reliably works.</p>
         <p>The one I liked best wasn't a defect at all. A card put sauce-whisking at step three, over a hot skillet, because that's where the source recipe had it. Nothing was broken; the order just never got checked. The fix is a habit: read the whole recipe before you start, or you get to the part where the sauce goes in and think, oh crud, I need the sauce. So now the skill has to write out a sequencing pass before it writes any HTML. Do it the way I'd do it.</p>
       </div>
       <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Ledger mapping five observed failures to what went wrong and the permanent rule each produced">
@@ -545,10 +545,9 @@
 
   <div class="close" id="amplification">
     <h2>Amplification, not replacement.</h2>
-    <p>I keep coming back to build the next thing as inspiration strikes, and every one of them gives me time back.</p>
-    <p>Some of it is plain scheduling. Both kids are at the same school now, so a skill scans their teachers' emails and posts one update to Slack — the dentist appointment, the travel week, the fact that I need to book a kennel for the dog. I stopped carrying that around in my head.</p>
-    <p>The part I'd defend hardest is the cold read. I'll talk through a hard conversation afterward and what I get back isn't agreement. It's: you may be reading that as nitpicking, and here's the other side of it. That lets me stand outside a conversation and see the whole shape of it. Same with this page — I talked it through out loud for half an hour instead of typing, and got pushed on a good portion of it.</p>
-    <p>It's a second brain that argues with me, asks what I left out, and doesn't tell me what I want to hear.</p>
+    <p>I keep coming back to build the next thing as inspiration strikes, and each one gives me time back.</p>
+    <p>Some of it is plain scheduling. Both kids are at the same school now, so our <a href="/ai/agenda/">Family Agenda</a> scans the school's emails and our calendars twice a day and puts what it finds on one page. I stopped carrying that around in my head.</p>
+    <p>I'd defend the cold read hardest. I'll talk through a hard conversation afterward, and it argues with me and asks what I left out. It might tell me I may be reading something as nitpicking, and then give me the other side of it. That lets me stand outside a conversation and see the whole shape of it. Same with this page — I talked it through out loud for half an hour instead of typing, and got pushed on a good portion of it.</p>
     <p class="last">I'm still the human in the loop, and I get more time with my family.</p>
   </div>
 

@@ -20,6 +20,7 @@ dojang/index.html             The Dojang write-up (screenshots use stand-in kids
 dojang/the-dojang.html + README.md   empty starter copy of the app, with setup steps
 agenda/index.html             Family Agenda write-up (private app, no copy; first screenshots blurred, later ones use made-up data)
 family-list/index.html        Family List write-up (private app, no copy; screenshots use made-up data)
+chores/index.html             The chores app write-up (private app, no copy; real screens with made-up kids and chores)
 reserve-driver/index.html     My second AI: how Claude keeps Google Docs current for Gemini
 connect/index.html            Connect write-up (the card itself lives in the connect repo)
 wrapped/2026/index.html       AI Wrapped 2026 write-up, with the story embedded
@@ -30,7 +31,7 @@ assets/site.js                back-to-top button
 assets/img/                   SVG figures, two PNG share images (LinkedIn needs PNG), and JPG app screenshots
 ```
 
-Plain HTML, no build step. The nav and footer are repeated in each page, so a change to them means editing every page (sixteen now; the story page has no nav). The nav is Articles · Apps · Resume.
+Plain HTML, no build step. The nav and footer are repeated in each page, so a change to them means editing every page (seventeen now; the story page has no nav). The nav is Articles · Apps · Resume.
 
 ## Off-shoots (their own repos)
 

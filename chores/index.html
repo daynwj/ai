@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Created: 2026-12-27 · Written for: Opus 5.6 · Replaces: none (new page) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayn Johnson — The chores app</title>
+<meta name="description" content="A private chores app for Dayn Johnson's kids, built with Claude: crests that grow up with them, a star jar that matches the real one, and an allowance that got simpler with each version.">
+<link rel="canonical" href="https://daynwj.github.io/ai/chores/">
+<meta property="og:title" content="I built a chores app, then took out most of the money part.">
+<meta property="og:description" content="A private chores app where a full day fills a crest row, earns a star for the jar, and has nothing to do with allowance.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://daynwj.github.io/ai/chores/">
+<meta property="og:image" content="https://daynwj.github.io/ai/assets/img/og-chores.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Three phones showing the chores app: one chore with a big picture, a full day's list, and a star jar with treats to pick.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ai/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ai/assets/site.css">
+</head>
+<body>
+<div class="page" id="content">
+
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="sitenav" aria-label="Site">
+    <a class="brand" href="/ai/">Dayn Johnson<span class="dot">.</span></a>
+    <ul>
+      <li><a href="/ai/#articles">Articles</a></li>
+      <li><a href="/ai/apps/">Apps</a></li>
+      <li><a href="https://www.linkedin.com/in/daynjohnson/">LinkedIn<span class="out" aria-hidden="true"> ↗</span></a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1 class="thesis">I built a chores app, then took out most of the money part.</h1>
+    <p class="standfirst">It's a private app for our two kids. They check off chores, a full day earns a star for the jar, and stars get traded for small treats. I'd planned to tie all of it to their allowance. I made the decisions and tested it on my own devices, and Claude wrote the code.</p>
+    <div class="links">
+      <a href="/ai/family-list/">The app before this one, Family List</a>
+      <a href="/ai/apps/">All apps</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sectlabel">Where it started</div>
+      <h2>We had a chore chart. We stopped using it.</h2>
+      <div class="prose">
+        <p>It was a printed chart, with a spreadsheet for the allowance. Keeping up with them was too much work for us as parents. Paying in cash was a hassle, the cash was hard to keep track of, and life got busy.</p>
+        <p>So whatever I built had to be less work than the chart was. It also had to work for two kids at different ages, and still make sense for them in a few years.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">The design</div>
+      <h2>The crest stays the same, and the screen grows up.</h2>
+      <div class="prose">
+        <p>Each kid picks a crest from <a href="/ai/dojang/">The Dojang</a>, our taekwondo app, and keeps it while the rest of the screen changes around it. Claude sketched what that could look like at three ages. (The kids and chores in the sketches are made up.)</p>
+      </div>
+      <div class="figgrid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <figure>
+          <img src="/ai/assets/img/chores-age-5.jpg" width="780" height="1472" loading="lazy" alt="A sketch for a 5-year-old named Ivy: a tiger crest, five crests with three filled in, one large picture of a toy bin labeled Pick up toys, and a big I did it button.">
+          <figcaption><b>Age 5.</b> One chore at a time, with a big picture. Each one that's done fills in one of her crests.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/chores-age-10.jpg" width="780" height="1472" loading="lazy" alt="A sketch for a 10-year-old named Max: a dragon crest, five chores with small pictures and their status, and Spend, Save and Give amounts.">
+          <figcaption><b>Age 10.</b> The whole day, what's waiting for a parent, and three places to put their money.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/chores-age-15.jpg" width="780" height="1472" loading="lazy" alt="A sketch for a 15-year-old named Theo: a dark screen with a small panther crest, a week of chores with days, and a budget with three goals.">
+          <figcaption><b>Age 15.</b> The whole week and a budget. The crest is still there, just smaller.</figcaption>
+        </figure>
+      </div>
+      <div class="prose" style="margin-top:30px">
+        <p>The first two are built. (The one for a 15-year-old can wait.) A parent can switch a kid from one to the other at any time.</p>
+      </div>
+      <div class="figgrid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <figure>
+          <img src="/ai/assets/img/chores-one.jpg" width="780" height="1472" loading="lazy" alt="The app on a phone for a made-up kid named Ivy: a tiger crest, two of four crests filled in, a picture of a toy bin labeled Put the toys away, a big I did it button, and Back and Next.">
+          <figcaption><b>One at a time.</b> The picture is there for a kid who's still learning to read the words.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/chores-day.jpg" width="780" height="1472" loading="lazy" alt="The app on a phone for a made-up kid named Max: a dragon crest, 3 of 4 done, a list of chores with small pictures and check marks, and one big chore, Sweep the porch, that waits until Saturday.">
+          <figcaption><b>The whole day.</b> Bigger chores are once a week, and they can't be checked off early.</figcaption>
+        </figure>
+      </div>
+      <div class="prose" style="margin-top:30px">
+        <p>To start, I'll do the tapping for both of them on my phone. When they're old enough for their own devices, each one will only get their own chores, and what they check off will wait for a parent to say yes.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">The money</div>
+      <h2>It took me four tries to make the allowance simple.</h2>
+      <ol class="timeline">
+        <li>
+          <span class="tag">FIRST</span>
+          <h3>A rule for each kid.</h3>
+          <p>A set amount each week, plus another dollar for every few chores, up to a limit. Leftover chores carried over to the next week. There was a payday button, and a calculator for trying out different rules.</p>
+        </li>
+        <li>
+          <span class="tag">SECOND</span>
+          <h3>Then money in and money out.</h3>
+          <p>Tooth fairy money, gifts, spending, and moving money from one place to another, each with a date and a note. It even worked out which bills to get from the bank.</p>
+        </li>
+        <li>
+          <span class="tag">THIRD</span>
+          <h3>Sliders.</h3>
+          <p>I looked at all of that and asked for it to be "stupid simple." Claude put the rules in one place, with five sliders. I still found it confusing, and I'm the one who asked for it.</p>
+        </li>
+        <li class="turn">
+          <span class="tag">THE TURN</span>
+          <h3>Three numbers I type in.</h3>
+          <p>How much a week, how much goes to savings, and how much is for giving. The rest is for spending. It's the same amount every week, and it has nothing to do with chores.</p>
+        </li>
+      </ol>
+      <div class="prose" style="margin-top:30px">
+        <p>Keeping up with the money was part of why we quit the paper chart, and I'd been building a more detailed version of the same thing.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What chores earn instead</div>
+      <h2>We already had star jars.</h2>
+      <div class="prose">
+        <p>They're real jars, and the kids had them before there was an app, so I built around those. Each everyday chore fills in one crest, and a full row for the day is one star. Finishing the big chores for the week (like folding clothes) earns a bonus star. Nothing gets taken away for a missed day.</p>
+        <p>Stars can be traded for small treats, like extra dessert or a later bedtime. I didn't want time with Mom or Dad to be one of them.</p>
+      </div>
+      <div class="figgrid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <figure>
+          <img src="/ai/assets/img/chores-jar.jpg" width="780" height="1472" loading="lazy" alt="Ivy's stars on a phone: a drawn jar with five stars in it, then Extra dessert and Pick the movie marked You can pick this, and Pancakes for dinner marked 1 more.">
+          <figcaption><b>What a kid sees.</b> What's in the jar, and what it's enough for.</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/chores-parents.jpg" width="780" height="1310" loading="lazy" alt="The parents' Stars screen: Max has 9 stars and Ivy has 5, each with a note to tap if the real jar is different, and a list of treats with their star prices.">
+          <figcaption><b>What a parent sees.</b> Only a parent can trade stars in. If the count is off, I type in what's really in the jar.</figcaption>
+        </figure>
+      </div>
+      <div class="prose" style="margin-top:30px">
+        <p>When we're not home, the app keeps count. If we're traveling, I can write in a different chore (packing a bag, say), and it still counts toward the day.</p>
+        <p>(These are real screens from the app, but the kids, chores and treats are made up.)</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">How the building went</div>
+      <h2>Two evenings and the day between.</h2>
+      <div class="prose">
+        <p>I started on a Tuesday night, right after Family List, and the last piece went in late Wednesday night. It's built the same way: Claude tested each change against a fake version of Notion (where the app keeps its data) and gave me a patch, and I put it in and tried it. There are 840 automated checks. Claude wrote those, too. They tell me when something breaks, but not whether the kids will use it.</p>
+        <p>I also set up a spare laptop as if it belonged to one of the kids, to make sure it only showed that kid's chores. It did.</p>
+        <p>A few other things made it in: a list of who has which gift card and what's left on it (never the card number), a way to change the chores without opening Notion, and a daily backup. Chores can be checked off with no signal, too.</p>
+        <p>I left out the kids' to-dos from Family List. I'd planned to connect the two apps, but this app is simpler without them.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="close">
+    <h2>Next up: actually using it.</h2>
+    <p>The kids haven't started yet. My wife and I still need to settle the chores, the treats, and how many stars each one costs. (The prices in there now are Claude's guesses.) Then we'll find out if it's less work than the chart.</p>
+    <p>What's worked for chores at your house, and did you tie it to allowance? I'd love to hear how it went!</p>
+    <div class="nextlinks">
+      <a href="/ai/family-list/">Family List</a>
+      <a href="/ai/dojang/">The Dojang</a>
+      <a href="/ai/apps/">All apps</a>
+    </div>
+    <p class="credits-line">Idea and design calls: me · Code, sketches and tests: Claude · Deploys and live testing: me</p>
+  </div>
+
+  <div class="foot">
+    <span>Dayn Johnson · Charlotte, NC</span>
+    <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
+    <span class="stamp">First published <time datetime="2026-12">December 2026</time></span>
+  </div>
+
+</div>
+
+<a class="totop" href="#content" aria-label="Back to top"><span class="arr" aria-hidden="true">↑</span>Back to top</a>
+<script src="/ai/assets/site.js" defer></script>
+</body>
+</html>

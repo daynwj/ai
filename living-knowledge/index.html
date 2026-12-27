@@ -132,9 +132,9 @@
       <h2>Claude does the writing in Notion now.</h2>
       <div class="prose">
         <p>In late July and early August 2026, I stood up a new project knowing I didn't want to keep updating markdown files in it. So instead of attaching knowledge files, I had Claude design databases in Notion and point the project at them. Then I did the same for the next project, and the one after that.</p>
-        <p>When something changes, I say so in conversation and Claude updates the row. Claude reads from it, builds a new database when a project needs one, and marks a page as history when its job is done instead of deleting it. The rules for how it writes live on the hub pages themselves: check for a duplicate before creating a row, update a row instead of adding a second one, and tag the person instead of typing their name.</p>
+        <p>When something changes, I say so in conversation and Claude updates the row. Claude reads from Notion, builds a new database when a project needs one, and marks a page as history when its job is done instead of deleting it. The rules for how it writes live in Notion, too, on the main pages I call hubs: check for a duplicate before creating a row, update a row instead of adding a second one, and tag the person instead of typing their name.</p>
         <p>Because Claude designed the databases, they're related in ways I never bothered to build by hand. Trips, celebrations, activities, and more all tag back to a People database, so Claude can follow one person across all of it.</p>
-        <p>Recipes show what changed. They used to live in a separate app, with a Gemini gem that forgot every good dish the moment the chat ended. Now they're a Notion database. My Digital Sous Chef project pulls from it, and when we build a new recipe together and I like it, I ask and it goes into the library as a new recipe. I don't lift a finger.</p>
+        <p>Recipes show what changed. They used to live in a separate app, with a Gemini gem that forgot every good dish the moment the chat ended. Then they became a Notion database. My Digital Sous Chef project pulled from it, and when we built a new recipe together and I liked it, I asked and it went into the library. (In December the recipes moved into <a href="/ai/galley/">The Galley</a>, an app of their own, and this database became an archive.)</p>
       </div>
       <p class="deep"><a href="/ai/design-time-logic/">How my meal-planning system moved everything out of the instructions →</a></p>
     </section>
@@ -218,9 +218,9 @@
 
     <section>
       <div class="sectlabel">Permissioning</div>
-      <h2>Two hubs, because not every project should read everything.</h2>
+      <h2>Two hubs, because not everything belongs on the one I share.</h2>
       <div class="prose">
-        <p>The first version was one shared hub. It holds household logistics – schedules, trips, subscriptions, celebrations – and my wife and I share it, along with every household project. Then I started putting career material in Notion, and some of it had no business sitting where every household project could read it. So there's a second, private hub for professional work and anything else that's mine alone.</p>
+        <p>The first version was one shared hub. It holds household logistics – schedules, trips, subscriptions, celebrations – and my wife and I share it, along with every household project. Then I started putting career material in Notion, and some of it had no business sitting there. So there's a second, private hub for professional work and anything else that's mine alone.</p>
         <p>The private hub has a limit, and it's written on the hub itself. The Notion connector reads whatever my account can see, with no per-project scoping. Putting a page on the private hub keeps it away from other people, and it does nothing to keep it away from other Claude projects. Anything that truly can't be read everywhere needs real Notion permissions, not a different parent page.</p>
         <p>It's the same lesson as the permissioning work on <a href="/ai/">my AI practice page</a>: find out what the tool can reach before you design around it.</p>
       </div>
@@ -231,7 +231,7 @@
       <h2>At Henry Schein One, the same idea runs on SharePoint.</h2>
       <div class="prose">
         <p>I pitched Notion as the CS Ops knowledge system and lost, so I built it in SharePoint with licenses the org already had. The SOPs sat in an Excel list that only premium Copilot users could search, inside an ungoverned document library. I restructured the CS SharePoint site into governed libraries (enablement guides, infographics, and Office files in one, team call recordings in another) plus a list of external-facing product links, and kept the structure flat with heavy metadata.</p>
-        <p>The agent on top of it is grounded only in those sources. A CSM asks the Microsoft Copilot agent a question and gets leadership-approved steps with a link to the source document, or a content request form when no SOP exists yet. It can't see account data, so CSMs paste that in by hand, and that part still feels half rolled out.</p>
+        <p>The Microsoft Copilot agent on top of it is grounded only in those sources. A CSM asks it a question and gets leadership-approved steps with a link to the source document, or a content request form when no SOP exists yet. It can't see account data, so CSMs paste that in by hand, and that part still feels half rolled out.</p>
         <p>What I learn at home about keeping one source current shows up at work, and what work forces on me – governance, permissions, a form for the gaps – comes back home.</p>
       </div>
     </section>
@@ -240,7 +240,7 @@
 
   <div class="close">
     <h2>What this gives me back.</h2>
-    <p>This week I listened to an episode of <a href="https://podcasts.apple.com/us/podcast/un-churned-the-no-1-podcast-for-customer-retention/id1635997357?i=1000791305799">Unchurned</a>, with Josh Schachter at Notion's New York office talking to Christina Parra, Ariel Risman, and Kellie Woodin from Notion's Outcomes Architects team. It described what I've been building this summer almost step for step.</p>
+    <p>The week I wrote this, I listened to an episode of <a href="https://podcasts.apple.com/us/podcast/un-churned-the-no-1-podcast-for-customer-retention/id1635997357?i=1000791305799">Unchurned</a>, with Josh Schachter at Notion's New York office talking to Christina Parra, Ariel Risman, and Kellie Woodin from Notion's Outcomes Architects team. It described what I've been building this summer almost step for step.</p>
     <p>Christina walked through the maturity model they use with customers: AI as a thought partner, then a personal assistant working from your context, then a teammate, and finally AI as the system. She also talked about using Notion to handle the administrative load at home so she can be more present with her family.</p>
     <p>The path on my AI practice page looks a lot like that model. Claude took over the admin work of keeping it all straight. I still make the calls, and I get more time with my family.</p>
     <div class="nextlinks">
@@ -254,7 +254,7 @@
   <div class="foot">
     <span>Dayn Johnson · Charlotte, NC</span>
     <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
-    <span class="stamp">First published <time datetime="2026-09">September 2026</time></span>
+    <span class="stamp">First published <time datetime="2026-09">September 2026</time> · Updated <time datetime="2026-12-27">December 27, 2026</time></span>
   </div>
 
 </div>

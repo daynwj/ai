@@ -37,7 +37,7 @@
 
   <header class="header">
     <h1 class="thesis">I tried to build a school app for every parent, then just made it for our family.</h1>
-    <p class="standfirst">The Family Agenda is a private family planner that runs inside Claude. It knows what each kid wears tomorrow, what's on both our calendars, and what the school emailed about this week. It started out as an app any parent at our school could use. By the end of the day I'd cut it down to one page for my wife and me.</p>
+    <p class="standfirst">The Family Agenda is a private family planner that runs inside Claude. It knows what each kid wears tomorrow, what's on both our calendars, and what the school emailed about this week. It started out as a plan for an app any parent at our school could use. By the end of the day I'd cut it down to one page for my wife and me.</p>
     <div class="links">
       <a href="/ai/galley/">The app this one copies</a>
       <a href="/ai/dojang/">Its sibling, The Dojang</a>
@@ -51,7 +51,7 @@
       <div class="sectlabel">Where it started</div>
       <h2>Four skills, a script, and a Slack channel.</h2>
       <div class="prose">
-        <p>School stuff used to reach us through a pile of Claude skills. One scanned the school email and wrote the week ahead into Notion. Another was a backup for the first. A morning briefing read our calendars, and a daily checklist reader did one more job on top of that. They posted to a family Slack channel, and a Google Apps Script moved the school's PDFs into Drive so the skills could read them.</p>
+        <p>School stuff used to reach us through a pile of Claude skills. One scanned the school email and wrote the week ahead into Notion. Another was a backup for the first. A morning briefing read our calendars, and a fourth read a daily checklist. They posted to a family Slack channel, and a Google Apps Script moved the school's PDFs into Drive so the skills could read them.</p>
         <p>Then the script broke, and everything downstream of it broke too. I paused the skills myself. What I actually wanted wasn't more digests anyway. I wanted to open one thing and see the school week for each kid: today's uniform, the letter day, field trips, things to bring in, what's due.</p>
       </div>
     </section>
@@ -65,7 +65,7 @@
       </div>
       <figure>
         <img src="/ai/assets/img/agenda-scope.svg" width="1000" height="520" loading="lazy" alt="The first plan: a school app for every parent, empty so each family adds its own kids, with a mascot icon, F1 garage art, and digests posted to Slack. What shipped: a private planner for my wife and me, with both our calendars, school, taekwondo and swim, the kids' school year built in, a drawn crest, and one scan twice a day.">
-        <figcaption><b>Where I started, and where I ended up.</b> Every card on the right is something I cut down from the card next to it.</figcaption>
+        <figcaption><b>Where I started, and where I ended up.</b> Each card on the right is what became of the one next to it.</figcaption>
       </figure>
     </section>
 
@@ -73,8 +73,8 @@
       <div class="sectlabel">Scaling it back</div>
       <h2>What I cut, and why.</h2>
       <div class="prose">
-        <p>Going through that material changed the plan. An empty app for every family meant every rule had to be data someone typed in, and the rules are the useful part: which letter day it is, which kid wears PE clothes on which letter, which Fridays are half days. For our family, all of that can just be built in. And school turned out to be only part of our week. The pickup conflicts come from my calendar, my wife's, taekwondo, and swim.</p>
-        <p>So I pushed sharing with other parents back until it was built, and then I stopped planning for it. These are the cuts, in order:</p>
+        <p>Going through that material changed the plan. An empty app for every family meant every rule had to be data someone typed in, and the rules are the useful part: which letter day it is (the school rotates through A, B, C and D days), which kid wears PE clothes on which letter, which Fridays are half days. For our family, all of that can just be built in. And school turned out to be only part of our week. The pickup conflicts come from my calendar, my wife's, taekwondo, and swim.</p>
+        <p>So I put off sharing the app with other parents until it was built, and then I dropped the idea. This is what changed, in order:</p>
       </div>
       <ol class="timeline">
         <li>
@@ -85,7 +85,7 @@
         <li>
           <span class="tag">SCOPE</span>
           <h3>Making it only about school.</h3>
-          <p>It has school first, plus the rest of our week: both our calendars, the kids' calendars, the school's calendar, and holidays. Chores and allowance have their own kid app instead.</p>
+          <p>School comes first, but the app covers the rest of our week, too: both our calendars, the kids' calendars, the school's calendar, and holidays. Chores and allowance have <a href="/ai/chores/">their own app</a> instead.</p>
         </li>
         <li>
           <span class="tag">LOOK</span>
@@ -149,7 +149,7 @@
         <li>
           <span class="tag">UPDATES TO ACCEPT</span>
           <h3>One tap puts it on the Family calendar.</h3>
-          <p>Photo events go on the agenda right away and wait for an Accept. Accept writes them to our shared Google Calendar, since either of us might be the one driving.</p>
+          <p>Unlike what the scan finds, photo events show up on the agenda right away. Tapping Accept writes them to our shared Google Calendar, since either of us might be the one driving.</p>
         </li>
       </ol>
       <div class="figgrid">
@@ -159,7 +159,7 @@
         </figure>
         <figure>
           <img src="/ai/assets/img/agenda-inbox.jpg" width="780" height="1688" loading="lazy" alt="The inbox: Updates to accept, with one photo-added event and two conflict flags above Accept and Keep here buttons, then New from school with seven items found in email, each with Accept and Dismiss, all details blurred.">
-          <figcaption><b>The inbox.</b> Nothing reaches the calendar until one of us says so.</figcaption>
+          <figcaption><b>The inbox.</b> Nothing gets to Google Calendar until one of us says so.</figcaption>
         </figure>
         <figure class="wide">
           <img src="/ai/assets/img/agenda-month.jpg" width="1600" height="1309" loading="lazy" alt="The agenda in Month view on a wide screen: December laid out Sunday to Saturday, each school day marked with its letter or Ch for chapel, and each day's events as color-coded lines, all blurred, above the start of the Rest of the school year list.">
@@ -172,8 +172,8 @@
       <div class="sectlabel">Seventeen days later</div>
       <h2>The page got too long, so it's five tabs now.</h2>
       <div class="prose">
-        <p>By December 23, the Agenda had picked up a lot. <a href="/ai/family-list/">Family List</a> had added our to-dos and shopping errands, and The Galley had added dinners, and all of it sat on one long page. On my phone it was 8.7 screens tall, and the calendar didn't start until almost three screens down.</p>
-        <p>I asked Claude for a better way to get around it on a phone, and for one calendar that both apps could share. It measured the page at phone size, then built me a preview where I could flip between the old version and the new one. Nothing on the live app changed until I'd tried it and said yes.</p>
+        <p>By December 23, the Agenda had picked up a lot. <a href="/ai/family-list/">Family List</a>, our shopping and to-do app, had added to-dos and errands, and The Galley had added dinners, and all of it sat on one long page. On my phone it was 8.7 screens tall, and the calendar didn't start until almost three screens down.</p>
+        <p>I asked Claude for a better way to get around it on a phone, and for one calendar that the Agenda and Family List could share. Claude measured the page at phone size, then built me a preview where I could flip between the old version and the new one. Nothing on the live app changed until I'd tried it and said yes.</p>
       </div>
       <figure>
         <a href="/ai/assets/img/agenda-before-after.jpg"><img src="/ai/assets/img/agenda-before-after.jpg" width="2400" height="1311" loading="lazy" alt="Top row, before: the old Family Agenda cut into the nine phone screens it took to scroll through, from the photo button and chat down through the school sheet, the week, to-dos, shopping errands, two weeks of dinners and the school year. Bottom row, after: one phone screen for each of the five new tabs, Today, Calendar, Lists, School and Dinner."></a>
@@ -196,7 +196,7 @@
         <li>
           <span class="tag">CHAT</span>
           <h3>The leopard finally looks like a chat.</h3>
-          <p>It was always a chat, but there was no way to know that by looking at it (I would've forgotten myself). Now there's a gold Chat button with a speech bubble at the top of each tab, right next to Update, which is where the photo button went.</p>
+          <p>It was always a chat, but there was no way to know that by looking at it (I would've forgotten myself). Now there's a gold Chat button with a speech bubble at the top of each tab, right next to Update, the new name for the photo button.</p>
         </li>
         <li>
           <span class="tag">CHANGES</span>
@@ -279,7 +279,7 @@
 
     <section>
       <div class="sectlabel">Why it's private</div>
-      <h2>There's no Open button on this one either.</h2>
+      <h2>This one's just for us.</h2>
       <div class="prose">
         <p>It's useful because of things only we can use: our kids' school year, their uniforms by letter day, our calendars, and the email the scan reads. A version for everybody would have been a form to fill in before it did anything.</p>
         <p>It works like <a href="/ai/galley/">The Galley</a>: a page inside Claude with its own saved data, a home-screen launcher with the crest's shield as its icon, and a nightly backup of the page and its data to a private GitHub repo. The backup only reads the app, and it runs in the cloud, so nothing depends on my laptop being open.</p>
@@ -302,7 +302,7 @@
   <div class="foot">
     <span>Dayn Johnson · Charlotte, NC</span>
     <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
-    <span class="stamp">First published <time datetime="2026-12">December 2026</time> · Updated <time datetime="2026-12-24">December 24, 2026</time></span>
+    <span class="stamp">First published <time datetime="2026-12">December 2026</time> · Updated <time datetime="2026-12-27">December 27, 2026</time></span>
   </div>
 </div>
 <a class="totop" href="#content" aria-label="Back to top"><span class="arr" aria-hidden="true">↑</span>Back to top</a>

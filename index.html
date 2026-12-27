@@ -54,7 +54,12 @@
     <div>
       <h3>Articles</h3>
       <div class="deeper">
-        <a href="/ai/reserve-driver/" class="new">
+        <a href="/ai/chores/" class="new">
+          <div class="t">I built a chores app, then took out most of the money part.</div>
+          <div class="d">A private app for our kids: crests that grow up with them, a star jar that matches the real one, and an allowance that got simpler with each version.</div>
+          <div class="when"><time datetime="2026-12">December 2026</time></div>
+        </a>
+        <a href="/ai/reserve-driver/">
           <div class="t">My second AI sits in on the same briefings.</div>
           <div class="d">Claude keeps a set of Google Docs current so I only have to keep one AI up to date, and most of the work was deciding what not to copy.</div>
           <div class="when"><time datetime="2026-12">December 2026</time></div>
@@ -134,9 +139,9 @@
       <div class="sectlabel">How I got here</div>
       <h2>I used ChatGPT like a better Google, and kept going back to Google.</h2>
       <div class="prose">
-        <p>That went on for about a year and a half. Every time I tried it I ended up back where I started, because Google was what I knew and it was easy. It also never touched the shape of the job I actually did — we had no AI tooling at work at all, so everything I learned early on, I learned at home.</p>
-        <p>July 2025 is the date I can point to. My manager at Recorded Future sent me a Reddit post about using Gemini's Gem Builder to interview ME, to have it ask the questions instead of waiting for instructions. That's when I started telling it who I was: my background, my expertise, my writing samples, my resume. Same model, but now it had context.</p>
-        <p>The next six months I built constantly. A customer success email planner trained on hundreds of the lifecycle emails we'd actually sent. Something to get the cursor moving on a webinar invitation. A place to log what I'd shipped so I wasn't reconstructing a quarter from memory at review time. I'd hand it a sheet of email performance and get the aggregates back instead of doing month-over-month by hand.</p>
+        <p>That went on for about a year and a half. Every time I tried it I ended up back where I started, because Google was what I knew and it was easy. ChatGPT never touched the job I actually did. We had no AI tooling at work back then, so everything I learned early on, I learned at home.</p>
+        <p>July 2025 is the date I can point to. My manager at Recorded Future sent me a Reddit post about using Gemini's Gem Builder to interview ME, to have it ask the questions instead of waiting for instructions. That's when I started telling it who I was: my background, my expertise, my writing samples, my resume. Same Gemini, but now it had context.</p>
+        <p>The next six months I built constantly. A customer success email planner trained on hundreds of the lifecycle emails we'd actually sent. Something to get the cursor moving on a webinar invitation. A place to log what I'd shipped so I wasn't reconstructing a quarter from memory at review time. I'd hand Gemini a sheet of email performance and get the aggregates back instead of doing month-over-month by hand.</p>
         <p>Then all that context started working against me. I'd given it so much about me that it started using all of it, everywhere. I cook with cast iron, so it brought up cast iron constantly. I play Destiny, so everything turned into a Destiny metaphor. It was applying context where nobody asked for it, and that's the failure mode I design against now.</p>
         <p>February 2026 I moved to Claude and started building projects, and what changed was that things persisted. Now Claude writes the research prompts, Gemini runs the deep research, and Claude synthesizes it, checks the sources, and cold-reads its own conclusions before any of it lands in an instruction set.</p>
       </div>
@@ -224,7 +229,7 @@
       <h2>I design with a heavy model and run on a lighter one.</h2>
       <div class="prose">
         <p>I don't want to update an instruction set every time something changes. So the only things in mine are the parts that don't move: how the system works, where to go looking, the rules it can't break. Everything else lives in a grounding source it reads when it needs to and writes back to when something changes. Notion for me, SharePoint for the knowledge system I stood up at Henry Schein One, Drive or a notebook if you're on Gemini.</p>
-        <p>There's still reasoning happening at runtime. The difference is that the rules already decided it. The instructions and the grounding source together supply the logic, so the model is applying a decision rather than making a fresh one and hoping it matches the last one.</p>
+        <p>There's still reasoning happening at runtime. The difference is that the rules already made the call. The instructions and the grounding source together supply the logic, so the model is applying a decision rather than making a fresh one and hoping it matches the last one.</p>
         <p>The small version: I store one date of birth and have the system calculate age against today. I've never edited that field again.</p>
         <p>Where it clicked was a business-review prep prompt I'd shipped to the Gainsight Copilot library at Henry Schein One. It re-reasoned the whole script on every run, so formatting drifted and talking points dropped, and CSMs were re-prompting to get something complete. I'd made their job harder, so I axed it. I ran the CSMs' script through Claude to turn it into logic gated on product, version, and feature use, and our BI partner loaded that logic into Domo next to each account's data. A CSM searches an account and gets the same talking points every time.</p>
         <p>The home version made the cost argument for me. Designing the recipe-card system took a few hours of back-and-forth on a heavy model: writing the rules, breaking it, writing more rules. That horsepower got spent once. The cards get built on a much lighter model now, and they're still detailed enough to cook from. That math matters a lot more when the thing you're building gets used by fifty CSMs instead of one person.</p>
@@ -330,8 +335,8 @@
         <p>At Recorded Future I rolled out Gainsight's Slack AI agent to the CSM team, replacing a notification-only app. Piloted with under ten people first. Access inherited each rep's Salesforce permissions, so a CSM saw their own book and a manager saw what rolled up to them, with no second permission model to maintain.</p>
         <p>Clearing legal and InfoSec at a threat intelligence company was never going to be a formality. It meant working with Gainsight's product team to confirm a wildcard operator that confined the agent to DMs and kept it out of every channel, public and private.</p>
         <p>In my current role, I wanted an agent with a live line into our customer data. The answer that came back was to use what our vendors already offered.</p>
-        <p>So we rerouted. Our CS platform's own assistant already reaches the account data, so account questions go there without asking anyone for anything. For everything else we built a knowledge agent grounded in our own documentation and training. It doesn't reach customer systems, and it doesn't need to.</p>
-        <p>We got blocked, found the workaround, and the knowledge agent turned out to be really good. The part that still feels half rolled out is getting account context into it. If you're building something like this, find out early what you're allowed to reach, because that shapes the architecture.</p>
+        <p>So we rerouted. Our CS platform's own assistant already reaches the account data, so account questions go there without asking anyone for anything. For everything else we built a knowledge agent grounded in our own documentation and training. It doesn't reach customer systems.</p>
+        <p>We got blocked, found the workaround, and the knowledge agent turned out to be really good. The part that still feels half rolled out is getting account context into it, since CSMs have to paste that in by hand. If you're building something like this, find out early what you're allowed to reach, because that shapes the architecture.</p>
       </div>
       <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Two permissioning outcomes: an agent that shipped as designed at Recorded Future, and one that was blocked and rerouted in my current role">
   <rect width="1000" height="700" fill="#FFFFFF"/>
@@ -547,7 +552,7 @@
     <h2>Amplification, not replacement.</h2>
     <p>I keep coming back to build the next thing as inspiration strikes, and each one gives me time back.</p>
     <p>Some of it is plain scheduling. Both kids are at the same school now, so our <a href="/ai/agenda/">Family Agenda</a> scans the school's emails and our calendars twice a day and puts what it finds on one page. I stopped carrying that around in my head.</p>
-    <p>I'd defend the cold read hardest. I'll talk through a hard conversation afterward, and it argues with me and asks what I left out. It might tell me I may be reading something as nitpicking, and then give me the other side of it. That lets me stand outside a conversation and see the whole shape of it. Same with this page — I talked it through out loud for half an hour instead of typing, and got pushed on a good portion of it.</p>
+    <p>I'd defend the cold read hardest. I'll talk through a hard conversation with Claude afterward, and it argues with me and asks what I left out. It might tell me I'm reading something as nitpicking, and then give me the other side of it. That lets me stand outside a conversation and see the whole shape of it. Same with this page — I talked it through out loud for half an hour instead of typing, and got pushed on a good portion of it.</p>
     <p class="last">I'm still the human in the loop, and I get more time with my family.</p>
   </div>
 

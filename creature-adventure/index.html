@@ -37,7 +37,7 @@
 
   <header class="header">
     <h1 class="thesis">My son designed a game, and I was the translator.</h1>
-    <p class="standfirst">Creature Adventure is a side-scrolling creature runner for the iPad, designed by my son and built by the two of us in one afternoon with Claude. He made the design calls, I turned them into a description of the result we wanted, and Claude worked out how to get there and wrote the code.</p>
+    <p class="standfirst">Creature Adventure is a side-scrolling creature runner for the iPad, designed by my son and built by the two of us with Claude. The first version took one afternoon. He made the design calls, I turned them into a description of the result we wanted, and Claude worked out how to get there and wrote the code.</p>
     <div class="links">
       <a href="https://daynwj.github.io/creature-adventure-game/">Play it</a>
       <a href="https://daynwj.github.io/creature-adventure-game/story.html">The game's own story page</a>
@@ -52,7 +52,7 @@
       <div class="sectlabel">Where it started</div>
       <h2>The focus room taught me to draw everything in code.</h2>
       <div class="prose">
-        <p>Earlier this month I built <a href="/ai/focus-room/">Pit Wall Focus Room</a>, and the biggest lesson from that build was that art drawn in code can be changed just by talking about it. The garage, the crew, and the car are all shapes, so every time I changed my mind it took a conversation instead of a new set of images.</p>
+        <p>Earlier in November, I built <a href="/ai/focus-room/">Pit Wall Focus Room</a>, a focus timer set in an F1 garage, and the biggest lesson from that build was that art drawn in code can be changed just by talking about it. The garage, the crew, and the car are all shapes, so every time I changed my mind it took a conversation instead of a new set of images.</p>
         <p>That's what made me think we could build a 2D game the same way. My son's question was the obvious one: could we build one for HIM? I brought him a rough pitch (a creature that runs, jumps, collects things, and grows up along the way), and everything after that is mostly his.</p>
         <p>We also looked at the prompt-to-game tools that build a whole game from a description, and passed on them for the real build. They skip the part where he learns how it works, and they didn't fit the plan of a plain static site on GitHub.</p>
       </div>
@@ -62,7 +62,7 @@
       <div class="sectlabel">How we designed it</div>
       <h2>He made the calls, and I turned them into requests.</h2>
       <div class="prose">
-        <p>Asking a kid open questions gets you a lot of very fast talking. So I built him an interview page with checkboxes – pick the feel, pick the creatures, pick the controls – because I wasn't going to be typing while he talked, and we recorded the conversation while he went through it. Every answer gave us something to talk about, and every decision below came out of that conversation.</p>
+        <p>Asking a kid open questions gets you a lot of very fast talking. So I built him an interview page with checkboxes – pick the feel, pick the creatures, pick the controls – because I wasn't going to be typing while he talked, and we recorded the conversation while he went through it. Every answer gave us something to talk about, and most of the decisions below started there.</p>
       </div>
       <ol class="timeline">
         <li>
@@ -144,13 +144,27 @@
     </section>
 
     <section>
+      <div class="sectlabel">Round two</div>
+      <h2>After a few worlds, we had a second list.</h2>
+      <div class="prose">
+        <p>Once he'd played a few worlds, we had a new round of ideas, and we shipped them as one bigger update. Every level now ends at camp. The trainer is there, dressed for whatever world you're in, and so are the other five creatures – two by the campfire, one at the matching table, and two in a workout corner doing jumping jacks and lifting a dumbbell. Each visit, they show up at a random Power Up stage.</p>
+        <p>Camp came with an energy meter. Each creature has three bolts, and every level uses one. They come back on their own, one every two minutes, or you can play the matching game (six pairs, no timer, no way to lose) to fill them right back up. The matching game was his idea from the first round, and now it has a job. The first version of camp didn't make that obvious, so a big prompt across the top now says what to do next: run again when energy is full, play the matching game when it's low.</p>
+        <p>The Power Up moved to camp, too. Beating a boss unlocks it, and back at camp your creature glows until you tap it, so the evolution gets its own moment. Zen, the endless mode, now has a practice boss switch: the same boss battle, with nothing to lose.</p>
+      </div>
+      <figure class="dark">
+        <img src="https://daynwj.github.io/creature-adventure-game/story/camp.jpg" width="1180" height="820" loading="lazy" alt="The camp in the Treasure Cave: the trainer in a wizard hat beside the purple Dragon creature, which glows with stars under a big 'Tap me!' speech bubble. Other creatures sit by a campfire, wait at a table of cards, and work out on a mat, with 'Matching game' and 'Workout corner' labels on the ground under each corner. A big prompt across the top says the Dragon is ready to Power Up, with two of three energy bolts lit, above buttons for Power Up, Matching game, and Main menu.">
+        <figcaption><b>Back at camp after a boss.</b> The Dragon is glowing and ready to Power Up, with two of its three energy bolts left.</figcaption>
+      </figure>
+    </section>
+
+    <section>
       <div class="sectlabel">What's in it</div>
       <h2>A static site, a few small files, and no accounts.</h2>
       <div class="prose">
         <p>It's plain HTML, CSS, and JavaScript on GitHub Pages: no game engine, no server, no sign-in. It plays on an iPad, on an iPhone turned sideways, and on a computer.</p>
       </div>
       <dl class="parts">
-        <div><dt>ADVENTURE</dt><dd>Three worlds, each with four levels and then a boss. In the levels, you land on minions to free captured friends, and each friend's home becomes a checkpoint. Rescued friends give you items for the boss fight. Bosses send high and low attacks, and a full energy bar fires your creature's move at the boss's weak spots. Beating a boss unlocks a Power Up, and you watch it happen back at camp.</dd></div>
+        <div><dt>ADVENTURE</dt><dd>Three rounds through your creature's own world (the game numbers them World 1, 2 and 3), each with four levels and then a boss. In the levels, you land on minions to free captured friends, and each friend's home becomes a checkpoint. Rescued friends give you items for the boss fight. Bosses send high and low attacks, and a full energy bar fires your creature's move at the boss's weak spots. Beating a boss unlocks a Power Up, and you watch it happen back at camp.</dd></div>
         <div><dt>CAMP</dt><dd>Where every level ends. The trainer, the other five creatures, an energy meter, a matching game that refills it, and a workout corner.</dd></div>
         <div><dt>ZEN</dt><dd>Endless and calm, with no way to lose and a best distance to beat. A practice boss switch lets you try a boss battle with nothing at stake.</dd></div>
         <div><dt>NAMES</dt><dd>Players can name their creature or keep the type name. His idea.</dd></div>
@@ -159,20 +173,6 @@
         <div><dt>THE CODE</dt><dd>About 1,400 lines across eight small JavaScript files, each with one job: the knobs (the numbers, colors, and move names that are safe to change, kept in the code on purpose, with no in-game controls), the creatures, the trainer, the worlds, the levels, the bosses, the camp, and one file that ties it together.</dd></div>
         <div><dt>SAVES</dt><dd>Progress, names, energy, and best distance stay in the browser on your own device. Nothing gets sent anywhere.</dd></div>
       </dl>
-    </section>
-
-    <section>
-      <div class="sectlabel">Round two</div>
-      <h2>After a few worlds, we had a second list.</h2>
-      <div class="prose">
-        <p>Once he'd played a few worlds, we had a new round of ideas, and we shipped them as one bigger update. Every level now ends at camp. The trainer is there, dressed for whatever world you're in, and so are the other five creatures – two by the campfire, one at the matching table, and two in a workout corner doing jumping jacks and lifting a dumbbell. Each visit, they show up at a random Power Up stage.</p>
-        <p>Camp came with an energy meter. Each creature has three bolts, and every level uses one. They come back on their own, one every two minutes, or you can play the matching game (six pairs, no timer, no way to lose) to fill them right back up. The matching game was his idea from the first round, and now it has a job. The first version of camp didn't make that obvious, so a big prompt across the top now says what to do next: run again when energy is full, play the matching game when it's low.</p>
-        <p>The Power Up moved to camp, too. Beating a boss unlocks it, and back at camp your creature glows until you tap it, so the evolution gets its own moment. Zen picked up a practice boss switch: the same boss battle, with nothing to lose.</p>
-      </div>
-      <figure class="dark">
-        <img src="https://daynwj.github.io/creature-adventure-game/story/camp.jpg" width="1180" height="820" loading="lazy" alt="The camp in the Treasure Cave: the trainer in a wizard hat beside the purple Dragon creature, which glows with stars under a big 'Tap me!' speech bubble. Other creatures sit by a campfire, wait at a table of cards, and work out on a mat, with 'Matching game' and 'Workout corner' labels on the ground under each corner. A big prompt across the top says the Dragon is ready to Power Up, with two of three energy bolts lit, above buttons for Power Up, Matching game, and Main menu.">
-        <figcaption><b>Back at camp after a boss.</b> The Dragon is glowing and ready to Power Up, with two of its three energy bolts left.</figcaption>
-      </figure>
     </section>
 
     <section>
@@ -203,7 +203,7 @@
   <div class="foot">
     <span>Dayn Johnson · Charlotte, NC</span>
     <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
-    <span class="stamp">First published <time datetime="2026-11">November 2026</time> · Updated <time datetime="2026-11-26">November 26, 2026</time></span>
+    <span class="stamp">First published <time datetime="2026-11">November 2026</time> · Updated <time datetime="2026-12-27">December 27, 2026</time></span>
   </div>
 
 </div>

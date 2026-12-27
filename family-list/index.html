@@ -60,7 +60,7 @@
         </figure>
       <div class="prose">
         <p>I don't really have a personal to-do list right now, and I didn't want ANOTHER app. When something new comes along, I like to try it out: Todoist, Any.do, Google Keep, Google Tasks (you can't share a list), Apple Reminders. Each one had its own annoyances, and what I really wanted was something that works for my wife, too.</p>
-        <p>The two lists belong together anyway. When we're out running errands, some of it is things to do and some of it is things to buy.</p>
+        <p>Shopping and to-dos belong together anyway. When we're out running errands, some of it is things to do and some of it is things to buy.</p>
       </div>
       <div class="figgrid">
         <figure>
@@ -100,7 +100,7 @@
       <div class="prose" style="margin-top:30px">
         <p><b>School email becomes to-dos.</b> The Agenda finds things that need doing in our school email. Of the first eight it found, we'd dismissed five, so nothing reaches the to-do list until a parent taps Accept.</p>
         <p><b>The whiteboard becomes events.</b> The Dojang reads the whiteboard at taekwondo. Photos or screenshots work. I accept or pass on each event, and it writes the ones I keep to our Google Calendar.</p>
-        <p><b>Gemini knows about it too.</b> Every morning, Claude writes our open to-dos into a Google Doc that Gemini reads, so I can ask Gemini what's coming up. The first morning, it didn't wait for me to ask. Its good-morning message pointed out that one of our to-dos had a date but wasn't on the calendar, and it offered to add it.</p>
+        <p><b>Gemini knows about the to-dos, too.</b> Every morning, Claude writes our open to-dos into a Google Doc that Gemini reads, so I can ask Gemini what's coming up. The first morning, it didn't wait for me to ask. Its good-morning message pointed out that one of our to-dos had a date but wasn't on the calendar, and it offered to add it.</p>
         <p>That message came from Gemini's new agent. It also alerts me to things I've added to the Family Agenda, or that have popped up in my email, so it can catch things I may have added from The Dojang, too.</p>
       </div>
       <figure style="max-width:560px">
@@ -114,7 +114,7 @@
         </figure>
         <figure>
           <img src="/ai/assets/img/list-gemini-doc.jpg" width="780" height="1932" loading="lazy" alt="The Family to-dos document Gemini reads, with the time it was refreshed and seven to-dos grouped by person. The gift and the private to-do aren't in it.">
-          <figcaption><b>What Gemini gets.</b> Seven, because the gift and the Private one never make it into the Doc.</figcaption>
+          <figcaption><b>What Gemini gets.</b> Seven, because the script leaves out anything with a word like gift in the name, and anything tagged Private.</figcaption>
         </figure>
       </div>
     </section>
@@ -123,7 +123,7 @@
       <div class="sectlabel">The view from the Agenda</div>
       <h2>The whole week, all together.</h2>
       <div class="prose">
-        <p>On a laptop or a tablet, it's all on one page. So if my wife says, "I'm just going to use the Agenda," that's fine. She can still see that the cake has to be ordered by Monday, and that the baguette should wait until Wednesday so it's fresh.</p>
+        <p>On a laptop or a tablet, the Agenda shows the week on one page. So if my wife says, "I'm just going to use the Agenda," that's fine. She can still see that the cake has to be ordered by Monday, and that the baguette should wait until Wednesday so it's fresh.</p>
       </div>
       <figure>
         <img src="/ai/assets/img/list-agenda.jpg" width="1600" height="2073" loading="lazy" alt="The Family Agenda on a wide screen for a made-up Halloween week: seven day columns with school letter days, taekwondo, a dentist visit and each night's dinner; then to-dos grouped by person; then shopping errands with a birthday cake to order by Monday, black beans needed by Tuesday, a baguette by Wednesday, and Halloween candy and party favors by Friday.">
@@ -153,7 +153,7 @@
         </figure>
       </div>
       <div class="prose" style="margin-top:30px">
-        <p>There's one limit: the Notion database behind the app can still show the gifts. I can open it, but I don't. So if my wife ever does use it and wants to surprise me, a gift she adds won't show up on my phone. (Granted, that's not how we do gifts. We ask each other what we want and send the exact link.)</p>
+        <p>There's one limit: the Notion database behind the app can still show the gifts. I can open it, but I don't. So if my wife ever does use Family List and wants to surprise me, a gift she adds won't show up on my phone. (Granted, that's not how we do gifts. We ask each other what we want and send the exact link.)</p>
       </div>
     </section>
 
@@ -161,7 +161,7 @@
       <div class="sectlabel">Who Notion is for</div>
       <h2>My Notion is organized for Claude now.</h2>
       <div class="prose">
-        <p>Setting up the keys for this app had me in Notion more over a few days than in probably the last couple of months. I don't go into my databases. Claude goes into them for me, and it builds them, too. Ten didn't exist when I started: three for this app, and seven for the kids' app that came next.</p>
+        <p>Setting up the keys for this app had me in Notion more over a few days than in probably the last couple of months. I don't go into my databases. Claude goes into them for me, and it builds them, too. Ten of those databases didn't exist when I started: three for this app, and seven for <a href="/ai/chores/">the kids' chores app</a> that came next.</p>
         <p>My Notion used to be a dashboard, and kind of a pretty one. Now it's organized for Claude a lot more than it's organized for me. (More on that in <a href="/ai/living-knowledge/">Every project reads the same source now</a>.)</p>
       </div>
     </section>
@@ -192,36 +192,10 @@
       <div class="sectlabel">How the building went</div>
       <h2>A weekend and a day off, one small step at a time.</h2>
       <div class="prose">
-        <p>I'd worked out the design with Claude about a week earlier, and started building the weekend before Christmas. I took this week off work, and Monday was the first day of the kids' Christmas break, so I was home with them and kept going. By that night I was at 32 commits. For most of them, Claude tested the change against a fake version of Notion, then gave me a patch. I pasted it in, deployed it, tried it on a real device, and only then pushed it.</p>
+        <p>I'd worked out the design with Claude about a week earlier, and started building the weekend before Christmas. I took that week off work, and Monday was the first day of the kids' Christmas break, so I was home with them and kept going. By that night I was at 32 commits. For most of them, Claude tested the change against a fake version of Notion, then gave me a patch. I pasted it in, deployed it, tried it on a real device, and only then pushed it.</p>
         <p>There are 528 automated checks now. They tell me when a change breaks something. They don't prove it's secure: Claude wrote the checks too, and nobody outside has reviewed it.</p>
         <p>I also cut a Siri shortcut, a Reminders sync, a watch app, and a widget, mostly to keep everything in one place.</p>
-        <p>And I had some lucky timing. Opus, one of Claude's bigger models, uses up a plan's limits quickly. That same Monday, Anthropic's <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">holiday offer</a> started: usage counts half as much for two weeks, plus a one-time reset. Nearly half of the commits came after that. By Tuesday morning I was at 93% of my limit, so I'm using the reset today. I'm counting it as a Christmas present.</p>
-      </div>
-    </section>
-
-    <section>
-      <div class="sectlabel">What came next</div>
-      <h2>A chores and allowance app that can grow up with my kids.</h2>
-      <div class="prose">
-        <p>The next app was for the kids, and it's built now. Each kid picks a crest from <a href="/ai/dojang/">The Dojang</a>, and the crest stays the same while the rest of the screen grows up with them. A kid can see one chore at a time with a big picture, or the whole day's list, and a parent can switch them from one to the other.</p>
-      </div>
-      <div class="figgrid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
-        <figure>
-          <img src="/ai/assets/img/chores-age-5.jpg" width="780" height="1472" loading="lazy" alt="A sketch for a 5-year-old named Ivy: a tiger crest, five shields with three filled in, one large picture of a toy bin labeled Pick up toys, and a big I did it button.">
-          <figcaption><b>Age 5.</b> One chore at a time, with a big picture. Each one that's done fills in a crest.</figcaption>
-        </figure>
-        <figure>
-          <img src="/ai/assets/img/chores-age-10.jpg" width="780" height="1472" loading="lazy" alt="A sketch for a 10-year-old named Max: a dragon crest, five chores with small pictures and their status, and Spend, Save and Give amounts.">
-          <figcaption><b>Age 10.</b> The whole day, what's waiting for a parent, and three places to put their money.</figcaption>
-        </figure>
-        <figure>
-          <img src="/ai/assets/img/chores-age-15.jpg" width="780" height="1472" loading="lazy" alt="A sketch for a 15-year-old named Theo: a dark screen with a small panther crest, a week of chores with days, and a budget with three goals.">
-          <figcaption><b>Age 15.</b> The whole week and a budget. The crest is still there, just smaller.</figcaption>
-        </figure>
-      </div>
-      <div class="prose" style="margin-top:30px">
-        <p>These are the early sketches, and the kids, chores, and dollar amounts are made up. The first two screens are built. The one for a 15-year-old is still a sketch, and my kids haven't started using the app yet.</p>
-        <p>The plan changed along the way. I was going to tie the allowance to chores, but the money got too complicated, so it'll be the same amount every week. Chores fill a star jar instead. A full day of chores is one star, and stars can be traded for small treats, like extra dessert or a later bedtime. I also dropped the idea of linking chores to the to-dos in Family List.</p>
+        <p>And I had some lucky timing. Opus, one of Claude's bigger models, uses up a plan's limits quickly. That same Monday, Anthropic's <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion">holiday offer</a> started: usage counts half as much for two weeks, plus a one-time reset. Nearly half of the commits came after that. By Tuesday morning I was at 93% of my limit, and I used the reset that night. I'm counting it as a Christmas present.</p>
       </div>
     </section>
 
@@ -257,6 +231,7 @@
     <p>How does your house handle the shopping list, and where do you hide the gift ideas? I'd love to hear what works for you!</p>
     <div class="nextlinks">
       <a href="/ai/agenda/">Family Agenda</a>
+      <a href="/ai/chores/">The chores app</a>
       <a href="/ai/galley/">The Galley</a>
       <a href="/ai/apps/">All apps</a>
     </div>

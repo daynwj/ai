@@ -35,7 +35,7 @@
   <line x1="384" y1="258" x2="624" y2="258" stroke="#D8DCE2" stroke-width="1"/>
   <text x="384" y="284" font-size="12.4" fill="#5B6066" font-style="italic">
     <tspan x="384" dy="0">Notion for me. SharePoint at work.</tspan>
-    <tspan x="384" dy="18">Drive if you're on Gemini.</tspan>
+    <tspan x="384" dy="18">Google Docs for Gemini.</tspan>
   </text>
 
   <!-- runtime -->

@@ -139,13 +139,16 @@
       <div class="sectlabel">How I got here</div>
       <h2>I used ChatGPT like a better Google, and kept going back to Google.</h2>
       <div class="prose">
-        <p>That went on for about a year and a half. Every time I tried it I ended up back where I started, because Google was what I knew and it was easy. ChatGPT never touched the job I actually did. We had no AI tooling at work back then, so everything I learned early on, I learned at home.</p>
-        <p>July 2025 is the date I can point to. My manager at Recorded Future sent me a Reddit post about using Gemini's Gem Builder to interview ME, to have it ask the questions instead of waiting for instructions. That's when I started telling it who I was: my background, my expertise, my writing samples, my resume. Same Gemini, but now it had context.</p>
+        <p>That started around April 2023 and went on for about a year and a half. Every time I tried it I ended up back where I started, because Google was what I knew and it was easy. ChatGPT never touched the job I actually did. We had no AI tooling at work back then, so everything I learned early on, I learned at home.</p>
+        <p>July 2025 is the date I can point to. I was already using Gemini, but then my manager at Recorded Future sent me a Reddit post about using the Gem Builder to interview ME, to have it ask the questions instead of waiting for instructions. That's when I started telling Gemini who I was: my background, my expertise, my writing samples, my resume. Same Gemini, but now it had context.</p>
         <p>The next six months I built constantly. A customer success email planner trained on hundreds of the lifecycle emails we'd actually sent. Something to get the cursor moving on a webinar invitation. A place to log what I'd shipped so I wasn't reconstructing a quarter from memory at review time. I'd hand Gemini a sheet of email performance and get the aggregates back instead of doing month-over-month by hand.</p>
         <p>Then all that context started working against me. I'd given it so much about me that it started using all of it, everywhere. I cook with cast iron, so it brought up cast iron constantly. I play Destiny, so everything turned into a Destiny metaphor. It was applying context where nobody asked for it, and that's the failure mode I design against now.</p>
-        <p>February 2026 I moved to Claude and started building projects, and what changed was that things persisted. Now Claude writes the research prompts, Gemini runs the deep research, and Claude synthesizes it, checks the sources, and cold-reads its own conclusions before any of it lands in an instruction set.</p>
+        <p>February 2026 I moved to Claude and started building projects, and what changed was that things persisted. Each project kept its own copy of what it knew, though, and the copies disagreed. That summer I had Claude start moving it all into Notion, so every project reads from the same place now. (That's the story in <a href="/ai/living-knowledge/">Every project reads the same source now</a>.)</p>
+        <p>In the fall I started building <a href="/ai/apps/">apps</a>, too: a focus timer, a family agenda, a recipe app, a shopping list, and a chores app for our kids. I make the decisions and test each one on my own devices, and Claude writes the code.</p>
+        <p>Gemini never went away, and lately it's doing more. Claude writes the research prompts, Gemini runs the deep research, and Claude checks the sources and cold-reads its own conclusions before any of it lands in an instruction set. Gemini also makes the images and music, and it watches my email and calendar.</p>
+        <p>Gemini still needs to know who I am to be useful. But I keep its memory off now, and Claude keeps a set of Google Docs up to date for it, with only what I've said it can have. (More on that in <a href="/ai/reserve-driver/">My second AI sits in on the same briefings</a>.)</p>
       </div>
-      <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Timeline from AI skeptic in early 2023 to a load-bearing practice in 2026">
+      <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Timeline from AI skeptic in April 2023 to two AIs working from one source in 2026">
   <rect width="1000" height="560" fill="#FFFFFF"/>
 
   <line x1="60" y1="230" x2="940" y2="230" stroke="#E4E6EA" stroke-width="2"/>
@@ -153,7 +156,7 @@
 
   <!-- 1 — early 2023 -->
   <circle cx="105" cy="230" r="7" fill="#0033A0"/>
-  <text x="105" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#5B6066" letter-spacing="0.6">EARLY 2023</text>
+  <text x="105" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#5B6066" letter-spacing="0.6">APRIL 2023</text>
   <text x="105" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#14161A">Skeptic</text>
   <text x="105" y="308" text-anchor="middle" font-size="12.4" fill="#5B6066">
     <tspan x="105" dy="0">A better Google. I</tspan>
@@ -214,11 +217,11 @@
   <!-- 5 — now -->
   <circle cx="900" cy="230" r="7" fill="#0033A0"/>
   <text x="900" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#5B6066" letter-spacing="0.6">NOW</text>
-  <text x="900" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#14161A">Load-bearing</text>
+  <text x="900" y="280" text-anchor="middle" font-size="15" font-weight="700" fill="#14161A">Two AIs, one source</text>
   <text x="900" y="308" text-anchor="middle" font-size="12.4" fill="#5B6066">
-    <tspan x="900" dy="0">One living knowledge</tspan>
-    <tspan x="900" dy="19">base. Every project</tspan>
-    <tspan x="900" dy="19">reads the same source.</tspan>
+    <tspan x="900" dy="0">Claude keeps my notes</tspan>
+    <tspan x="900" dy="19">current, and tells Gemini</tspan>
+    <tspan x="900" dy="19">what it needs to know.</tspan>
   </text>
 </svg>
 <a class="fullsize" href="/ai/assets/img/visual-01-the-arc.svg">Open full size ↗</a></figure>
@@ -228,7 +231,7 @@
       <div class="sectlabel">Design time vs. runtime</div>
       <h2>I design with a heavy model and run on a lighter one.</h2>
       <div class="prose">
-        <p>I don't want to update an instruction set every time something changes. So the only things in mine are the parts that don't move: how the system works, where to go looking, the rules it can't break. Everything else lives in a grounding source it reads when it needs to and writes back to when something changes. Notion for me, SharePoint for the knowledge system I stood up at Henry Schein One, Drive or a notebook if you're on Gemini.</p>
+        <p>I don't want to update an instruction set every time something changes. So the only things in mine are the parts that don't move: how the system works, where to go looking, the rules it can't break. Everything else lives in a grounding source it reads when it needs to and writes back to when something changes. Notion for me, SharePoint for the knowledge system I stood up at Henry Schein One, and Google Docs for Gemini, which reads them but doesn't write back.</p>
         <p>There's still reasoning happening at runtime. The difference is that the rules already made the call. The instructions and the grounding source together supply the logic, so the model is applying a decision rather than making a fresh one and hoping it matches the last one.</p>
         <p>The small version: I store one date of birth and have the system calculate age against today. I've never edited that field again.</p>
         <p>Where it clicked was a business-review prep prompt I'd shipped to the Gainsight Copilot library at Henry Schein One. It re-reasoned the whole script on every run, so formatting drifted and talking points dropped, and CSMs were re-prompting to get something complete. I'd made their job harder, so I axed it. I ran the CSMs' script through Claude to turn it into logic gated on product, version, and feature use, and our BI partner loaded that logic into Domo next to each account's data. A CSM searches an account and gets the same talking points every time.</p>
@@ -271,7 +274,7 @@
   <line x1="384" y1="258" x2="624" y2="258" stroke="#D8DCE2" stroke-width="1"/>
   <text x="384" y="284" font-size="12.4" fill="#5B6066" font-style="italic">
     <tspan x="384" dy="0">Notion for me. SharePoint at work.</tspan>
-    <tspan x="384" dy="18">Drive if you're on Gemini.</tspan>
+    <tspan x="384" dy="18">Google Docs for Gemini.</tspan>
   </text>
 
   <!-- runtime -->

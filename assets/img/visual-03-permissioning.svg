@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Two permissioning outcomes: an agent that shipped as designed at Recorded Future, and one that was blocked and rerouted in my current role">
   <rect width="1000" height="700" fill="#FFFFFF"/>
 
-  <text x="60" y="44" font-size="11.5" font-weight="700" fill="#E10600" letter-spacing="1.4">TWO ORGS, TWO ANSWERS — AND THE ANSWER SHAPED THE ARCHITECTURE BOTH TIMES</text>
+  <text x="60" y="44" font-size="11.5" font-weight="700" fill="#D40000" letter-spacing="1.4">TWO ORGS, TWO ANSWERS — AND THE ANSWER SHAPED THE ARCHITECTURE BOTH TIMES</text>
 
   <!-- ===== LEFT ===== -->
   <rect x="60" y="64" width="418" height="558" fill="#F4F6F8" stroke="#0033A0" stroke-width="2"/>
@@ -25,12 +25,12 @@
 
   <text x="86" y="362" font-size="11" font-weight="700" fill="#5B6066" letter-spacing="0.8">WHERE IT'S ENFORCED</text>
   <rect x="86" y="376" width="366" height="56" fill="#FFFFFF" stroke="#D8DCE2" stroke-width="1"/>
-  <rect x="86" y="376" width="4" height="56" fill="#E10600"/>
+  <rect x="86" y="376" width="4" height="56" fill="#D40000"/>
   <text x="106" y="398" font-size="13" font-weight="600" fill="#14161A">Inherited from Salesforce</text>
   <text x="106" y="418" font-size="12.3" fill="#5B6066">No second permission model to maintain.</text>
 
   <rect x="86" y="442" width="366" height="56" fill="#FFFFFF" stroke="#D8DCE2" stroke-width="1"/>
-  <rect x="86" y="442" width="4" height="56" fill="#E10600"/>
+  <rect x="86" y="442" width="4" height="56" fill="#D40000"/>
   <text x="106" y="464" font-size="13" font-weight="600" fill="#14161A">Confined to DMs by a wildcard operator</text>
   <text x="106" y="484" font-size="12.3" fill="#5B6066">Out of every channel, public and private.</text>
 
@@ -60,9 +60,9 @@
   <text x="568" y="338" font-size="13.5" font-weight="600" fill="#14161A">Not that way</text>
   <text x="568" y="356" font-size="12.3" fill="#5B6066">Use what a vendor already offers.</text>
 
-  <text x="548" y="402" font-size="11" font-weight="700" fill="#E10600" letter-spacing="0.8">WHAT WE BUILT INSTEAD</text>
+  <text x="548" y="402" font-size="11" font-weight="700" fill="#D40000" letter-spacing="0.8">WHAT WE BUILT INSTEAD</text>
   <rect x="548" y="416" width="366" height="66" fill="#F4F6F8" stroke="#D8DCE2" stroke-width="1"/>
-  <rect x="548" y="416" width="4" height="66" fill="#E10600"/>
+  <rect x="548" y="416" width="4" height="66" fill="#D40000"/>
   <text x="568" y="438" font-size="12.8" font-weight="600" fill="#14161A">Account questions → the CS platform's own assistant</text>
   <text x="568" y="458" font-size="12.3" fill="#5B6066">
     <tspan x="568" dy="0">The vendor agent already reaches that data.</tspan>
@@ -70,7 +70,7 @@
   </text>
 
   <rect x="548" y="492" width="366" height="82" fill="#F4F6F8" stroke="#D8DCE2" stroke-width="1"/>
-  <rect x="548" y="492" width="4" height="82" fill="#E10600"/>
+  <rect x="548" y="492" width="4" height="82" fill="#D40000"/>
   <text x="568" y="514" font-size="12.8" font-weight="600" fill="#14161A">Everything else → a knowledge agent</text>
   <text x="568" y="534" font-size="12.3" fill="#5B6066">
     <tspan x="568" dy="0">Grounded in our own documentation and training,</tspan>
@@ -81,6 +81,6 @@
   <text x="548" y="600" font-size="12.3" fill="#5B6066" font-style="italic">It doesn't reach customer systems. It doesn't need to.</text>
 
   <!-- footer -->
-  <rect x="60" y="646" width="880" height="48" fill="#E10600"/>
+  <rect x="60" y="646" width="880" height="48" fill="#D40000"/>
   <text x="500" y="676" text-anchor="middle" font-size="15.5" font-weight="600" fill="#FFFFFF">Ask for what you actually want. Then find out what you're allowed to reach.</text>
 </svg>

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Diagram contrasting heavy design-time architecture with light rule-driven runtime">
   <rect width="1000" height="700" fill="#FFFFFF"/>
 
-  <text x="60" y="44" font-size="11.5" font-weight="700" fill="#E10600" letter-spacing="1.4">DESIGN TIME — DO THIS ONCE, AND DO IT HARD</text>
-  <text x="672" y="44" font-size="11.5" font-weight="700" fill="#E10600" letter-spacing="1.4">RUNTIME</text>
+  <text x="60" y="44" font-size="11.5" font-weight="700" fill="#D40000" letter-spacing="1.4">DESIGN TIME — DO THIS ONCE, AND DO IT HARD</text>
+  <text x="672" y="44" font-size="11.5" font-weight="700" fill="#D40000" letter-spacing="1.4">RUNTIME</text>
 
   <!-- instructions -->
   <rect x="60" y="62" width="288" height="266" fill="#F4F6F8" stroke="#0033A0" stroke-width="2"/>
@@ -58,11 +58,11 @@
   <text x="354" y="372" text-anchor="middle" font-size="14.5" font-weight="600" fill="#FFFFFF">Together, these two supply the logic.</text>
 
   <!-- payoff -->
-  <rect x="60" y="418" width="880" height="60" fill="#E10600"/>
+  <rect x="60" y="418" width="880" height="60" fill="#D40000"/>
   <text x="500" y="455" text-anchor="middle" font-size="18" font-weight="600" fill="#FFFFFF">The harder you work at design time, the lighter the model you need at runtime.</text>
 
   <!-- instances -->
-  <text x="60" y="522" font-size="11.5" font-weight="700" fill="#E10600" letter-spacing="1.4">THE SAME SHAPE, TWICE</text>
+  <text x="60" y="522" font-size="11.5" font-weight="700" fill="#D40000" letter-spacing="1.4">THE SAME SHAPE, TWICE</text>
 
   <rect x="60" y="540" width="425" height="140" fill="#FFFFFF" stroke="#E4E6EA" stroke-width="1.5"/>
   <rect x="60" y="540" width="4" height="140" fill="#0033A0"/>
@@ -73,7 +73,7 @@
     <tspan x="84" dy="18">with BI as a Domo dashboard — enter an account,</tspan>
     <tspan x="84" dy="18">get the same complete script every time.</tspan>
   </text>
-  <text x="84" y="668" font-size="12.5" font-weight="700" fill="#E10600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">60+ min  →  15–30 min</text>
+  <text x="84" y="668" font-size="12.5" font-weight="700" fill="#D40000" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">60+ min  →  15–30 min</text>
 
   <rect x="515" y="540" width="425" height="140" fill="#FFFFFF" stroke="#E4E6EA" stroke-width="1.5"/>
   <rect x="515" y="540" width="4" height="140" fill="#0033A0"/>
@@ -84,5 +84,5 @@
     <tspan x="539" dy="18">enough times to trust it. That horsepower got spent</tspan>
     <tspan x="539" dy="18">once. Cards get built on the light model now.</tspan>
   </text>
-  <text x="539" y="668" font-size="12.5" font-weight="700" fill="#E10600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Design heavy  →  run light</text>
+  <text x="539" y="668" font-size="12.5" font-weight="700" fill="#D40000" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Design heavy  →  run light</text>
 </svg>

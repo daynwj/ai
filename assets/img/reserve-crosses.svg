@@ -4,8 +4,8 @@
 <rect x="15" y="15" width="200" height="340" fill="#EEF2FA" stroke="#0033A0" stroke-width="1.6"/>
 <rect x="15" y="15" width="200" height="50" fill="#0033A0"/>
 <text x="29" y="47" font-size="19" font-weight="700" fill="#FFFFFF" >Crosses over</text>
-<rect x="225" y="15" width="200" height="340" fill="#FDF0EF" stroke="#E10600" stroke-width="1.6"/>
-<rect x="225" y="15" width="200" height="50" fill="#E10600"/>
+<rect x="225" y="15" width="200" height="340" fill="#FDF0EF" stroke="#D40000" stroke-width="1.6"/>
+<rect x="225" y="15" width="200" height="50" fill="#D40000"/>
 <text x="239" y="47" font-size="19" font-weight="700" fill="#FFFFFF" >Stays behind</text>
 <text x="29" y="98" font-size="17" font-weight="500" fill="#14161A" >How I write</text>
 <path d="M29 114h172" stroke="#c9ced6" stroke-width="1"/>

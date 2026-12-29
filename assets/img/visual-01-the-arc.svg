@@ -2,7 +2,7 @@
   <rect width="1000" height="560" fill="#FFFFFF"/>
 
   <line x1="60" y1="230" x2="940" y2="230" stroke="#E4E6EA" stroke-width="2"/>
-  <line x1="215" y1="230" x2="400" y2="230" stroke="#E10600" stroke-width="3"/>
+  <line x1="215" y1="230" x2="400" y2="230" stroke="#D40000" stroke-width="3"/>
 
   <!-- 1 — early 2023 -->
   <circle cx="105" cy="230" r="7" fill="#0033A0"/>
@@ -19,10 +19,10 @@
   </text>
 
   <!-- 2 — the turn -->
-  <circle cx="305" cy="230" r="15" fill="#E10600"/>
-  <circle cx="305" cy="230" r="24" fill="none" stroke="#E10600" stroke-width="1.5" opacity="0.35"/>
+  <circle cx="305" cy="230" r="15" fill="#D40000"/>
+  <circle cx="305" cy="230" r="24" fill="none" stroke="#D40000" stroke-width="1.5" opacity="0.35"/>
   <text x="305" y="130" text-anchor="middle" font-size="16.5" font-weight="700" fill="#14161A">I let it interview me</text>
-  <text x="305" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#E10600" letter-spacing="0.6">JULY 2025 — THE TURN</text>
+  <text x="305" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#D40000" letter-spacing="0.6">JULY 2025 — THE TURN</text>
   <text x="305" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#14161A">
     <tspan x="305" dy="0">A Reddit post on having</tspan>
     <tspan x="305" dy="19">Gemini ask the questions.</tspan>
@@ -45,9 +45,9 @@
     <tspan x="520" dy="19">trained on hundreds of</tspan>
     <tspan x="520" dy="19">real sends.</tspan>
   </text>
-  <line x1="520" y1="374" x2="520" y2="450" stroke="#E10600" stroke-width="1" stroke-dasharray="3 3"/>
-  <rect x="378" y="450" width="284" height="76" fill="#FFF4F3" stroke="#E10600" stroke-width="1"/>
-  <rect x="378" y="450" width="4" height="76" fill="#E10600"/>
+  <line x1="520" y1="374" x2="520" y2="450" stroke="#D40000" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="378" y="450" width="284" height="76" fill="#FFF4F3" stroke="#D40000" stroke-width="1"/>
+  <rect x="378" y="450" width="4" height="76" fill="#D40000"/>
   <text x="398" y="476" font-size="10.6" font-weight="700" fill="#B0050A" letter-spacing="0.5">THEN THE SAME THING BROKE IT</text>
   <text x="398" y="498" font-size="11.4" fill="#B0050A">
     <tspan x="398" dy="0">So much context it started using it</tspan>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" font-family="Inter, system-ui, -apple-system, sans-serif" role="img" aria-label="Ledger mapping five observed failures to what went wrong and the permanent rule each produced">
   <rect width="1000" height="720" fill="#FFFFFF"/>
 
-  <text x="60" y="44" font-size="11.5" font-weight="700" fill="#E10600" letter-spacing="1.4">EVERY ONE OF THESE WAS FOUND BY A PERSON TESTING IT, NOT BY THE SYSTEM CHECKING ITSELF</text>
+  <text x="60" y="44" font-size="11.5" font-weight="700" fill="#D40000" letter-spacing="1.4">EVERY ONE OF THESE WAS FOUND BY A PERSON TESTING IT, NOT BY THE SYSTEM CHECKING ITSELF</text>
 
   <text x="76" y="88" font-size="11" font-weight="700" fill="#5B6066" letter-spacing="0.8">WHAT I SAW</text>
   <text x="378" y="88" font-size="11" font-weight="700" fill="#5B6066" letter-spacing="0.8">WHAT WENT WRONG</text>
@@ -91,7 +91,7 @@
     <tspan x="378" dy="18">came from the source recipe and</tspan>
     <tspan x="378" dy="18">nobody read ahead.</tspan>
   </text>
-  <rect x="660" y="560" width="4" height="62" fill="#E10600"/>
+  <rect x="660" y="560" width="4" height="62" fill="#D40000"/>
   <text x="676" y="578" font-size="12.6" font-weight="600" fill="#14161A">
     <tspan x="676" dy="0">Write out a sequencing</tspan>
     <tspan x="676" dy="18">pass before any HTML.</tspan>
@@ -100,7 +100,7 @@
   <text x="76" y="640" font-size="12.2" fill="#B0050A" font-style="italic">The only one that wasn't a defect. No CSS rule catches it — it needed a habit, written down as a procedure.</text>
 
   <!-- footer -->
-  <rect x="60" y="656" width="880" height="56" fill="#E10600"/>
+  <rect x="60" y="656" width="880" height="56" fill="#D40000"/>
   <text x="500" y="681" text-anchor="middle" font-size="15.5" font-weight="600" fill="#FFFFFF">Fixing the card in front of me was never the point.</text>
   <text x="500" y="702" text-anchor="middle" font-size="13" fill="#FFFFFF" opacity="0.85">Ten bugs, ten rules written back into the skill, so the next build can't reintroduce them.</text>
 </svg>

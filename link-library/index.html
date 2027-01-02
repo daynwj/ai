@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Created: 2027-01-01 · Written for: Opus 5.6 · Replaces: none (new page) -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dayn Johnson — Link Library</title>
+<meta name="description" content="How Dayn Johnson built a small private app for saving links with Claude, starting with one test: is pasting a link quick enough that he'll use it?">
+<link rel="canonical" href="https://daynwj.github.io/ai/link-library/">
+<meta property="og:title" content="I kept saving links as notes, so I built a place to paste them.">
+<meta property="og:description" content="Link Library: a small private app where I copy a link, tap Paste, and find it again later.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://daynwj.github.io/ai/link-library/">
+<meta property="og:image" content="https://daynwj.github.io/ai/assets/img/og-link-library.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="I kept saving links as notes, so I built a place to paste them. Next to it, two phone screens show the same links as web addresses and then with titles.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/ai/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ai/assets/site.css">
+</head>
+<body>
+<div class="page" id="content">
+
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="sitenav" aria-label="Site">
+    <a class="brand" href="/ai/">Dayn Johnson<span class="dot">.</span></a>
+    <ul>
+      <li><a href="/ai/#articles">Articles</a></li>
+      <li><a href="/ai/apps/">Apps</a></li>
+      <li><a href="https://www.linkedin.com/in/daynjohnson/">LinkedIn<span class="out" aria-hidden="true"> ↗</span></a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1 class="thesis">I kept saving links as notes, so I built a place to paste them.</h1>
+    <p class="standfirst">Link Library is a small private web app. I copy a link, open the app, and tap Paste, and the link's there on my iPhone and my Mac. I planned it with Claude, and Claude Code wrote the code. I made the decisions and tested it on my own devices.</p>
+    <div class="links">
+      <a href="/ai/family-list/">Family List, which came first</a>
+      <a href="/ai/apps/">All apps</a>
+      <a href="/ai/">AI practice</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sectlabel">Where it started</div>
+      <h2>I was cleaning out Google Keep.</h2>
+      <div class="prose">
+        <p>When I <a href="/ai/family-list/">set up Family List</a> to work with my wife's grocery list in Keep, I cleared out my old lists first. I hadn't used Keep in a while, and I found random notes with nothing in them but a single link. Apple Notes is my go-to now, and it had the same kind of notes.</p>
+        <p>I didn't want to go back to bookmarks in Chrome and have them get super messy again, and Notion is too heavy for this. (I used to have an app for saving links, but it's been a while.)</p>
+        <p>What I wanted was pretty small: copy a link, paste it somewhere, and find it again later, on whatever device I'm using.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">The paste test</div>
+      <h2>Is it quick enough that I'll use it?</h2>
+      <div class="prose">
+        <p>That's the only question the first version, the paste test, had to answer. It had a big Paste button and a list of links, newest first. If copying a link, opening an app, and pasting it took too long, there wasn't much point in building titles, tags, or search.</p>
+        <p>A few things had to work from the start, though. It couldn't save the same link twice, or save something that isn't a link. It also couldn't say "Saved" until the link really was. If I don't have a connection, it tells me, and the link stays on the screen so I can try again.</p>
+      </div>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/links-paste.jpg" width="780" height="1532" loading="lazy" alt="The first version of Link Library on a phone-size screen: a large green Paste button, and the words No links yet.">
+          <figcaption><b>The whole first version.</b></figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/links-already.jpg" width="780" height="1532" loading="lazy" alt="The first version with a list of made-up links. A message says You already have that one, Saved Jan 1, 2027, and the matching link has an orange Already saved label.">
+          <figcaption><b>Pasting one I already have.</b> It shows me where it is instead of saving it twice. (The links in all of these screenshots are made up.)</figcaption>
+        </figure>
+      </div>
+      <div class="prose" style="margin-top:30px">
+        <p>The paste test passed. Saving a link takes two taps: open the app, tap Paste. What I saved on my phone showed up on my Mac, and the other way around.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">After it passed</div>
+      <h2>Then I couldn't tell my links apart.</h2>
+      <div class="prose">
+        <p>Once I had a few real links in there, I could see what was missing. A YouTube link is mostly a random code, so I couldn't tell which video was which. I asked for titles, comments, tags, and a way to edit each link.</p>
+        <p>I didn't want to slow down the pasting, so the app saves the link first and looks up the title after. The title is marked as a suggestion until I keep it or change it. Saving still takes two taps.</p>
+      </div>
+      <div class="figgrid">
+        <figure>
+          <img src="/ai/assets/img/links-before.jpg" width="780" height="1532" loading="lazy" alt="The first version's list: full web addresses, including videos.example/watch?v=k3Jx9_pQ2Lw, each with a Remove button.">
+          <figcaption><b>The paste test.</b> Which video is that?</figcaption>
+        </figure>
+        <figure>
+          <img src="/ai/assets/img/links-after.jpg" width="780" height="1532" loading="lazy" alt="The same made-up links in the current version, with titles such as Five ways to check an AI answer and How to true a bike wheel at home, a comment, a search bar, and sections named AI best practices, CS tips and Recipes.">
+          <figcaption><b>The same links now.</b> The top one has a suggested title, waiting for me to keep it.</figcaption>
+        </figure>
+      </div>
+      <div class="cardshot">
+        <figure>
+          <img src="/ai/assets/img/links-search.jpg" width="780" height="1532" loading="lazy" alt="A search for wheel minute, with one result: How to true a bike wheel at home, with the comment Start at the 4-minute mark.">
+          <figcaption><b>A search for two words.</b> "Wheel" is in the title, and "minute" is in my comment.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>Search stays at the top and looks through the titles, links, comments, and tags all at once. Any tag can also become a section, so if I want one for AI best practices or CS tips, I don't have to build anything.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectlabel">What I left out</div>
+      <h2>It only holds links.</h2>
+      <dl class="parts">
+        <div><dt>READING</dt><dd>It saves the link, not a copy of the page. I read somewhere else.</dd></div>
+        <div><dt>OFFLINE</dt><dd>I only save links when I have a signal, so it doesn't need to work without one.</dd></div>
+        <div><dt>PASSWORDS</dt><dd>There aren't any. Each device makes its own key, and a new device joins with a one-time link that expires.</dd></div>
+        <div><dt>SHARING</dt><dd>It's just for me right now.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <div class="sectlabel">How the building went</div>
+      <h2>One afternoon, once the planning was done.</h2>
+      <div class="prose">
+        <p>The first commit was at 1:06 p.m. on January 1, and the last was at 5:56 p.m., with 16 in all. That doesn't count the planning, which is where Claude and I worked out what the first version had to prove, what couldn't break, and what to leave out.</p>
+        <p>The plan was also to use the first version for a few days before adding titles and the rest. The commit with titles in it is from 3:20 that same afternoon.</p>
+        <p>Each change went the same way. Claude Code built it on my Mac, tested it with made-up links, and showed me screenshots. When I said yes, it went live.</p>
+        <p>Besides the 121 automated tests, there were code and security reviews. A code review of the first version found nine problems, a security review led to two more fixes, and later reviews found another eight small bugs. They're all fixed. (Claude wrote the tests and did the reviews, too. Nobody else has checked the code.)</p>
+        <p>My links get backed up every night. To make sure that works, Claude Code backed up 700 made-up links, restored them into an empty database, and compared them. Each one came back.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="close">
+    <h2>Now I have to use it.</h2>
+    <p>It's brand new, so I don't know yet if I'll stick with it. I'm going to give it a couple of weeks before I add anything else. (Granted, I said something like that about the paste test.)</p>
+    <p>Where do you save links, and can you find them again later? I'd love to hear what's working for you!</p>
+    <div class="nextlinks">
+      <a href="/ai/family-list/">Family List</a>
+      <a href="/ai/racecar/">Racecar</a>
+      <a href="/ai/apps/">All apps</a>
+    </div>
+    <p class="credits-line">Idea and design calls: me · Code, tests and reviews: Claude · Live testing: me</p>
+  </div>
+
+  <div class="foot">
+    <span>Dayn Johnson · Charlotte, NC</span>
+    <span><a href="https://linkedin.com/in/daynjohnson">LinkedIn</a> · <a href="https://daynwj.github.io/connect/">Connect</a></span>
+    <span class="stamp">First published <time datetime="2027-01">January 2027</time></span>
+  </div>
+
+</div>
+
+<a class="totop" href="#content" aria-label="Back to top"><span class="arr" aria-hidden="true">↑</span>Back to top</a>
+<script src="/ai/assets/site.js" defer></script>
+</body>
+</html>
